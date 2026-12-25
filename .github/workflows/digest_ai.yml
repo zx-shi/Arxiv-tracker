@@ -88,8 +88,8 @@ jobs:
         run: |
           set -e
           EXTRA=""
-          if { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "true" ]; } || \
-             { [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.run_attempt }}" = "1" ]; }; then
+          # Scheduled runs only update Pages; AI deep-read emails are sent by local automation.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "true" ]; then
             EXTRA=""
           else
             EXTRA="--no-email"

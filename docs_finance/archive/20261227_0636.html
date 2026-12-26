@@ -1,0 +1,542 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递 - Finance</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#dc2626;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#dc2626;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递 - Finance</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-27 06:36</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261227_0636</div>
+    <div class="row"><div class="card">
+<div class="title">Automating Coherent-Error Compensation with a Learned Quantum Compiler</div>
+<div class="meta-line">Authors: Zian Wang, Himanshu Gupta</div>
+<div class="meta-line">First: 2026-12-24T18:54:45+00:00 · Latest: 2026-12-24T18:54:45+00:00</div>
+<div class="meta-line">Comments: 22 pages, 7 figures, 10 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41425v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41425v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require redesign when hardware changes. We present a learning-based quantum compiler that jointly learns what to measure on the hardware and how to use those measurements to correct a target circuit. For a given circuit, a learned selector chooses a bounded set of short probes, and a graph neural network combines their measured responses with circuit structure to select legal correction actions and angles. The model supports end-to-end training from measured circuit-quality feedback, without requiring noise-model parameters or oracle probe/correction labels. Its learned policy is device-specific but shared across target circuits, amortizing training across workloads and enabling correction of unseen circuits without per-circuit retraining. We evaluate the full method using hardware-derived local training followed by fixed-weight deployment on three IBM Heron r2 QPUs under later hardware states. On 32 held-out 11-qubit circuits per device, the method reduces mean residual state infidelity by factors of $1.7\times$ to $3.0\times$ relative to no correction and achieves higher mean fidelity than dynamical decoupling and the tested CA-EC implementation. Separately, a reduced-budget experiment demonstrates that live QPU measurements can train the model from random initialization, improving fidelity over no correction on all 32 held-out circuits.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Learning to Choose with Categories: Theory and an Application to Algorithmic Prominence</div>
+<div class="meta-line">Authors: Philippe Jehiel, Aviman Satpathy</div>
+<div class="meta-line">First: 2024-12-12T14:47:12+00:00 · Latest: 2026-12-24T18:46:33+00:00</div>
+<div class="meta-line">Comments: 45 Main pages + 95 Supplemental Appendix pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2412.09321v9">Abs</a> · <a href="https://arxiv.org/pdf/2412.09321v9">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce Coarse Q-learning, a reinforcement learning framework in which a decision-maker partitions alternatives into coarse similarity classes, chooses among available classes using logit, and learns class valuations by averaging experienced payoffs. Even in stationary bandit problems with independently drawn menus, choices change the composition of pooled feedback. By deriving the continuous-time mean field ODE limit, we show this endogenous sampling can generate a unique globally attracting mixed equilibrium with limiting indifference, multiple stable strict rankings, or persistent cycling. Learning can reduce welfare even when the coarse representation admits efficient choice. An application demonstrates how digital platforms may exploit this feedback by promoting high-quality products to sustain purchases of inferior products under a common brand.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We introduce Coarse Q-learning, a reinforcement learning framework in which a decision-maker partitions alternatives into coarse similarity classes, chooses among available classes using logit, and learns class valuations by averaging experienced payoffs.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Semantic Tokens Beat IDs in Large Ranking Models: A Scaling Law Perspective</div>
+<div class="meta-line">Authors: Zhen Zhao, Tong Zhang, Qile Zhang, Leyuan Yang, Jie Xu, Qingliang Cai, Daorui Xiao, Xiaojia Chang</div>
+<div class="meta-line">First: 2026-01-30T08:12:59+00:00 · Latest: 2026-12-24T18:45:39+00:00</div>
+<div class="meta-line">Comments: 13 pages, full version</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2601.22694v4">Abs</a> · <a href="https://arxiv.org/pdf/2601.22694v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent studies on scaling up ranking models have achieved substantial improvement for recommendation systems and search engines. However, most large-scale ranking systems rely on item and query IDs, where each item or query is treated as an independent categorical symbol and mapped to a learned embedding. As items and queries rapidly appear and disappear, these embeddings become difficult to train and maintain. This instability impedes effective learning of neural network parameters and limits the scalability of ranking models. In this paper, we show that semantic tokens possess greater scaling potential compared to item and query IDs. Our proposed framework TRM improves the token generation and application pipeline, leading to a 72% reduction in sparse storage while achieving a 0.85% increase in AUC. Extensive experiments further show that TRM consistently outperforms state-of-the-art models as model capacity scales.Finally, TRM has been successfully deployed on large-scale personalized search engines, yielding a 0.26% improvement in user active days and a 0.75% reduction in change query ratio through an A/B test. We present the first complete replacement of both item and query IDs with semantic tokens in large-scale ranking scenarios, demonstrating superior scalability.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Recent studies on scaling up ranking models have achieved substantial improvement for recommendation systems and search engines.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Multivariable Post-Training Robustness Inheritance Certification for Neural Network Controllers</div>
+<div class="meta-line">Authors: Sebastián Madrigal; Antonio Visioli; Orlando Arrieta, Ramon Vilanova</div>
+<div class="meta-line">First: 2026-12-24T18:40:09+00:00 · Latest: 2026-12-24T18:40:09+00:00</div>
+<div class="meta-line">Comments: 15 pages, 7 figures. Submitted in peer review</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41403v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41403v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Neural network controllers can accurately reproduce the nominal closed-loop behavior of conventional controllers, yet behavioral imitation does not ensure preservation of the robustness properties of the original feedback system. This work develops a post-training framework for certifying multivariable robustness inheritance in neural network control. Extending a previously established single-loop formulation, input and output side multiloop balanced-disk robustness channels are derived for frozen local-affine neural controllers in general multiple-input multiple-output (MIMO) feedback systems. The resulting uncertainty representation is embedded in a norm-bounded full-block description, from which a teacher-referenced robustness-inheritance condition is obtained through an Integral Quadratic Constraint (IQC) formulation and an equivalent bounded-real Linear Matrix Inequality (LMI). The proposed certificate provides guaranteed input and output side inherited robustness margins without modifying the trained neural controller. The framework is evaluated on a nonlinear three-tank process using a structured MIMO teacher with decentralized regulation and dynamic decoupling. Component-level and complete neural-controller replacement are considered under batch supervised learning and enhanced scheduled sampling. The results show that controllers with closely matched nonlinear closed-loop behavior can exhibit markedly different levels of inherited multivariable robustness, highlighting the limitations of trajectory-level agreement as an indicator of robustness preservation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Neural network controllers can accurately reproduce the nominal closed-loop behavior of conventional controllers, yet behavioral imitation does not ensure preservation of the robustness properties of the original feedback system.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series</div>
+<div class="meta-line">Authors: Parastoo Azizeddin, Eray Erturk, Maryam M. Shanechi</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-11-03T16:36:55+00:00 · Latest: 2026-12-24T18:34:44+00:00</div>
+<div class="meta-line">Comments: Accepted at the Fifteenth International Conference on Learning Representations (ICLR 2027)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.05167v2">Abs</a> · <a href="https://arxiv.org/pdf/2611.05167v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Multimodal neural data can enable a more complete understanding of brain dynamics underlying behavior. Modalities such as neuronal spiking activity, local field potentials (LFPs), and behavioral signals capture diverse spatiotemporal aspects of brain processes. By leveraging these complementary strengths, multimodal neural fusion can provide a unified, rich representation of brain-behavior processes and address the limitations of single-modality analyses, such as incomplete or noisy data. While recent works have jointly modeled behavior and neural data to separate sources of variability, they largely rely on latent variable models that use a single modality of neural data. Here we develop BREM-NET, a multimodal dynamical model that integrates behavioral signals and multiple neural modalities-such as LFPs and spike counts-with distinct statistical characteristics and temporal resolutions. BREM-NET performs multimodal neural fusion during inference while also separating behaviorally relevant and residual neural dynamics in multimodal neural time-series via a structured learning framework. In two independent public multimodal neural datasets spanning multiple behaviors and neural modalities, our method learns a low-dimensional behaviorally relevant latent subspace that is sufficient for behavior decoding while separately modeling residual neural dynamics that improve neural prediction. Furthermore, our method achieves these capabilities even when different neural time-series modalities are asynchronous and have distinct temporal resolutions, which is a major challenge in real-world neural recordings. This framework provides a new tool for studying behaviorally relevant neural computations across different spatiotemporal scales of brain activity.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Multimodal neural data can enable a more complete understanding of brain dynamics underlying behavior.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Collective Dynamics and Transitions of Market States in Eigen-Entropy Space</div>
+<div class="meta-line">Authors: Abbinav Sankar Kailasam, Priyanshu Raj, Khushboo Srivastava, Hirdesh K. Pharasi, Anirban Chakraborti</div>
+<div class="meta-line">First: 2026-12-24T18:28:25+00:00 · Latest: 2026-12-24T18:28:25+00:00</div>
+<div class="meta-line">Comments: 90 pages, 78 figures (including Supplementary material)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41379v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41379v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">A rising stock index can mask changes in how closely individual stocks move together. We study how this synchronisation evolves before, during and after market declines in a fixed panel of 347 S&amp;P 500 stocks from 2001 to November 2026. For monthly and quarterly windows we fit a three-state Gaussian mixture to the principal components of twelve features of returns and their correlations. The states occupy overlapping regions of the eigen-entropy phase space ordered mainly by mean correlation. Most transitions connect neighbouring states. In an exploratory comparison, a mixture fitted to mean correlation alone reproduces the rarity of direct moves between the extremes and gives similar monthly persistence. The most synchronised state is uncommon during pre-crisis run-ups. All eight retrospectively identified crises reach this state at the monthly scale, yet it accounts for only 102 of 285 crisis windows. Under the twelve-feature classification, each recovery ends in the least synchronised state at the monthly scale. A basket of equities related to artificial intelligence also shows strong synchronisation at times when the wider market is less synchronised. These configurations provide a coarse-grained description of how collective behaviour evolves across market conditions.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">A rising stock index can mask changes in how closely individual stocks move together.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Linear-Time Projection onto the $\ell_{1,\infty}$ Norm Ball</div>
+<div class="meta-line">Authors: Laurent Condat</div>
+<div class="meta-line">First: 2026-12-24T18:08:52+00:00 · Latest: 2026-12-24T18:08:52+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41356v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41356v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We consider the Euclidean projection of a matrix of size $n\times m$ onto the $\ell_{1,\infty}$ norm ball, that is, onto the set of matrices for which the sum, over the rows, of the largest absolute value in each row is at most a prescribed radius. This operation is a basic building block for structured sparsity in machine learning and signal processing. For exact algorithms, that is, algorithms that return the projection after a finite number of steps, the best worst-case complexity bound known so far is $O(nm\log(nm))$. We propose an exact algorithm whose worst-case complexity is $O(nm)$, which is optimal. The algorithm is a two-level breakpoint search: at every round, a weighted median of row-wise pivots is tested, which allows us to discard a constant fraction of the elements still under consideration, while the rows that are completely resolved are aggregated into a single affine function.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We consider the Euclidean projection of a matrix of size $n\times m$ onto the $\ell_{1,\infty}$ norm ball, that is, onto the set of matrices for which the sum, over the rows, of the largest absolute value in each row is at most a prescribed radius.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Empowering Time Series Analysis with Large-Scale Multimodal Pretraining</div>
+<div class="meta-line">Authors: Peng Chen, Siyuan Wang, Shiyan Hu, Xingjian Wu, Yang Shu, Zhongwen Rao, Meng Wang, Yijie Li, Bin Yang, Chenjuan Guo</div>
+<div class="meta-line">First: 2026-02-05T13:26:35+00:00 · Latest: 2026-12-24T18:03:49+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2602.05646v2">Abs</a> · <a href="https://arxiv.org/pdf/2602.05646v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">While existing time series foundation models primarily rely on large-scale unimodal pretraining, they lack complementary modalities to enhance time series understanding. Building multimodal foundation models is a natural next step, but it faces key challenges: 1) lack of a unified multimodal pretraining paradigm and large-scale multimodal corpora for time series analysis; 2) how to effectively integrate heterogeneous modalities and enhance model generalization. To address these challenges, we take an early step toward multimodal foundation models for time series analysis. We first propose a multimodal pretraining paradigm that leverages time series with endogenous modalities (derived images and text) and exogenous knowledge (real-world news), providing a comprehensive multi-view perspective for time series analysis. To support this, we develop an automated data construction pipeline to curate MM-TS, a large-scale multimodal time series dataset spanning six domains and containing on the order of a billion time points. Then we propose HORAI, a frequency-enhanced multimodal foundation model. It integrates two core components: the Frequency-enhanced Cross-Modality Encoder and the Time-Frequency Decoder, designed to effectively fuse multimodal features and enhance model generalization across modalities and domains. After pretraining on MM-TS, HORAI achieves state-of-the-art zero-shot performance on time series forecasting and anomaly detection tasks, demonstrating strong generalization.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">While existing time series foundation models primarily rely on large-scale unimodal pretraining, they lack complementary modalities to enhance time series understanding.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Kernelized Concept Erasure</div>
+<div class="meta-line">Authors: Shauli Ravfogel, Francisco Vargas, Yoav Goldberg, Ryan Cotterell</div>
+<div class="meta-line">First: 2022-01-28T15:45:13+00:00 · Latest: 2026-12-24T18:01:37+00:00</div>
+<div class="meta-line">Comments: Accepted as a long paper in EMNLP22; Corrected in November, 2026</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2201.12191v7">Abs</a> · <a href="https://arxiv.org/pdf/2201.12191v7">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The representation space of neural models for textual data emerges in an unsupervised manner during training. Understanding how those representations encode human-interpretable concepts is a fundamental problem. One prominent approach for the identification of concepts in neural representations is searching for a linear subspace whose erasure prevents the prediction of the concept from the representations. However, while many linear erasure algorithms are tractable and interpretable, neural networks do not necessarily represent concepts in a linear manner. To identify non-linearly encoded concepts, we propose a kernelization of a linear maximin game for concept erasure. We demonstrate that it is possible to prevent specific non-linear adversaries from predicting the concept. However, the protection does not transfer to different non-linear adversaries. Therefore, exhaustively erasing a non-linearly encoded concept remains an open problem.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The representation space of neural models for textual data emerges in an unsupervised manner during training.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">A stabilized empirical interpolation method</div>
+<div class="meta-line">Authors: Yuwen Li, Yupeng Wang, Guozhi Zhang</div>
+<div class="meta-line">First: 2026-12-24T17:59:16+00:00 · Latest: 2026-12-24T17:59:16+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41339v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41339v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present a stabilized empirical interpolation method (S-EIM) and randomized S-EIM (RS-EIM) for approximating parametrized functions. Compared to classical EIM, S-EIM updates interpolation points through exchanges to guarantee linear Lebesgue constant growth and unconditional convergence under mild decay of dictionary entropy. For analytically parametrized dictionaries, we establish exponential convergence of S-EIM. Meanwhile, RS-EIM achieves the same rate with high probability even when each step uses only one parameter vector drawn uniformly at random. We apply both methods to construct rational neural network trial spaces for solving partial differential equations. Numerical experiments are included to demonstrate the stability, accuracy, and efficiency of the proposed methods.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present a stabilized empirical interpolation method (S-EIM) and randomized S-EIM (RS-EIM) for approximating parametrized functions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Simultaneous optical and homogeneous mechanical interrogation of multi-scale structure in complex fluids</div>
+<div class="meta-line">Authors: Sai Srivatsa Kumar Ganugapati, George K. Herring, Laurel Kroo</div>
+<div class="meta-line">First: 2026-12-24T17:46:09+00:00 · Latest: 2026-12-24T17:46:09+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41319v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41319v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Measuring the transient behavior of nanoscopic-mesoscopic structure under large deformations at high rate remains a significant challenge in complex fluids. Here we introduce an experimental method to probe the mutation of complex fluids via transmission imaging through a transparent, conical interface on a torsional rheometer in both bright-field and birefringence imaging modes, while measuring the (homogeneous) total principal stress response simultaneously. We demonstrate this experimental approach using a separated motor-transducer rheometer and demonstrate two key features of this rheo-optical instrument at high strain rates. First, we show how this instrument can be used to avoid mesoscale sample mutation in colloidal solutions at high strain rates (mitigating particle migration and mesoscale sample evolution that arise from gradients in rate-of-strain within the sample) to characterize particle-laden fluids homogeneously in shear. We compare this system to a parallel plate system and quantify the mesoscale structural evolution in both cases. Second, we demonstrate how this device can be used to quantitatively relate the optical response of polymeric solutions to the force response at different strain rates, to quantify nanoscopic, time-evolving conformational changes (coil-stretch) in semidilute polyisobutylene. This simultaneous birefringence imaging and force measurement can be used to generate calibration curves to understand how molecules in polymeric liquids orient and stretch under various steady and transient shear histories.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Measuring the transient behavior of nanoscopic-mesoscopic structure under large deformations at high rate remains a significant challenge in complex fluids.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">cinnamon: A Python Library for Declaring, Checking, and Reusing Configuration Spaces in Machine Learning</div>
+<div class="meta-line">Authors: Federico Ruggeri</div>
+<div class="meta-line">First: 2026-12-24T17:38:00+00:00 · Latest: 2026-12-24T17:38:00+00:00</div>
+<div class="meta-line">Comments: 20 pages, 4 figures, 8 tables. Code: https://github.com/nlp-unibo/cinnamon</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41309v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41309v1">PDF</a> · <a href="https://github.com/nlp-unibo/cinnamon">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">A machine learning study compares many configurations of an experiment, and may build on the models and data loaders of other projects. In Python configuration libraries, however, a configuration typically describes a single run. An invalid combination of parameter values may thus be detected only after other runs have completed, and a study that reuses the configuration of another project has to select or declare its alternative values again. We present cinnamon, an open-source Python library that declares the configuration space of a study, namely the set of configurations it compares, independently of the Python classes implementing its experiments, which we call components. A typed configuration declares each parameter with its default value, range, description, and alternative values, as well as the conditions between parameters. A registration binds each configuration to its component through a key, and other configurations, including those of other projects, depend on it by naming this key. Before constructing any component, cinnamon follows these dependencies, derives every combination of alternative values, and rejects each combination that violates a range or a condition, reporting the reason. cinnamon is available under the MIT license at https://github.com/nlp-unibo/cinnamon.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">A machine learning study compares many configurations of an experiment, and may build on the models and data loaders of other projects.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Asymptotics of Norms of Random Rectangular Matrices</div>
+<div class="meta-line">Authors: Wei-Kuo Chen, Arnab Sen</div>
+<div class="meta-line">First: 2026-12-24T17:33:22+00:00 · Latest: 2026-12-24T17:33:22+00:00</div>
+<div class="meta-line">Comments: 52 pages, 1 figure, 1 table</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41302v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41302v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Let $A$ be an $m\times n$ random matrix with i.i.d.\ centered entries, and suppose that $m/n\toγ\in(0,\infty)$. We study the expected operator norm of $A$ from $\ell_r^n$ to $\ell_{s_*}^m$, where $s_*$ is the Hölder conjugate of $s$. For Gaussian entries, we determine the exact leading constant for every $1&lt;r,s\leq\infty$ and every $γ\in(0,\infty)$.
+  When $1&lt;\min(r,s)&lt;2$, we obtain a simple variational formula for the limiting constant under mild moment assumptions. The expected norm can be approximated using only a bounded number of columns of $A$ when $r&lt;s$, or rows when $s&lt;r$. On the critical line $1&lt;r=s&lt;2$, the larger of these two lower bounds is asymptotically sharp, leading to a discontinuity in the limiting constant across the diagonal when $γ\neq1$.
+  When $r,s\geq2$, we derive a variational formula for the Gaussian limiting constant via a Hamilton-Jacobi equation associated with a bipartite spin glass. We also show that the operator norm can be nearly attained by a pair of delocalized vectors.
+  For $r,s&gt;2$, we prove universality under a finite fourth moment assumption on the standardized entries. Surprisingly, universality can fail when exactly one exponent equals $2$, as illustrated by the Hopfield neural network model.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Let $A$ be an $m\times n$ random matrix with i.i.d.\ centered entries, and suppose that $m/n\toγ\in(0,\infty)$.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">A Polynomial-Time Proportional and Committee-Monotone Rule for Ranked Ballots with Ties and General Constraints</div>
+<div class="meta-line">Authors: Stanisław Kaźmierowski, Grzegorz Kwacz, Georgios Papasotiropoulos, Piotr Skowron</div>
+<div class="meta-line">First: 2026-12-24T17:31:00+00:00 · Latest: 2026-12-24T17:31:00+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41297v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41297v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We study proportionality in elections where voters submit rankings over candidates, possibly with ties, and the selected set of candidates must satisfy given feasibility constraints. These constraints specify which sets are valid outcomes. They can impose lower and upper bounds on the number of candidates selected from different categories, or prevent or require the joint selection of particular candidates. The framework also captures participatory budgeting with separate funding pools and many other collective decision problems. We introduce Purchasing with Adaptive Contributions over Time (in short, PACT), the first rule satisfying Inclusion Proportionality for Solid Coalitions (IPSC) under arbitrary feasibility constraints using polynomially many arithmetic operations and calls to an oracle that tests extendability to a feasible outcome. For committee elections with weak rankings, PACT is also the first polynomial-time rule to jointly satisfy IPSC and committee monotonicity. For approval ballots, it coincides with Phragmén&#x27;s sequential rule, making it the first rule for the setting considered to provide strong proportionality guarantees for approval ballots as well.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We study proportionality in elections where voters submit rankings over candidates, possibly with ties, and the selected set of candidates must satisfy given feasibility constraints.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds</div>
+<div class="meta-line">Authors: Sonya Lakhani, Jared N. Lakhani</div>
+<div class="meta-line">First: 2026-12-24T17:13:03+00:00 · Latest: 2026-12-24T17:13:03+00:00</div>
+<div class="meta-line">Comments: 41 pages, 28 tables, 10 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41277v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41277v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Can a fund&#x27;s past returns identify which other funds have similar holdings? We study 326 U.S. mutual fund portfolios from 34 fund families. A partial membership (PM) model estimates latent profiles from monthly fund returns and represents each fund by its membership weights on those profiles. We rank candidate peers by the overlap of their membership weights and evaluate the rankings against subsequently disclosed holdings. For fund families held out when estimating the profiles, PM correctly orders 68.4-71.4$\%$ of peer comparisons by size-and-industry holdings overlap, compared with 63.7-66.0$\%$ for long-only Sharpe style weights. Among returns-based measures, PM also gives the most accurate ordering at the security level, and the peers it ranks least similar have the lowest subsequent overlap. Adding PM similarity to five conventional returns-based measures in a linear regression reduces root mean squared error for both overlap measures in all three held-out quarters. The results support using PM to compare funds when return histories are available but comparable holdings are not.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Can a fund&#x27;s past returns identify which other funds have similar holdings?</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Thermodynamics of Asset Allocation</div>
+<div class="meta-line">Authors: Revant Nayar, Ravindra Koneru</div>
+<div class="meta-line">First: 2026-12-24T17:06:17+00:00 · Latest: 2026-12-24T17:06:17+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41262v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41262v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Going beyond conventional mean variance optimization, we develop a thermodynamically motivated framework for portfolio allocation. Portfolio free energy incorporates two distinct temperatures: an allocation temperature, linked to economic policy uncertainty, controls diversification; a return temperature, linked to financial stress, governs the penalty on higher moments of returns. Together, they allow allocations to respond separately to forecast uncertainty and fat-tailed return risk, with applications including the Wealth Allocation Framework.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Going beyond conventional mean variance optimization, we develop a thermodynamically motivated framework for portfolio allocation.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Controlled Rate Editing in Time-Series Foundation Model Representations</div>
+<div class="meta-line">Authors: Alessandro Pagani, Marco Cominelli, Liying Han, Gaofeng Dong, Sergio Benini, Francesco Gringoli, Mattia Savardi, Mani B. Srivastava, Trevor Bihl, Erik P. Blasch, Daniel O. Brigham, Kara Combs, Lance M. Kaplan, Federico Cerutti</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-12-23T10:40:24+00:00 · Latest: 2026-12-24T16:59:23+00:00</div>
+<div class="meta-line">Comments: Accepted at the AI4TS Workshop at AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.38801v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.38801v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Time-series foundation models can produce accurate forecasts without revealing whether interpretable temporal attributes are accessible to controlled intervention. We study this question through Property Editing in Time-Series Foundation Model Representations (PETS-FMR): dominant frequency in synthetic sinusoids and heart rate in synthetic electrocardiograms (ECGs). A decoder-conditioned $β$-variational autoencoder reconstructs a frozen model&#x27;s hidden state from a continuous residual code and categorical conditioning embeddings. Replacing the rate embedding while retaining the residual code provides a mechanism for controlling the downstream output rate. Results from controlled experiments are presented with Chronos-2, TimesFM, and Sundial. Sinusoidal frequency transitions produce mean shifts close to the expected value across all three models. Similarly for synthetic ECGs, Chronos-2 and TimesFM produce the expected heart-rate shifts in beats per minute (BPM). Frequency probes on Chronos-2 recover the rate label from original and reconstructed hidden states with near-perfect accuracy, while the evaluated residual-code probe performs near chance. Together, these results support representation editing as a diagnostic of rate controllability, while distinguishing decodability from intervention effects and identifying the limits of synthetic, discrete-rate evaluation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Time-series foundation models can produce accurate forecasts without revealing whether interpretable temporal attributes are accessible to controlled intervention.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Drifting apart: Suomi NPP and NOAA-20 nighttime lights across the satellite switch</div>
+<div class="meta-line">Authors: Serik Iskakov</div>
+<div class="meta-line">First: 2026-12-24T16:53:01+00:00 · Latest: 2026-12-24T16:53:01+00:00</div>
+<div class="meta-line">Comments: 29 pages, 7 figures, 6 tables. Code: https://github.com/iskakovs/ntlpanel</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41248v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41248v1">PDF</a> · <a href="https://github.com/iskakovs/ntlpanel">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Satellite images of nighttime lights are widely used to measure regional economic activity. NASA&#x27;s Black Marble products, the main source of calibrated nighttime lights since 2012, were built from the VIIRS instrument on the Suomi NPP satellite, whose data delivery ended in November 2026; the series now continues from NOAA-20. I compare the two satellites&#x27; annual composites over 2018-2025, the years both observed, in 185 first-level regions of six countries that differ in latitude, climate, gas flaring and lighting: Kazakhstan, Uzbekistan, Italy, Egypt, Vietnam and Kenya. The two series drift apart in all of them. Outside gas flares, the ratio of NOAA-20 to Suomi NPP light fell by 7 to 17% between 2018-2020 and 2023-2025 and by 1.6 to 5.1% a year within regions, and NOAA-20 reads less than Suomi NPP in 183 of the 185 regions. The drift appears from the equator to 55 degrees N, with and without snow. Pixels lit in 2018 drift by 6 to 10%, most where lights are dim, and NOAA-20 records far less of the faint light that later appears in pixels dark in 2018, which adds 1 to 8 points. Against an independent product built from Suomi NPP&#x27;s own observations, Black Marble&#x27;s Suomi NPP series grows faster in lit pixels in all six countries while its NOAA-20 series stays closer, so much of the drift appears to arise in how the Suomi NPP series is produced. In Kazakhstan, studied in detail, the gap is widest in dimly lit districts, and monthly ratios do not repeat between years. A hierarchical calibration model gives correction factors with uncertainty. In a placebo switch, a naive change of satellite turns growth in lights of 12 log points into a fall of 2, while lights-GDP elasticities estimated with year effects barely move. I give practical recommendations, including on which satellite a spliced series should follow, and release the processing code as the open-source R package ntlpanel.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Satellite images of nighttime lights are widely used to measure regional economic activity.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Discovery of Novel Second-Order Nonlinear Optical Materials via Ensemble Graph Neural Networks and First-Principles Calculations</div>
+<div class="meta-line">Authors: Yomn Alkabakibi, Abudukadi Tudi, Artem R. Oganov</div>
+<div class="meta-line">First: 2026-12-24T16:40:52+00:00 · Latest: 2026-12-24T16:40:52+00:00</div>
+<div class="meta-line">Comments: 21 pages, 3 figures, 3 tables, 64 references</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41232v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41232v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Functional second-order nonlinear optical (NLO) crystals require a delicate balance of multiple, often competing properties. While a large second-harmonic generation (SHG) coefficient and a wide band gap are fundamental requirements, practical NLO performance also depends critically on refractive index, birefringence and phase-matchability, as well as thermal stability. Achieving an optimal combination of these interdependent properties remains a significant challenge, further compounded by the computational cost of evaluating them from first principles. An eleven-member ensemble of Atomistic Line Graph Neural Network (ALIGNN) models, trained to predict the Kurtz-Perry (KP) coefficient, is used to screen the Alexandria database, and every prediction carries a confidence measure from the spread of the ensemble. The 67,619 stable non-centrosymmetric structures were divided into non-cubic and cubic subsets, and three ranks of Pareto fronts of predicted coefficient against band gap were built over the full and the high-confidence set of each. Crystal structures that overlap between the ensemble&#x27;s training set and the fronts are reproduced to the ensemble&#x27;s reported accuracy. Experimentally measured NLO crystals recovered by the fronts, including CdGeAs2, LiB3O5 and Ga4PbS7, are predicted close to their measured coefficients, and for materials whose SHG response had been computed before, such as LiHgPS4, Mg(AlTe2)2 and the nitride NaNbN2, the calculations add the HSE06 band gaps and birefringences that decide their usefulness. First-principles calculations confirm 23 front members never studied for SHG as promising infrared and ultraviolet NLO materials, among them the nitride Na2HfWN4 (HSE06 gap 3.79 eV, 0.76 x AgGaS2), Be(GaS2)2 (3.00 eV, 1.17 x AgGaS2), the tellurides In2HgTe4 and Cd(Ga3Te5)2 (1.39 and 1.31 eV, 11.9 and 8.6 x AgGaS2) and the oxyfluoride Na3NbOF6 (6.07 eV, 1.2 x KDP).</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Functional second-order nonlinear optical (NLO) crystals require a delicate balance of multiple, often competing properties.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Machine learning for analog IC design: a label-free neural operator trained on electrostatic energy</div>
+<div class="meta-line">Authors: Chengcheng Qian, Gang Wang, Lutianze Xu, Xue Feng</div>
+<div class="meta-line">First: 2026-12-24T16:40:36+00:00 · Latest: 2026-12-24T16:40:36+00:00</div>
+<div class="meta-line">Comments: 40 pages, 6 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41230v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41230v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In analog integrated-circuit design, post-layout simulation decides whether a tape-out succeeds, and its credibility depends on how accurately the parasitics of the layout are captured. Especially at critical nodes storing and transferring charge, parasitic capacitance severely degrades electrical performance. Accurate extraction of parasitic capacitance relies on precise but slow field solvers, while learning-based extractors need laborious labels, give no error guarantee and lack physical constraints. When the simulation falls short, designers still revise the layout by experience, caught in a trial-and-error loop. The loop is slow not only because each step is expensive but above all because of the cross-language translation within it: the same 3D structure is described in turn by geometry, rules, electrical quantities and the engineer&#x27;s experience, and every crossing costs time and information. Our idea is to remove this translation rather than speed up a single stage. We express geometry, materials and the equations of electrostatics in one language, the electrostatic energy, whose minimum gives the capacitance, and let a neural operator learn this minimization without labels, so that one energy functional serves as the training loss, the capacitance readout and the layout gradient. On the CapBench benchmark (SkyWater 130 nm, NanGate 45 nm), the operator&#x27;s total-capacitance error is about 0.9%, lower than the 1.75% to 3.86% of supervised models trained on all labels and comparable to the disagreement between field solvers. Applied unchanged to unlabeled real layouts, its readout on held-out designs is only 1.3% above the same-mesh finite-element solution. Following the operator&#x27;s energy gradient, the method adjusts the routing of the capacitor array in an open-source analog-to-digital converter and reduces the ratio deviation of the most significant capacitor from 0.34% to 0.08%.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In analog integrated-circuit design, post-layout simulation decides whether a tape-out succeeds, and its credibility depends on how accurately the parasitics of the layout are captured.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Reactivation of Forbidden Patterns in Parrondian Chaotic Maps</div>
+<div class="meta-line">Authors: Marcelo S. Souza, Erveton P. Pinto, Rone N. da Silva, Gabriel H. U. Scudlarek, Sílvio M. Duarte Queirós, Marcelo A. Pires</div>
+<div class="meta-line">Venue: Physics Letters A; 2026</div>
+<div class="meta-line">First: 2026-12-24T16:26:22+00:00 · Latest: 2026-12-24T16:26:22+00:00</div>
+<div class="meta-line">Comments: 8 pages, 7 figures and 3 appendices</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41212v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41212v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The analysis of ordinal patterns (OPs) provides a robust framework for nonlinear time series analysis by focusing on the relative order between values rather than on the raw data per se. In turn, Parrondian chaotic maps (PCMs) are nonautonomous nonlinear dynamical systems in which the alternation between ordered states can yield chaos and vice-versa. We apply, for the first time, the OP method to characterize the temporal evolution generated by PCMs. Our results reveal an unexpected phenomenon: parameter switching reactivates ordinal patterns in the composite PCM that are forbidden in the isolated individual maps.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The analysis of ordinal patterns (OPs) provides a robust framework for nonlinear time series analysis by focusing on the relative order between values rather than on the raw data per se.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Improving precision in stepped-wedge designs with machine learning and quadratic inference functions</div>
+<div class="meta-line">Authors: Liangbo Lyu, Bingkai Wang</div>
+<div class="meta-line">First: 2026-02-10T22:39:49+00:00 · Latest: 2026-12-24T16:25:58+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2602.10348v2">Abs</a> · <a href="https://arxiv.org/pdf/2602.10348v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Precision in stepped-wedge trials can be improved by adjusting for prognostic baseline covariates and exploiting longitudinal and within-cluster correlations. Existing analytical methods typically rely on linear covariate adjustment and prespecified correlation structures, which may limit achievable precision. We propose a class of estimators for causal average treatment effects that integrates machine-learning-based covariate adjustment with quadratic inference functions (QIF) to accommodate complex outcome-covariate relationships and correlation patterns. We establish consistency and asymptotic normality under working-model misspecification, requiring mean-square convergence of nuisance estimators without imposing a specific convergence rate. We show that incorporating additional valid correlation-based estimating functions cannot increase asymptotic variance. Furthermore, we establish conditions under which the optimal outcome prediction function is invariant to the choice of correlation bases, providing a theoretical justification for optimizing covariate adjustment and correlation weighting separately. The proposed framework accommodates treatment-effect heterogeneity across exposure duration and calendar time. Simulation studies and reanalyses of two trials with contrasting design characteristics demonstrate the complementary roles of flexible covariate adjustment and correlation weighting in improving precision.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Precision in stepped-wedge trials can be improved by adjusting for prognostic baseline covariates and exploiting longitudinal and within-cluster correlations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SpatialTracker: Tracking Any 2D Pixels in 3D Space</div>
+<div class="meta-line">Authors: Yuxi Xiao, Qianqian Wang, Shangzhan Zhang, Nan Xue, Sida Peng, Yujun Shen, Xiaowei Zhou</div>
+<div class="meta-line">Venue: CVPR 2024 highlight</div>
+<div class="meta-line">First: 2024-04-05T17:59:25+00:00 · Latest: 2026-12-24T16:23:11+00:00</div>
+<div class="meta-line">Comments: Accepted to CVPR 2024 (selected as highlight paper). Project page: https://henry123-boy.github.io/SpaTracker/ v2: Corrected Table 1 PIPs/CoTracker averages and blank cell, fixed Table 2 segA arrow direction, unified duplicate DAVIS citation, and removed unused draft comments; all rankings and conclusions remain unchanged</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2404.04319v2">Abs</a> · <a href="https://arxiv.org/pdf/2404.04319v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://henry123-boy.github.io/SpaTracker/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recovering dense and long-range pixel motion in videos is a challenging problem. Part of the difficulty arises from the 3D-to-2D projection process, leading to occlusions and discontinuities in the 2D motion domain. While 2D motion can be intricate, we posit that the underlying 3D motion can often be simple and low-dimensional. In this work, we propose to estimate point trajectories in 3D space to mitigate the issues caused by image projection. Our method, named SpatialTracker, lifts 2D pixels to 3D using monocular depth estimators, represents the 3D content of each frame efficiently using a triplane representation, and performs iterative updates using a transformer to estimate 3D trajectories. Tracking in 3D allows us to leverage as-rigid-as-possible (ARAP) constraints while simultaneously learning a rigidity embedding that clusters pixels into different rigid parts. Extensive evaluation shows that our approach achieves state-of-the-art tracking performance both qualitatively and quantitatively, particularly in challenging scenarios such as out-of-plane rotation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Recovering dense and long-range pixel motion in videos is a challenging problem.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Fast Machine Learning for Science: A Community Vision</div>
+<div class="meta-line">Authors: Javier Duarte, Ryan Kastner, Thea Aarrestad, Gert Cauwenberghs, Yuan-Tang Chou, Philip Harris, Tae Min Hong, Maira Khan, Zepeng Li, Mia Liu, Yue Ma, Benedikt Maier, Joey McClenaghan, David W. Miller, Corrinne Mills, Jennifer Ngadiuba, Joseph D. Osborn, Rayan Saab, Jan-Frederik Schulte, Nhan Tran, Daniel Abadjiev, G Abarajithan, Sagar Addepalli, Divij Agarwal, Samer Ali, Kevin H. Alvarez, Chiara Amendola, Benedict Armstrong, Aman Arora, Akbota Assan, Curt Bansil, Daniel Baxter, Doug Berry, Prajita Bhattarai, Giulio Bianchini, Oleksandr Borysov, Daniel Bowring, Davide Braga, Grace Bratrud, Samuel Kai Bright-Thonney, Christopher Edward Brown, Luca Buonanno, David Burnette, Ivan Amos Cali, Ana Sofía Calle Muñoz, Ben Carlson, Richard Cavanaugh, Buğra Ceylan, Fabien Chaix, Chia-En Chang, Deep Chatterjee, Frederic T. Chong, Seokju Chung, Diego Ciangottini, Noah Clarke Hall, Miles Cochran-Branson, Max Michael Cohen, Isaiah Conway, Arianna Cox, Matteo Cremonesi, Dimitrios Danopoulos, Arghya Ranjan Das, Abhilasha Dave, André David, Suleyman Demirsoy, Dmitri Peter Demler, Paul Devouge, Giuseppe Di Guglielmo, Karri Folan Di Petrillo, Daniel Diaz, Jennet Dickinson, Sebastian Dittmeier, Rotem Dover, Raymond Duenas, Yuvaraj Elangovan, Farah Fahim, Yongbin Feng, Georgios Flengas, Abhijith Gandrakota, Dolores Garcia, Daniel Gaytan-Villarreal, Donatella Genovese, Lino Oscar Gerlach, Manuel Giffels, Sabrina Giorgetti, Maciej Mikolaj Glowacki, Julia Gonski, Shitij Govil, Lindsey Gray, Eilam Gross, Andi Gu, Madhusudan Gujral, Aarush Gupta, Bhavya Gupta, Harshul Gupta, Rajat Gupta, Ramya Gurunathan, Cong Hao, Ciaran Hasnip, Benjamin Hawks, Fabian Helmberger, Javier Hernandez Nicolau, James Hirschauer, Duc Hoang, Abraham Thomas Holtermann, Sterre Hoogendoorn, Eliza Howard, Shih-Chieh Hsu, Yu-Hao Hu, James Ignowski, Gian Michele Innocenti, Angelos Ioannou, Harish Jamakhandi, Thomas Owen James, David Jiang, Chenyang Jin, Yuheon Joh, Xiangyang Ju, Nilotpal Kakati, Georgia Karagiorgi, Erik Katsavounidis, Jan Kieseler, Dmitry Kondratyev, Nikos Konstantinidis, Marius Snella Köppel, Rachel Kovach-Fuentes, Steven Krave, Shiqi Kuang, Chih-Chun Kuo, Ka Hei Martin Kwok, Lauri Laatu, Bo-Cheng Lai, Kam Wai Lai, Jelena Lalic, Jeremy Lau, Kibeck Trevin Lee, Elias Leutgeb, Pan Li, Ron Lipton, Mira Littmann, Qibin Liu, Vaibhav Lohia, Vladimir Loncar, Karma Luitel, Wayne Luk, Zhenghua Ma, Abdulrahman Mahmoud, Amit Majumdar, Petar Maksimovic, Nicholas Manganelli, Vittorio Marinozzi, Paula Martinez Suarez, Peter Eduard Meiring, Andres Meza, Siqi Miao, Ryan Michaud, Amitav Mitra, Jovan Mitrevski, Jason Mohoney, Romina Soledad Molina, John Moon, Eric Moreno, Dania Mosuli, Aishwarya Natarajan, Mark S. Neubauer, Stephen Neuendorffer, Tan Nguyen, Marc D. Nichitiu, Aidan Nicholas, Alisa Nikiforova, Andrzej Novak, Noah Paladino, Benjamin Parpillon, Joosep Pata, Jannicke Pearkes, Kevin Pedro, Vasilije Perovic, Vila Andela Petrovic, Tu Pham, Maurizio Pierini, Philip Ploner, Doru Thom Popovici, Rose Powers, Zhiqiang Que, Adam Quinn, Benjamin Ramhorst, Dylan Sheldon Rankin, Christina Reissel, Francesco Restuccia, Benedikt Riedel, Benjamin Ryan Roberts, Stephen Roche, Jack Patrick Rodgers, Benjamin Rosser, Leo Rozanov, T. Konstantin Rusch, Mehmet Özgür Sahin, Jean-Baptiste Sauvan, Ellison Scheuller, Jeff Schneider, Matthias Schnepf, David Schultz, Sergey Alexander Scoville, John Shalf, Aadeesh Sharma, Danush Shekar, Timothy Sherwood, David Shih, Ricardo Silvestre, Arnav Chandra Singh, Pritam Singh, Rohit Sonker, Brock Sorenson, Daniele Spiga, Maria Spiropulu, Stoyan Stoynev, Sioni Paris Summers, Chang Sun, Morris Swartz, Jen Switzer, Chinar Syal, Tara Tahseen, Noam Tal Hod, Alexander Tapper, Mahidhar Tatineni, Kazuhiro Terao, Adam Thompson, Amit Ranjan Trivedi, Ho Fung Tsoi, Keith Ulmer, Liv Helen Våge, Mario Vega, Pedro Vicente Leitao, Keerthivasan Vijayakumar, Mohammad Abrar Wadud, Grace Wagner, Matthew R. Walter, Aaron Wang, Hershel Weiner, Benjamin Weiss, Jason Weitz, Olivia Weng, Andrew Whitbeck, Kyle Woodworth, Alan Xia, Bowen Xiao, Aiken Xie, Ioannis Xiotidis, Yue Xu, Xiaokun Yang, Susanne F. Yelin, Deniz Yilmaz, Kyungseop Yoon, Tsz Ngong You, Aaron R. Young, Rose Yu, Bakhtiar Zadeh, Yiyang Zhao, Zihan Zhao, Reng Zheng, Danial Zuberi</div>
+<div class="meta-line">First: 2026-12-22T16:52:31+00:00 · Latest: 2026-12-24T16:18:10+00:00</div>
+<div class="meta-line">Comments: 64 pages, 42 figures, 2 tables. Roadmap based on the 7th Fast Machine Learning for Science Conference (UC San Diego, August 31 - September 4, 2026). Submitted to PRX Intelligence</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.37467v3">Abs</a> · <a href="https://arxiv.org/pdf/2612.37467v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The fast machine learning (ML) community has demonstrated that ML can operate within the real-time constraints of scientific experiments. This roadmap draws on 65 contributions to the 7th Fast Machine Learning for Science Conference and looks ahead 5-10 years. Over this period, the field is expanding beyond particle physics into many other domains such as fusion energy, quantum computing, neutrino and dark matter experiments, gravitational-wave astronomy, accelerator control, materials science, and superconducting magnets, and its focus is shifting from fast inference toward adaptive, closed-loop scientific instruments for current and future experiments. We review progress and identify open challenges in efficient algorithms, hardware and toolchains, intelligence at the sensor, real-time ML across science, inference as a service, and community infrastructure and benchmarks, as well as emerging directions such as foundation models and artificial intelligence (AI) agents. For each area, we propose shared milestones for the community.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The fast machine learning (ML) community has demonstrated that ML can operate within the real-time constraints of scientific experiments.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Silicon Politics: Predicting the Referendum Votes of Swiss Parliamentarians and Voters from Their Posts</div>
+<div class="meta-line">Authors: Raymond Duch, Laurenz Guenther, Raymond Low</div>
+<div class="meta-line">First: 2026-12-24T16:14:22+00:00 · Latest: 2026-12-24T16:14:22+00:00</div>
+<div class="meta-line">Comments: Pre-registered (OSF, 10 September 2026); voter forecasts deposited on Zenodo the day before the ballot (DOI 10.5281/zenodo.24638114)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41197v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41197v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Whether politicians share the views of the people they represent is a founding question of the study of representation, but politicians and voters are rarely measured on the same scale. We build a digital twin of each politician and voter (a language model conditioned on their public posts) and measure their policy positions with one instrument, checking the measurements against recorded behaviour on identical choices. Swiss referendums make this possible: members of parliament cast recorded votes on each proposal months before the electorate decides it. The two sides supply two different pre-registered tests. For 146 members of the National Council, whose votes are individually recorded, the models correctly predicted 83 and 86 per cent of 1,371 votes on ten proposals, 12 to 15 percentage points better than the pre-registered benchmark. For 654 ordinary voters, whose ballots are secret, the models&#x27; answers were weighted to the electorate and deposited as forecasts the day before three national ballots; the two models that answered every question missed the official results by 5 to 8 percentage points, against 2 to 4 for published polls. Before the ballot, the forecasts pointed to the proposal with the largest gap between chamber and electorate.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Whether politicians share the views of the people they represent is a founding question of the study of representation, but politicians and voters are rarely measured on the same scale.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Firm Entry, Timing, and Market Choice in Cournot and Stackelberg Duopoly</div>
+<div class="meta-line">Authors: Agim Kukeli, Benjamin Widner, Xiaoran Fan, John Pike</div>
+<div class="meta-line">First: 2026-12-24T16:07:43+00:00 · Latest: 2026-12-24T16:07:43+00:00</div>
+<div class="meta-line">Comments: 18 pages, 4 figures. Accepted for publication in Games</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41189v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41189v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">This paper develops a dynamic model of firms&#x27; entry timing and market choice under demand shocks and strategic interaction. Competing firms decide whether to enter early or delay, and whether to produce domestically or abroad, before making output decisions. We derive closed-form quantity games for Cournot equilibrium output and the Stackelberg hierarchy. With minimal assumptions, the study establishes conditions for symmetric and asymmetric entry and location choices, as well as fully mixed symmetric equilibria. We identify the cost-demand shock (premium) threshold that determines firms&#x27; entry timing and location. The model also shows how firms may randomize over both entry timing and location when strategic incentives interact with demand shocks. Numerical examples are provided. Timing, location, and mixed-strategy choices determine market structure and firms&#x27; competitive position. By modeling firms&#x27; joint decisions about when and where to enter, the study offers a framework for understanding their behavior.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">This paper develops a dynamic model of firms&#x27; entry timing and market choice under demand shocks and strategic interaction.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Safety-Critical Adaptive Impedance Control via Nonsmooth Control Barrier Functions under State and Input Constraints</div>
+<div class="meta-line">Authors: Faisal Lawan, Xiaoran Han, Joaquin Carrasco, Barry Lennox, Xiaoxiao Cheng</div>
+<div class="meta-line">First: 2026-05-27T12:04:03+00:00 · Latest: 2026-12-24T16:06:12+00:00</div>
+<div class="meta-line">Comments: 13 pages, 5 figures, 5 tables. A preliminary version of this work was presented at the 65th IEEE Conference on Decision and Control (CDC 2026)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2605.28367v6">Abs</a> · <a href="https://arxiv.org/pdf/2605.28367v6">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Physical human-robot interaction requires compliant control that accommodates uncertain manipulator dynamics and external contact forces while respecting joint position, joint velocity, actuator torque, and torque-rate constraints. Combining online adaptation with a safety filter creates a structural conflict: adaptation driven directly by the impedance error learns against constraint-induced modifications. This paper presents a safety-critical adaptive impedance controller that decouples plant-model mismatch from safety-filter intervention. A composed position-velocity nonsmooth control barrier function (NCBF) encodes symmetric and asymmetric joint limits within a single relative-degree-one constraint with complete four-quadrant feasibility guarantees. A torque-normalised exact-penalty quadratic programme enforces hard NCBF bounds while preserving actuator torque and torque-rate limits whenever zero-slack feasibility holds, and a safety disturbance observer tightens the barrier bounds via a parameter-free direct exponential margin. The constrained command drives a linear reference model whose tracking error updates the weights of a normalised single-hidden-layer neural network online via $Γ$-projection. We establish local Lipschitz regularity, forward invariance of the safe set, uniformly ultimately bounded impedance tracking, and sampled-data velocity-barrier safety. Simulations in Newton on the 7-DoF Kinova Gen3 and Franka Emika Panda manipulators under up to 70% per-link model mismatch demonstrate consistent constraint satisfaction and adaptation windup suppression across distinct manipulator platforms.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Physical human-robot interaction requires compliant control that accommodates uncertain manipulator dynamics and external contact forces while respecting joint position, joint velocity, actuator torque, and torque-rate constraints.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Algebraic-to-Exponential Blow-Up Bounds for Three-Dimensional Navier--Stokes Flows in Nonhomogeneous Lei--Lin--Gevrey Spaces</div>
+<div class="meta-line">Authors: Lotfi Jlali</div>
+<div class="meta-line">First: 2026-12-24T15:56:25+00:00 · Latest: 2026-12-24T15:56:25+00:00</div>
+<div class="meta-line">Comments: 19 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41169v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41169v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In this paper, we investigate the finite-time blow-up behavior of maximal solutions to the three-dimensional incompressible Navier--Stokes equations in nonhomogeneous Lei--Lin--Gevrey spaces $\mathcal{X}_{a,γ}^{-1,ρ} (\mathbb{R}^3)$, where $a&gt;0$, $γ\in(0,1)$, and $ρ\geq-1$. We first establish a blow-up criterion in the underlying functional space and prove that finite-time blow-up necessarily implies the divergence of a suitable time integral involving a Gevrey norm. We then derive an explicit algebraic lower bound for the nonhomogeneous Fourier norm $\mathcal{X}^{0,ρ+1}$, describing its growth as the solution approaches its finite maximal existence time. Furthermore, under the additional assumption that the initial velocity belongs to $L^2(\mathbb{R}^3)$, we establish an exponential- type lower bound in the original nonhomogeneous Lei--Lin--Gevrey space. Our approach combines nonlinear Fourier estimates, nonhomogeneous interpolation inequalities, energy estimates, and the power-series expansion of the Gevrey weight. In particular, the algebraic lower bound, together with the Gevrey structure, leads to an exponential growth constraint as the maximal existence time is approached. These results provide a quantitative description of possible finite-time blow-up in nonhomogeneous Fourier--Gevrey spaces for the three-dimensional Navier--Stokes equations.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In this paper, we investigate the finite-time blow-up behavior of maximal solutions to the three-dimensional incompressible Navier--Stokes equations in nonhomogeneous Lei--Lin--Gevrey spaces $\mathcal{X}_{a,γ}^{-1,ρ} (\mathbb{R}^3)$, where $a&gt;0$, $γ\in(0,1)$, and $ρ\geq-1$.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Mesoscopic irreversible thermodynamics: Microscopic foundations, macroscopic correspondence, and tests of coherent dynamics</div>
+<div class="meta-line">Authors: Giorgio Sonnino</div>
+<div class="meta-line">First: 2026-12-24T15:55:31+00:00 · Latest: 2026-12-24T15:55:31+00:00</div>
+<div class="meta-line">Comments: 30 pages, 5 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.41166v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.41166v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Canonical commutation relations and a dimensionless quantization coefficient were introduced as postulates in an earlier formulation of mesoscopic irreversible thermodynamics. We investigate their microscopic foundations, physical interpretation, and experimental consequences. First, calibrated quantum Brownian observables and collective fluctuation limits realize the canonical algebra under stated conditions. A quadratic tracer-reservoir model also recovers classical irreversible transport in a sequential limit. Second, equilibrium current correlations and finite molecular momentum transfers determine the material - and preparation-dependent coefficient $β_T$. In a nonlinear dressed band, collisional and dc-response calibrations give $β_T\simeq3.08\times10^{-4}$ but differ by $0.0218\%$. Third, canonical uncertainties and thermodynamic uncertainty relations constrain different observables. Their coexistence is demonstrated in models with specified hypotheses. Fourth, we identify the coherent entropy-rate operator with calibrated kinetic energy in the Brownian model, establish its relation to the formal time derivative, and distinguish its spectral spacings from measurable reservoir heat exchange. The symmetric and skew parts of the transport tensor have different geometrical and dynamical roles; the microscopic identification of the local skew tensor remains open. Finally, the coherent equation predicts a vanishing fourth finite difference under canonical force translations. A conventional nonlinear band instead gives an ideal interferometric phase of $-1.37$ rad in 10 ms. With independent sector and force calibration, this provides a quantitative test of the proposed closure. The results connect the earlier mesoscopic postulates to microscopic transport and identify conditions under which their physical content can be tested.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Canonical commutation relations and a dimensionless quantization coefficient were introduced as postulates in an earlier formulation of mesoscopic irreversible thermodynamics.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Score-Based Modeling of Effective Langevin Dynamics with State-Dependent Mobility</div>
+<div class="meta-line">Authors: Ludovico T. Giorgini</div>
+<div class="meta-line">First: 2026-04-27T01:58:16+00:00 · Latest: 2026-12-24T15:51:08+00:00</div>
+<div class="meta-line">Comments: 52 pages, 13 figures. Revised version with a new appendix on generalized least-squares calibration. Code available at https://github.com/ludogiorgi/StateDependentMobility.jl (commit a2e4a36)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2604.23952v4">Abs</a> · <a href="https://arxiv.org/pdf/2604.23952v4">PDF</a> · <a href="https://github.com/ludogiorgi/StateDependentMobility.jl">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In a previous work [L. T. Giorgini, Phys. Rev. E 114, L012102 (2026)], we introduced stochastic reduced-order models that reproduce by construction the stationary density and short-time correlations of the observed variables, using a constant mobility matrix and the score, the gradient of the logarithm of this density. Here we generalize the framework to state-dependent mobilities, calibrated so that the model also reproduces the finite-lag correlation functions of chosen target observables. The calibration uses exact finite-lag forms of the generalized fluctuation-dissipation theorem, which express time derivatives of lagged correlations as averages over observed pairs of states and are linear in the mobility. When the mobility is expanded on a basis of known fields, its coefficients follow from a least-squares problem involving only the stationary score, and the observables and basis are selected by data-driven diagnostics. Otherwise, a neural-network mobility is calibrated through the conditional score of the finite-time transition density. We validate the approach analytically on a Cox-Ingersoll-Ross process and numerically on a two-dimensional nonequilibrium diffusion with multiplicative noise and a 36-dimensional soft-spin Landau-Lifshitz chain. Both methods reproduce the stationary statistics and the target correlations accurately. Because the identities can be integrated between consecutive lags, so that no time derivatives need to be estimated, the recovered drift and diffusion are much less sensitive to coarse sampling than Kramers-Moyal estimates, which require short sampling intervals. Calibration requires no simulation of the model and applies to high-dimensional systems.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In a previous work [L.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261225_1525.html">20261225_1525</a>
+<a href="archive/20261112_0916.html">20261112_0916</a>
+<a href="archive/20261109_0639.html">20261109_0639</a>
+<a href="archive/20261108_0629.html">20261108_0629</a>
+<a href="archive/20261105_0810.html">20261105_0810</a>
+<a href="archive/20261102_0634.html">20261102_0634</a>
+<a href="archive/20261101_0609.html">20261101_0609</a>
+<a href="archive/20261029_0657.html">20261029_0657</a>
+<a href="archive/20261026_0522.html">20261026_0522</a>
+<a href="archive/20261025_0524.html">20261025_0524</a>
+<a href="archive/20261022_0604.html">20261022_0604</a>
+<a href="archive/20261019_0514.html">20261019_0514</a>
+<a href="archive/20261018_0512.html">20261018_0512</a>
+<a href="archive/20261015_0601.html">20261015_0601</a>
+<a href="archive/20261012_0640.html">20261012_0640</a>
+<a href="archive/20261011_0611.html">20261011_0611</a>
+<a href="archive/20261008_0727.html">20261008_0727</a>
+<a href="archive/20261005_0611.html">20261005_0611</a>
+<a href="archive/20261004_0558.html">20261004_0558</a>
+<a href="archive/20261001_0647.html">20261001_0647</a>
+<a href="archive/20260928_0550.html">20260928_0550</a>
+<a href="archive/20260927_0546.html">20260927_0546</a>
+<a href="archive/20260924_0559.html">20260924_0559</a>
+<a href="archive/20260921_0510.html">20260921_0510</a>
+<a href="archive/20260920_0515.html">20260920_0515</a>
+<a href="archive/20260917_0555.html">20260917_0555</a>
+<a href="archive/20260913_0510.html">20260913_0510</a>
+<a href="archive/20260910_0530.html">20260910_0530</a>
+<a href="archive/20260907_0502.html">20260907_0502</a>
+<a href="archive/20260906_0455.html">20260906_0455</a>
+<a href="archive/20260903_0532.html">20260903_0532</a>
+<a href="archive/20260831_0550.html">20260831_0550</a>
+<a href="archive/20260830_0530.html">20260830_0530</a>
+<a href="archive/20260827_0536.html">20260827_0536</a>
+<a href="archive/20260824_0320.html">20260824_0320</a>
+<a href="archive/20260823_0319.html">20260823_0319</a>
+<a href="archive/20260820_0321.html">20260820_0321</a>
+<a href="archive/20260817_0318.html">20260817_0318</a>
+<a href="archive/20260816_0319.html">20260816_0319</a>
+<a href="archive/20260813_0400.html">20260813_0400</a>
+<a href="archive/20260810_0330.html">20260810_0330</a>
+<a href="archive/20260809_0326.html">20260809_0326</a>
+<a href="archive/20260806_0423.html">20260806_0423</a>
+<a href="archive/20260803_0408.html">20260803_0408</a>
+<a href="archive/20260802_0408.html">20260802_0408</a>
+<a href="archive/20260730_0410.html">20260730_0410</a>
+<a href="archive/20260727_0411.html">20260727_0411</a>
+<a href="archive/20260726_0409.html">20260726_0409</a>
+<a href="archive/20260723_0410.html">20260723_0410</a>
+<a href="archive/20260720_0406.html">20260720_0406</a>
+<a href="archive/20260719_0403.html">20260719_0403</a>
+<a href="archive/20260716_0405.html">20260716_0405</a>
+<a href="archive/20260713_0405.html">20260713_0405</a>
+<a href="archive/20260712_0404.html">20260712_0404</a>
+<a href="archive/20260709_0419.html">20260709_0419</a>
+<a href="archive/20260706_0411.html">20260706_0411</a>
+<a href="archive/20260705_0408.html">20260705_0408</a>
+<a href="archive/20260702_0447.html">20260702_0447</a>
+<a href="archive/20260629_0411.html">20260629_0411</a>
+<a href="archive/20260628_0422.html">20260628_0422</a>
+<a href="archive/20260625_0445.html">20260625_0445</a>
+<a href="archive/20260622_0422.html">20260622_0422</a>
+<a href="archive/20260621_0414.html">20260621_0414</a>
+<a href="archive/20260618_0503.html">20260618_0503</a>
+<a href="archive/20260615_0416.html">20260615_0416</a>
+<a href="archive/20260614_0413.html">20260614_0413</a>
+<a href="archive/20260611_0525.html">20260611_0525</a>
+<a href="archive/20260608_0409.html">20260608_0409</a>
+<a href="archive/20260607_0408.html">20260607_0408</a>
+<a href="archive/20260604_0547.html">20260604_0547</a>
+<a href="archive/20260601_0406.html">20260601_0406</a>
+<a href="archive/20260531_0406.html">20260531_0406</a>
+<a href="archive/20260528_0459.html">20260528_0459</a>
+<a href="archive/20260524_0405.html">20260524_0405</a>
+<a href="archive/20260521_0459.html">20260521_0459</a>
+<a href="archive/20260518_0403.html">20260518_0403</a>
+<a href="archive/20260517_0402.html">20260517_0402</a>
+<a href="archive/20260514_0430.html">20260514_0430</a>
+<a href="archive/20260511_0400.html">20260511_0400</a>
+<a href="archive/20260510_0356.html">20260510_0356</a>
+<a href="archive/20260507_0419.html">20260507_0419</a>
+<a href="archive/20260504_0353.html">20260504_0353</a>
+<a href="archive/20260503_0353.html">20260503_0353</a>
+<a href="archive/20260430_0409.html">20260430_0409</a>
+<a href="archive/20260427_0344.html">20260427_0344</a>
+<a href="archive/20260426_0342.html">20260426_0342</a>
+<a href="archive/20260423_0403.html">20260423_0403</a>
+<a href="archive/20260420_0340.html">20260420_0340</a>
+<a href="archive/20260419_0339.html">20260419_0339</a>
+<a href="archive/20260416_0402.html">20260416_0402</a>
+<a href="archive/20260413_0337.html">20260413_0337</a>
+<a href="archive/20260412_0333.html">20260412_0333</a>
+<a href="archive/20260409_0358.html">20260409_0358</a>
+<a href="archive/20260406_0332.html">20260406_0332</a>
+<a href="archive/20260405_0329.html">20260405_0329</a>
+<a href="archive/20260402_0405.html">20260402_0405</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>

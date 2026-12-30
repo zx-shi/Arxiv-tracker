@@ -1,0 +1,749 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递 - AI</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#7c3aed;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#7c3aed;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递 - AI</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-30 08:06</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261230_0806</div>
+    <div class="row"><div class="card">
+<div class="title">Reelvolve: Recursively Self-Evolving Code-Video Agents</div>
+<div class="meta-line">Authors: Merrick Lei, Yujia Zhang, Longbin Ji, Kaifei Wang, Xiaodi Li, Le Wang, Quande Liu, Xi Chen</div>
+<div class="meta-line">First: 2026-12-28T18:59:43+00:00 · Latest: 2026-12-28T18:59:43+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45391v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45391v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://reelvolve.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video&#x27;s crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Local Equilibrium Adaptation of Foundation Models for MRI Reconstruction</div>
+<div class="meta-line">Authors: Valiyeh A. Nezhad, Tolga Çukur</div>
+<div class="meta-line">First: 2026-12-23T21:27:57+00:00 · Latest: 2026-12-28T18:59:28+00:00</div>
+<div class="meta-line">Comments: 10 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.39993v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.39993v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Medical foundation models (FMs) offer access to rich visual representations learned from multimodal datasets substantially larger than raw k-space datasets typically available to build MRI reconstruction models. However, their use in MRI has primarily focused on downstream image analysis, whereas recent attempts to incorporate their pretrained representations into image formation through feature-based regularization or unrolling have yielded limited gains over task-specific reconstruction methods. Here we propose LEAF-MRI, a physics-aware adaptation framework that reconciles pretrained priors with subject-specific measurements by establishing local equilibria at successive decoder stages of a frozen FM. Each local equilibrium adapter guides iterative refinement of a separate image-domain reconstruction state under a fixed decoder representation, restricting learned corrections to the nullspace of a stage-specific imaging operator. As the reconstruction state propagates across adapters at finer resolutions, adapter-matched data consistency incorporates progressively larger regions of acquired k-space. By decoupling iterative image refinement from the propagation of pretrained representations, LEAF-MRI computes multiple local equilibria with a single forward pass through the FM. Our theoretical analysis characterizes the uniqueness and convergence of local equilibria and explains how iterative refinement within each adapter reduces sensitivity to initialization, limiting the propagation of reconstruction errors across adapters. With less than 1% of the FM parameter count trainable, LEAF-MRI attains similar performance across FM backbones, and outperforms data-driven adaptation and unrolled integration of the same backbones as well as state-of-the-art task-specific and FM-based reconstruction methods in nearly all within- and cross-dataset evaluations on brain and knee MRI.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Medical foundation models (FMs) offer access to rich visual representations learned from multimodal datasets substantially larger than raw k-space datasets typically available to build MRI reconstruction models.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation</div>
+<div class="meta-line">Authors: Yu-Yang Sheng, Chang-Hsun Wu, Kuei-Chun Wang, Hung-Kai Chung, Sheng-Yu Huang, Chi-Pin Huang, Yu-Chiang Frank Wang</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-12-28T18:59:09+00:00 · Latest: 2026-12-28T18:59:09+00:00</div>
+<div class="meta-line">Comments: ICLR 2027. Project page: https://look-ahead-together.github.io</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45387v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45387v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://look-ahead-together.github.io">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a trade-off between decentralized policies that preserve per-robot controllers but lack global coordination context, and centralized policies that model team interactions but tightly couple coordination with joint action generation. In this paper, we introduce a multi-robot manipulation framework built on the principle of Look Ahead Together, Act Locally. Our method separates coordination from control through a shared predictive Brain and individual Action Experts. Given all robots&#x27; observations and a language instruction, the Brain learns a shared prediction of the collaborative future through alignment with future multi-view 3D features, and derives corresponding guidance for each Action Expert. The frozen Brain then guides independently adapted single-robot policies, enabling coordinated action while preserving their modularity. Experiments on RoboFactory and bimanual tasks in RoboTwin 2.0 demonstrate 86.8% and 73.5% average success rates, respectively, consistently outperforming decentralized and centralized baselines while preserving a modular interface that enables individual experts to be replaced without retraining the Brain or other controllers.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Beyond Invariance: Learning Typed Multiview Representations</div>
+<div class="meta-line">Authors: Ashley Leung, Jerred Chen, Jacob Lin, Simon Weber, Ronald Clark</div>
+<div class="meta-line">First: 2026-12-28T18:59:09+00:00 · Latest: 2026-12-28T18:59:09+00:00</div>
+<div class="meta-line">Comments: Project page: https://leungashley.com/beyond-invariance/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45388v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45388v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision foundation models provide powerful representations for a wide range of visual tasks. Recent multiview approaches improve their cross-view consistency by enforcing feature invariance across viewpoints. However, this suppresses view-dependent geometric information. In this work, we propose typed multiview representations that explicitly separate invariant and equivariant features. Building on DINOv3, we learn scalar, vector, and tensor features that transform according to different representations of $\mathrm{SO}(3)$. Our training combines dense correspondence supervision for invariant features with Procrustes-based rotation supervision for equivariant features. We evaluate on point correspondence, semantic segmentation, surface normal prediction, and principal curvature anisotropy estimation. Experiments show that explicitly modelling geometric transformation properties improves 3D understanding while preserving multiview consistency.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Vision foundation models provide powerful representations for a wide range of visual tasks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CodePlot-CoT-R1: Reinforced Mathematical Visual Reasoning By Thinking with Code-Driven Images</div>
+<div class="meta-line">Authors: Chengqi Duan, Kaiyue Sun, Rongyao Fang, Ke Wang, Zhekai Chen, Ruichuan An, Yueman Feng, Hongsheng Li, Yi Ma, Manyuan Zhang, Xihui Liu</div>
+<div class="meta-line">First: 2026-12-28T18:59:05+00:00 · Latest: 2026-12-28T18:59:05+00:00</div>
+<div class="meta-line">Comments: Journal Extension of the CVPRF paper CodePlot-CoT: Mathematical Visual Reasoning by Thinking with Code-Driven Images</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45386v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45386v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Mathematical reasoning often requires visual constructions, such as auxiliary lines or function plots. Text-only reasoning cannot directly inspect these constructions, while generating images in pixel space offers limited control over geometric relationships. We present CodePlot-CoT-R1, a framework that interleaves mathematical reasoning with executable plotting code. The model observes each rendered figure before continuing its derivation. We construct Math-VR, a bilingual dataset and benchmark with 89,075 distinct problems, and develop MatplotCode to convert diagrams into plotting scripts for supervised fine-tuning. Supervised models tend to reproduce the plotting habits of their training examples, even when a diagram is unnecessary. To encourage exploration without compromising code reliability, we introduce Decoupled Group Relative Policy Optimization. It assigns separate gradient weights and regularization strengths to reasoning and code, and uses figure quality to guide code generation alongside mathematical correctness. On Math-VR, overall answer accuracy rises from 22.1% for the supervised model to 26.3% for CodePlot-CoT-R1. On the text-only subset, CodePlot-CoT-R1 outperforms the base model by 25.8 percentage points. It also improves accuracy on MathVision-mini and GSM8K while plotting less often.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Mathematical reasoning often requires visual constructions, such as auxiliary lines or function plots.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">LexA: Scaling Language Model Adaptation Beyond GPU Memory</div>
+<div class="meta-line">Authors: Woomin Song, JB Kim, Daewon Choi, Saket Dingliwal, Jinwoo Shin, Aram Galstyan</div>
+<div class="meta-line">First: 2026-12-28T18:59:05+00:00 · Latest: 2026-12-28T18:59:05+00:00</div>
+<div class="meta-line">Comments: Project page: https://woominsong.github.io/lexa/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45385v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45385v1">PDF</a> · <a href="https://github.com/woominsong/LexA">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://woominsong.github.io/lexa/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Parameter-efficient fine-tuning (PEFT) enables adaptation of pretrained language models, but scaling trainable capacity typically increases GPU memory costs. We introduce LexA, a CPU-backed lexical adapter that scales post-training capacity through a CPU-resident embedding bank coupled with a compact GPU-resident module. LexA selects informative lexical patterns from the adaptation corpus and integrates their embeddings into the frozen backbone through context-dependent gating. Predictable lexical addressing enables early prefetching and fine-grained CPU-GPU transfers, while sparse access and deferred optimizer updates enable efficient training with the embedding bank residing in CPU memory. On a synthetic biography benchmark, expanding the lexical bank from 4K to 128K entries improves QA accuracy from 26.65% to 88.76% while keeping GPU-resident adapter parameters fixed at 10.10M, outperforming BoRA&#x27;s 71.81% with 43.59M parameters. LexA also improves knowledge acquisition on WikiDYK (33.63% vs. 25.64% for LoRA) and achieves comparable or better performance on downstream tasks. Scaling the CPU-resident bank from 16K to 256K entries maintains nearly constant training throughput with modest GPU memory growth. Code is available at https://github.com/woominsong/LexA.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Parameter-efficient fine-tuning (PEFT) enables adaptation of pretrained language models, but scaling trainable capacity typically increases GPU memory costs.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models</div>
+<div class="meta-line">Authors: Kinga Tshering, Sumon Das, Shahriyar Zaman Ridoy, Md. Samiul Alim, Azmine Toushik Wasi, Dong-Kyu Chae, Mohammad Ali Moni</div>
+<div class="meta-line">First: 2026-12-28T18:58:01+00:00 · Latest: 2026-12-28T18:58:01+00:00</div>
+<div class="meta-line">Comments: Preprint. Under review</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45380v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45380v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Fine-tuning can raise a benchmark score while lowering answer accuracy: on GSM8K, supervised fine-tuning (SFT) of Gemma 2 2B raises joint success, the share of responses that the evaluator both accepts and marks correct, by 9.11 percentage points, yet lowers extracted-answer accuracy by 10.89 points on the same questions. We introduce the Paired Acceptance-Correctness Audit (PACA), which pairs responses before and after SFT and tracks acceptance and correctness separately. Auditing 15 checkpoints (270M-8B) on three English benchmarks with 300 questions, and five of them on 600 further questions, we find that most of the measured gain is acceptance, which rises by 38.37 points against 7.84 for accuracy. Because part of the newly accepted output is wrong, accepted errors rise by 23.17 points. Net gains also hide previously correct answers that become incorrect, and the choice of metric can change the verdict on SFT. When five checkpoints are rerun with longer generation limits on two benchmarks, the rise in accepted errors is stable, but the pooled accuracy change turns from positive to negative; training on permuted labels leaves the acceptance gain intact but not the accuracy gain. We recommend reporting acceptance, correctness, and paired transitions together.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Fine-tuning can raise a benchmark score while lowering answer accuracy: on GSM8K, supervised fine-tuning (SFT) of Gemma 2 2B raises joint success, the share of responses that the evaluator both accepts and marks correct, by 9.11 percentage points, yet lowers extracted-answer accuracy by 10.89 points on the same questions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents</div>
+<div class="meta-line">Authors: Chongyu Fan, Gaowen Liu, Ramana Rao Kompella, Sijia Liu</div>
+<div class="meta-line">First: 2026-12-28T18:57:20+00:00 · Latest: 2026-12-28T18:57:20+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45377v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45377v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control. End-to-end policies, i.e., vision-language-action models (VLAs) and world-action models (WAMs), entangle 3D geometry and kinematics inside their weights and degrade under spatial perturbations. Frontier-model agents incur high API costs and latency. Compact vision-language model (VLM) agents rely on external SAM 3 detectors and auxiliary VLAs, or discretize outputs into coarse step tokens. We introduce PodeRUA, a robot-use agent (RUA) built on code at every stage. Its 2B VLM, PodeRUA-2B, runs without external detectors or frontier models. The agent acts in code: Every turn, PodeRUA-2B writes a Python cell that predicts 2D positions in the camera image and 3D offsets as arguments to harness primitives. The harness has 9 primitives in three modules (state manager, 3D vision solver, and motion controller). It deprojects 2D positions to 3D points, switches between global and wrist cameras, and keeps the code history across turns. Code also writes its training data: Code engines, one per task cluster, convert offline simulator rollouts into multi-turn Python cells without frontier-model calls. Code further accelerates inference: A smaller vocabulary, 8-bit quantization, and code-template-based speculative decoding reduce per-turn latency from 1.17 s to 0.22 s on a single GPU without sacrificing success rate. As a result, a successful episode requires less model inference time (0.6 s) than VLAs such as $π_{0.5}$ (4.1 s). Across 82 tasks, PodeRUA-2B reaches 90.2% success on LIBERO and retains 58.7% on the perturbed LIBERO-PRO suites, where the compared end-to-end policies retain at most 50.0%. On bimanual RoboDojo, it reaches 30.1%, ahead of $π_{0.5}$ (6.9%). On a real Franka arm, it succeeds in 84.4% of trials over three tasks.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Large Language Models Can Edit Robot Policies in Weight Space</div>
+<div class="meta-line">Authors: Sungmin Cho, Jangwon Kim, Jongsoo Lee, Soohee Han</div>
+<div class="meta-line">First: 2026-12-09T06:15:41+00:00 · Latest: 2026-12-28T18:57:18+00:00</div>
+<div class="meta-line">Comments: 18 pages, 5 figures, 8 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.14417v3">Abs</a> · <a href="https://arxiv.org/pdf/2612.14417v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://edit-policy.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Adapting pretrained robot control policies after deployment remains challenging. Conventional adaptation methods often require additional training and extensive interaction with the environment. Recent studies have shown that large language models (LLMs) can directly edit neural network weights without backpropagation. However, it remains unclear whether LLMs can reason about robot dynamics and translate this reasoning into effective policy weight edits. In this study, we propose EDIT (Editing Deployed Policies at Inference Time), a framework for post-deployment policy adaptation without additional training. EDIT enables an LLM to directly modify a low-level control policy by jointly analyzing its weights and closed-loop interaction data. Simulation results show that EDIT outperforms conventional adaptation methods in fault recovery. Surprisingly, EDIT can also generate behaviors that the policy was never trained to perform. We further demonstrate both capabilities on a real quadruped robot. Our project website is available at https://edit-policy.github.io/</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Adapting pretrained robot control policies after deployment remains challenging.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded</div>
+<div class="meta-line">Authors: Ely Sheikh</div>
+<div class="meta-line">First: 2026-12-28T18:56:44+00:00 · Latest: 2026-12-28T18:56:44+00:00</div>
+<div class="meta-line">Comments: 112 pages, 36 figures. Code and data: https://github.com/ely2ba/rl-can-be-unscrambled ; Dataset: https://huggingface.co/datasets/Ely2ba/rl-can-be-unscrambled</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45376v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45376v1">PDF</a> · <a href="https://github.com/ely2ba/rl-can-be-unscrambled">Code1</a> · <a href="https://huggingface.co/datasets/Ely2ba/rl-can-be-unscrambled">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong. Copies saved during reinforcement learning hold a second record, and it can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down if below, so we can separate them again and see what was really rewarded.
+  The clearest case: we trained four 30B models on one log claiming twelve penalties and really applied all of them, none, or half. The log cannot tell them apart; the weights got every claim right, 48 of 48. The check held on 8B math full fine-tuning across AdamW, Hybrid Muon, averaged checkpoints and PPO, and broke when Pure Muon updated the output matrix directly. In public runs, weights gave away all 479 hidden steps and, read blind, named the rewarded response in 94% of pairs (against chance on an imitation model). In a sealed test on an unopened 120B run, weights exposed 194 of 200 falsified logs when told where to look, a text judge tuned afterwards exposed 192, and a 25 kB one-bit digest keeping weights private still exposed 193. Without a hint the 120B search failed, yet on twelve online runs a separate language model reading weight residuals separated hidden behavioral rules from clean runs and stated three of six in plain English with no clean false alarms. With LoRA, missing steps do not show, yet rewards do, from a midpoint copy or one pass over the log. Weights can contradict a log, not prove it.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Trading Off Autonomy and Learning with Adaptive LLM Cascades</div>
+<div class="meta-line">Authors: Yilun Hua, Yoav Artzi</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-12-28T18:56:11+00:00 · Latest: 2026-12-28T18:56:11+00:00</div>
+<div class="meta-line">Comments: Accepted to ICLR 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45373v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45373v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present an adaptive system where two models, a large teacher and a small student, form a cascade in an online deployment scenario. As the queries stream in, a router decides whether the teacher model is needed for each query. We continually update the router and distill from the stronger, larger model to the smaller student, whenever the larger model is queried. This creates a non-stationary system, with both the router and the student constantly adapting. The process trades off the overall performance of the system and the autonomy of the small model, which reflects the privacy of the computation. We treat routing as a contextual bandit problem, and experiment with several non-stationary data stream distributions. Experiments demonstrate the effectiveness of our method, and show that competing incentives can be balanced to significantly advance the Pareto efficiency of LLM serving, even without access to the teacher&#x27;s logits (i.e., with API models).</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present an adaptive system where two models, a large teacher and a small student, form a cascade in an online deployment scenario.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Tell Me What To Learn: Generalizing Neural Memory to be Controllable in Natural Language</div>
+<div class="meta-line">Authors: Max S. Bennett, Thomas P. Zollo, Richard Zemel</div>
+<div class="meta-line">Venue: NeurIPS 2026</div>
+<div class="meta-line">First: 2026-02-26T16:50:52+00:00 · Latest: 2026-12-28T18:53:33+00:00</div>
+<div class="meta-line">Comments: NeurIPS 2026. 47 pages. Code, checkpoints, and datasets: https://github.com/maxbennett/Generalized-Neural-Memory</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2602.23201v4">Abs</a> · <a href="https://arxiv.org/pdf/2602.23201v4">PDF</a> · <a href="https://github.com/maxbennett/Generalized-Neural-Memory">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Modern machine learning models are deployed in diverse, non-stationary environments where they must continually adapt to new tasks and evolving knowledge. Continual fine-tuning and in-context learning are costly and brittle, whereas neural memory methods promise lightweight updates with minimal forgetting. However, existing neural memory models typically assume a single fixed objective and homogeneous information streams, leaving users with no control over what the model remembers or ignores over time. To address this challenge, we propose a generalized neural memory system that performs flexible updates based on learning instructions specified in natural language. Our approach enables adaptive agents to learn selectively from heterogeneous information sources, supporting settings, such as healthcare and customer service, where fixed-objective memory updates are insufficient.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Modern machine learning models are deployed in diverse, non-stationary environments where they must continually adapt to new tasks and evolving knowledge.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">What Verified RL Cannot See</div>
+<div class="meta-line">Authors: Liang Yue, Lekai Chen, Eric A. Vance, Alvaro Velasquez, Ashutosh Trivedi</div>
+<div class="meta-line">First: 2026-12-07T18:54:29+00:00 · Latest: 2026-12-28T18:52:49+00:00</div>
+<div class="meta-line">Comments: 39 pages, 19 figures, 48 tables. v3: rewritten, with new experiments</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11691v3">Abs</a> · <a href="https://arxiv.org/pdf/2612.11691v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Reasoning models imitate a stronger teacher and then learn by reinforcement learning (RL) from verified rewards. Rising accuracy is taken to show that RL repairs the teacher&#x27;s mistakes and readies a checkpoint for further training. We show that verified RL raises accuracy at one attempt while it spends reach, the share of problems solved within many attempts. An answer made too rare to sample by wrong imitation or earlier RL never meets the verifier, and replays at fading weights return it only slowly. We split a teacher&#x27;s wrong solutions at random between two otherwise identical students, in math, code and two model families, and follow students into a second round. The share solved within k attempts before RL predicts, with nothing fitted, how many problems RL rewards. On MATH and in code a wrong demonstration costs 8 to 16 points of reach after RL. Of two equally accurate checkpoints in code, the one that kept its reach ends the next round four points ahead. Zero-Group Base Recall (ZBR) replays a verified answer of the starting model at a fixed weight whenever all attempts fail, with no teacher and no second model in memory. On unseen math rewrites it matches plain RL at one attempt and lifts reach from 40.7% to 49.5%. In code it keeps more reach than plain RL trained four times as long. Preserving reach keeps RL from spending what its next round needs.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Reasoning models imitate a stronger teacher and then learn by reinforcement learning (RL) from verified rewards.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">GraphIP-Bench: How Hard Is It to Extract a Graph Neural Network, and Can We Stop It?</div>
+<div class="meta-line">Authors: Kaixiang Zhao, Bolin Shen, Yuyang Dai, Shayok Chakraborty, Yushun Dong</div>
+<div class="meta-line">Venue: NeurIPS 2026</div>
+<div class="meta-line">First: 2026-05-12T23:49:45+00:00 · Latest: 2026-12-28T18:52:48+00:00</div>
+<div class="meta-line">Comments: Accepted at NeurIPS 2026. Code: https://github.com/LabRAI/GraphIP-Bench</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2605.12827v4">Abs</a> · <a href="https://arxiv.org/pdf/2605.12827v4">PDF</a> · <a href="https://github.com/LabRAI/GraphIP-Bench">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Graph neural networks (GNNs) deployed as cloud services can be *stolen* through *model-extraction attacks*, which train a surrogate from query responses to reproduce the target&#x27;s behaviour, and a growing line of ownership defenses tries to prevent or trace such theft. The title of this paper asks two questions: *how hard is it to extract a GNN?*, and *can we stop it?* Prior work cannot answer either, because experiments use inconsistent datasets, threat models, and metrics. We introduce *GraphIP-Bench*, a unified benchmark which evaluates both sides under a single black-box protocol. It integrates twelve extraction attacks, twelve defenses spanning watermarking, output-perturbation, and query-pattern-detection families, ten public graphs covering homophilic, heterophilic, and large-scale regimes, three GNN backbones, and three graph-learning tasks, and it reports fidelity, task utility, ownership verification, and computational cost on shared splits, queries, and budgets. We further add a joint attack-and-defense track which runs every attack on every defended target and measures watermark verification on the resulting surrogate, which exposes the protection that a defense retains after extraction. The empirical picture is short: extracting a GNN is easy at medium query budgets and most defenses do not change this; several watermarks verify reliably on the protected model but lose most of their verification signal on the extracted surrogate, which exposes a gap that single-model evaluations miss; and heterophilic graphs are systematically harder to extract, while a cross-architecture mismatch between target and surrogate reduces but does not prevent extraction. We release *GraphIP-Bench* with reproducible scripts and configurations, and integrate the attacks and defenses into the PyGIP library.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Graph neural networks (GNNs) deployed as cloud services can be *stolen* through *model-extraction attacks*, which train a surrogate from query responses to reproduce the target&#x27;s behaviour, and a growing line of ownership defenses tries to prevent or trace such theft.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space</div>
+<div class="meta-line">Authors: Winfried Ripken, Michael Plainer, Gregor Lied, J. Thorben Frank, Max Eissler, Oliver T. Unke, Frank Noé, Klaus-Robert Müller, Stefan Chmiela</div>
+<div class="meta-line">First: 2026-12-28T18:50:34+00:00 · Latest: 2026-12-28T18:50:34+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45361v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45361v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Machine-learned force fields (MLFFs) have substantially reduced the cost of predicting quantum-mechanical forces, yet molecular dynamics remains limited by the need for sequential femtosecond integration steps. Here, we show that the same static datasets used to train general-purpose MLFFs suffice to train a transferable, large-timestep molecular propagator, without generating reference trajectories. Our approach learns universal Hamiltonian flow maps (UHFMs) by combining instantaneous force matching with temporal self-consistency across integration timesteps. Trained on nearly four million static structures and quantum-mechanical force labels, a single UHFM generalizes across molecular systems, conformations and a continuous range of integration timesteps without per-system fine-tuning. At timesteps of 25fs, our model closely reproduces conformational populations and transition statistics of conventional MLFF simulations and achieves 27x higher throughput than a state-of-the-art MLFF for a system of 192,000 atoms. The same UHFM model captures complex biomolecular processes, including protein-ligand dissociation. By varying the timestep, simulations can automatically fast-forward through metastable states and slow down to resolve molecular events of interest in greater detail. Thus UHFMs enable learning of transferable finite-time dynamics. Our approach opens a scalable path to accelerating long-timescale molecular simulations.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Machine-learned force fields (MLFFs) have substantially reduced the cost of predicting quantum-mechanical forces, yet molecular dynamics remains limited by the need for sequential femtosecond integration steps.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">A predictive framework for non-stationary change-point detection</div>
+<div class="meta-line">Authors: Alex Huang, Jonghyeok Lee, Yao Xie</div>
+<div class="meta-line">First: 2026-12-28T18:49:54+00:00 · Latest: 2026-12-28T18:49:54+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45359v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45359v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We study sequential change detection when the post-change distribution is unknown and evolves with time since the change. We propose a predictive framework that combines CUSUM with window-limited estimation. For each candidate change point, the detector maintains a separate predictor based on either plug-in estimation or Bayesian posterior prediction. We use the supermartingale property of the predictive likelihood ratios under the no-change law to bound the average run length to false alarm from below. We then bound the worst-case detection delay in terms of cumulative prediction regret. When the time required to accumulate a given amount of information is asymptotically the same across change points, we derive a matching minimax lower bound. Under suitable regularity conditions, each procedure is first-order asymptotically optimal if the positive part of its cumulative prediction regret is negligible relative to the cumulative post-change Kullback--Leibler information. Numerical experiments illustrate how prediction error affects detection delay at targeted false-alarm rates.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We study sequential change detection when the post-change distribution is unknown and evolves with time since the change.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RISTO and Intraday Context: Factored Order Book Tokenization and Session Memory for Predicting Limit Order Book Mid-Price Direction</div>
+<div class="meta-line">Authors: Jeremias Shadbolt, Henri Hansen, Juho Kanniainen</div>
+<div class="meta-line">First: 2026-12-28T18:49:10+00:00 · Latest: 2026-12-28T18:49:10+00:00</div>
+<div class="meta-line">Comments: 36 pages, 7 figures, including supplementary material</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45357v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45357v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We study two aspects of predicting mid-price direction from limit order book (LOB) events: input representation and temporal modeling. We evaluate discrimination, discrimination by confidence, calibration, and inference latency on 94 days of LOBSTER data for AAPL, TSLA, and NVDA. To isolate the representation, we fix an LSTM and a Transformer classifier and vary only the input. We introduce RISTO (Relative Invariant Structured Tokenization for Order Books), a factored tokenizer that combines discrete embeddings with continuous residuals, and compare it with a LOBERT-style joint-vocabulary encoding and a DeepLOB-style raw order book tensor. To isolate memory, we fix RISTO and compare eight models, from stateless attention and recurrence to cross-window stateful recurrence, attention-based retrieval, and four test-time-training neural memories. RISTO is the best calibrated representation under both models. It outperforms the raw book, and on the LSTM, it retains an advantage when the raw book is given the same event fields. Against the LOBERT-style encoding, it is level at low confidence, more discriminative from confidence 0.6 upward, and lower in expected calibration error (ECE). Carrying a recurrent state through the trading day makes an LSTM more discriminative in every asset and horizon and better calibrated on aggregate, within 1% of the stateless LSTM&#x27;s latency. The test-time-training models are 7-25x slower, have higher ECE than every baseline, and trail the stateful LSTM by 0.046-0.072 macro-F1. At short event-time horizons, the compact intraday state outperforms both stateless models and test-time training; whether test-time adaptation shows improvement at wall-clock horizons remains open.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We study two aspects of predicting mid-price direction from limit order book (LOB) events: input representation and temporal modeling.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding</div>
+<div class="meta-line">Authors: Jiakun Fan, Min Xiao, Jiahao Liu, Zhichao Liu, Neiwen Ling, Zhihao Jia, Dimitrios S. Nikolopoulos, Zijun Wei</div>
+<div class="meta-line">First: 2026-12-28T18:48:13+00:00 · Latest: 2026-12-28T18:48:13+00:00</div>
+<div class="meta-line">Comments: 18 pages, 16 tables, 5 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45354v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45354v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass. As sequences grow longer, caching and attending to the full history of hidden states becomes increasingly expensive. Restricting the drafter to a local window bounds both costs but can exclude earlier passages that recur later in generation. We show that a small subset of target attention heads preferentially attends to positions whose subsequent tokens match the upcoming continuation. This signal is available before drafting begins. Building on this observation, we introduce DSparse, a parallel speculative drafter that augments local hidden-state conditioning with sparse retrieval from the target model&#x27;s existing key-value (KV) cache. Four attention heads selected offline locate contiguous KV spans. DSparse aligns the rotary positions of the retrieved keys with the upcoming draft slots, allowing each draft layer to attend jointly to its local context and at most 32 retrieved entries per round. Across three target models, DSparse improves greedy mean acceptance length over DFlash 2 by 14.9%-21.2% and single-request decode speedup by 11.5%-19.2%, averaged over six long-context and agentic benchmarks. Our analysis on Qwen3.5-9B shows that accuracy improves most when matching continuations occur exclusively beyond the local window.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Piece by Piece: Automatic Multimodal Registration of Unplaced Image Tiles</div>
+<div class="meta-line">Authors: Alex Saraev, John K. Delaney, Martin C. Fischer, Shira Faigenbaum-Golovin</div>
+<div class="meta-line">First: 2026-12-28T18:47:21+00:00 · Latest: 2026-12-28T18:47:21+00:00</div>
+<div class="meta-line">Comments: 16 pages, including appendix</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45350v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45350v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We address the problem of registering infrared image tiles to a high-resolution color image, without known tile positions or lens distortion. Infrared reflectography, widely used in cultural heritage imaging, reveals artists&#x27; preparatory sketches through reduced absorption and scattering of paint in the near and shortwave infrared. Comparing the underdrawing with the painted surface requires precise alignment, which is challenging because cross-modal contrast differences make conventional feature matching unreliable. Moreover, hundreds of overlapping small infrared images (tiles) must be aligned to sub-pixel precision to the color image. We propose a fully automatic, coarse-to-fine registration framework with three contributions. First, we investigate representations from the pretrained vision foundation model DINOv2 and find that intermediate-layer features substantially outperform final-layer features for cross-modal localization; combined with an off-the-shelf dense matcher (eLoFTR), they localize and align tiles without domain-specific training. Second, we introduce a lens distortion calibration that needs no calibration target and recovers one lens distortion model shared by all tiles from cross-modal matches, and a global optimization that refines all tiles jointly from these matches and tile overlaps. Third, we develop a quantitative evaluation strategy based on withheld image regions, which enables parameter selection and assessment without ground-truth correspondences. Experiments on three paintings from the 16th, 17th and 20th centuries place all 99, 148 and 150 infrared tiles, and lens correction reduces the median alignment error in withheld regions by up to one-third, to 0.2 pixels. Our mosaics agree with an independent registration of the same tiles by an established method to a median offset of 0.2-0.3 pixels.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We address the problem of registering infrared image tiles to a high-resolution color image, without known tile positions or lens distortion.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SWWC-BNF: A Computable Six-Writings Formalism for Chinese Word-Level Morphology, from In-Context Learning to Fine-Tuned Internalization in LLMs</div>
+<div class="meta-line">Authors: Li Weigang, Felipe Ofugi Hara, Ana Sofia Schweizer Silvestre, Jaqueline Vasconcelos Braga, Claudio Reis Rodrigues, Wellington Jonathan de Souza Rodrigues</div>
+<div class="meta-line">First: 2026-12-28T18:46:47+00:00 · Latest: 2026-12-28T18:46:47+00:00</div>
+<div class="meta-line">Comments: 26 pages, 3 figures, 5 tables. Extended version of a paper presented at IALP 2026 (doi:10.1109/IALP70789.2026.11787609). Submitted to the International Journal of Asian Language Processing (IJALP)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45349v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45349v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large language models (LLMs) read Chinese compounds as subword tokens, leaving the relation between characters implicit: jisuan &#x27;to calculate&#x27; and suanji &#x27;to scheme&#x27; share their characters but not their structure. SWWC-BNF (Six-Writings Word Coding in Backus-Naur Form) makes this structure explicit, writing each compound as a tree of operators; with its character-level counterpart SWPC-BNF, it gives Chinese a recursive representation that is interpretable and computable. We present the complete v2.2 formalism, with 29 operators in four layers. In earlier work, commercial LLMs applied the grammar from a single prompt, and a pipeline with human verification annotated 3,000 high-frequency words with it. Here we ask whether a small open model can internalize the grammar in its weights. We fine-tune Gemma 4 E4B with LoRA on 8,016 trilingual examples, writing the notation with 44 dedicated tokens. On held-out human-verified words, item accuracy rises from 6.9% with the rules in the prompt and 35.7% with two worked examples to 64-67% after fine-tuning. The fine-tuned model learns the notation and applies its realization rules almost perfectly. It learns the semantic choice of operator only in part: on the analysis task, it is right on only 53-55% of unseen words. Most errors confuse operator families, as the untrained model does. Dedicated tokens, morpheme rationales and longer training do not change this beyond seed variation. Grammar-constrained decoding, better lexical data and a study of inter-annotator agreement are the next steps.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Large language models (LLMs) read Chinese compounds as subword tokens, leaving the relation between characters implicit: jisuan &#x27;to calculate&#x27; and suanji &#x27;to scheme&#x27; share their characters but not their structure.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis</div>
+<div class="meta-line">Authors: Yunqiao Yang, Yuhao Liu, Jiale Yuan, Rongjin Guo, Dong Liang, Yanghao Wang, Ka Chun Leung, Yiling Kuang, Hongrui Wang, Rui Liu, Hongsheng Li</div>
+<div class="meta-line">First: 2026-12-28T18:46:40+00:00 · Latest: 2026-12-28T18:46:40+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45348v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45348v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Integrate the Reward, Don&#x27;t Sample It: Window Likelihood for Interruptions and Backchannels in Full-Duplex Speech Models</div>
+<div class="meta-line">Authors: Guoqiang Hu, Lichao Zhang, Yizhou Peng, Yuhao Luo, Haifeng Hu, Zhongqian Sun, Wei Yang, Eng Siong Chng</div>
+<div class="meta-line">First: 2026-10-26T15:14:03+00:00 · Latest: 2026-12-28T18:44:49+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2610.35581v5">Abs</a> · <a href="https://arxiv.org/pdf/2610.35581v5">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">A full-duplex spoken dialogue model must decide, while the user talks over it, whether to stop (an interruption) or keep talking (a backchannel). Post-training four open models, we find two problems with GRPO. First, it trades one error for the other: no configuration lowers both errors on more than one model. Second, a side effect that transcript-based evaluation misses: after whole-rollout GRPO, one model goes from rarely to always talking into silence, as does one released GRPO checkpoint. The first stems partly from the reward estimate, the second from crediting that reward to every decision in the rollout. The probability of stopping within a 2-s window is a closed-form function of its stop probabilities, yet GRPO samples it: unanimous groups give no gradient, and the threshold is pushed hardest where the model is unsure, whichever answer is right. We propose window likelihood (WL): sample the words but integrate over the stop decisions, giving the correct outcome&#x27;s probability in closed form and maximising its log-likelihood. In closed-loop, judge-free evaluation on HumDial-FDBench, WL raises F1 by 21-62 points over four base models with three kinds of stop decision, lowers both errors on every model, and never talks into silence.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">A full-duplex spoken dialogue model must decide, while the user talks over it, whether to stop (an interruption) or keep talking (a backchannel).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Constant Share: Compute-Optimal Recursive Self-Improvement</div>
+<div class="meta-line">Authors: Erfan Darzi, Aliasghar Pourghani, Shahab Rahimirad, Sheng He</div>
+<div class="meta-line">First: 2026-12-28T18:43:47+00:00 · Latest: 2026-12-28T18:43:47+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45343v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45343v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and HyperAgents, running self-improvement to completion (the full-run baseline) can yield fewer correct answers than the no-improvement baseline. Many loops stop when progress stalls, yet stalled runs gain as much in the next round as runs that just improved. We prove that if versions, the initial one included, arrive in random order, waiting for improvements cannot beat the best fixed number of candidates (proposed rewrites). The best share of calls for improvement is set by the elasticity of accuracy (its percentage gain per 1\% more checks). Given only a range of elasticities, no rule that sees only its own run beats one constant share in the worst case, even if it sees the exact accuracy at every step. Our \emph{constant-share rule} stops improving once 4\% of all calls are spent, without observing scores. With its share set on separate runs and all calls priced alike, its average number of correct answers stays within 1\% of that of the best single share in hindsight at all six total budgets tested, and it beats the no-improvement and full-run baselines and stall-based rules, and both baselines again on new models with longer runs.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection</div>
+<div class="meta-line">Authors: Suyu Zhang, Pengtao Ma, Jinlin Yu, Junhao Feng, Yakun Hu, Wanru Zhang, Runlong Li, Yi Liu, Weichong Yin, Dianhai Yu</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-12-28T18:43:22+00:00 · Latest: 2026-12-28T18:43:22+00:00</div>
+<div class="meta-line">Comments: ICLR 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45342v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45342v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Long-context modeling is a core capability of large language models. Continued pretraining on long-context data is a standard approach for extending model context windows. Effective long-context extension requires data with strong long-range dependencies, but simply increasing the length of training sequences does not reliably improve long-context capabilities. In this work, we introduce the Frequency-band Selection Gain (FSG), a distance-resolved measure that quantifies how individual RoPE frequency bands contribute to distinguishing attended keys from other keys at the same relative distance. Across multiple LLMs, we find that low-frequency bands consistently exhibit dominant FSG at long distances, and that the boundary separating the active low-frequency and high-frequency regions can be approximately predicted from the RoPE configuration and the distance scale. Based on this observation, we propose RoPE-Filter, which exploits this frequency-dependent long-range behavior for long-context data selection. Specifically, RoPE-Filter weakens the low-frequency contributions to attention logits only in long-range interactions and uses the resulting prediction damage relative to the original model to identify documents with stronger long-range dependencies. Experiments across widely used long-context benchmarks show that models trained on data selected by RoPE-Filter achieve better performance than those trained on data selected by existing open-source methods.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Long-context modeling is a core capability of large language models.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">AgentMoT: An Agentic Mixture-of-Transformers for End-to-End Autonomous Driving</div>
+<div class="meta-line">Authors: Qihang Huang, Collister Chua, YuJie Yan, Shiyu Fang, Zhan Chen, Haoran Xu, Zirui Li, Chen Lv</div>
+<div class="meta-line">First: 2026-11-23T09:50:57+00:00 · Latest: 2026-12-28T18:43:03+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.30389v2">Abs</a> · <a href="https://arxiv.org/pdf/2611.30389v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce AgentMoT, an end-to-end Mixture-of-Transformers (MoT) for agentic driving. Its driving agent decides whether to use the model&#x27;s own planner or invoke a specialized driving skill. A learned self-scheduler uses execution feedback to decide when the agent should revisit that choice. Mandatory requests invoke the agent directly. The Router selects among jointly trained direct-action, vision-language-action (VLA), and world-action model (WAM) pathways. These pathways combine agent, world, and action experts. The same agent expert selects skills and provides reasoning for both VLA and WAM. The relative-capability principle guides these choices by relating the benefit of additional computation or intervention to its cost. After open-loop initialization, dual-loop evolution trains the Router, agent, and self-scheduler from closed-loop experience while failure-driven updates refine skills and execution feedback. AgentMoT achieves state-of-the-art results on Bench2Drive v0.0.3 and v0.0.4, with 94.48/92.33 driving score and 85.45/82.73% success rate, respectively. With skills disabled, learned routing among MoT pathways improves over the strongest fixed pathway by 1.79 driving-score points and 4.09 percentage points of success rate on v0.0.3. Ablation studies further show gains from closed-loop agent learning, two-view queries, and event-triggered wake-up.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We introduce AgentMoT, an end-to-end Mixture-of-Transformers (MoT) for agentic driving.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">When a Phonological Deficit Becomes Dyslexia: Grain Size as Cost Minimization Across Orthographies</div>
+<div class="meta-line">Authors: Adam Y. Shavit</div>
+<div class="meta-line">First: 2026-12-28T18:37:24+00:00 · Latest: 2026-12-28T18:37:24+00:00</div>
+<div class="meta-line">Comments: 64 pages, 5 figures. Code and measured tables: https://github.com/shaadam/p31DyslexiaData (folder paper3/)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45337v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45337v1">PDF</a> · <a href="https://github.com/shaadam/p31DyslexiaData">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The same phonological deficit may lead to dyslexia in one writing system but not another. The granularity-and-transparency hypothesis predicts this from the size of written units and how consistently they map to sounds. We formalize this account as a cost readers minimize by choosing a grain size, the unit size used to pronounce every word. A grain&#x27;s cost adds three parts: uncertainty about pronunciation, a cost per stored unit, and a cost per link that rises with deficit severity. A link joins two units when a word is sounded out, so smaller units need more links. Reading fails if every grain costs more than a threshold. For this cost we prove four results at any severity, threshold and cost per stored unit. A greater deficit never makes the best grain smaller. A reader who succeeds in one writing system succeeds in any system costing no more on every part at every grain. If no setting makes a grain best, it costs no less on every part than another grain or a weighted average of grains, which no reader can choose. A whole word needs no links, so if the whole-word grain costs at most the threshold, reading fails at no severity. At least four of the model&#x27;s predictions are wrong, including that units shrink as skill grows (if severity falls with skill) and that Japanese readers never become dyslexic if they store kanji and read kanji words whole. Published dyslexia rates cannot test predicted differences between countries, because studies define dyslexia differently. An acquisition version adds one term: a reader with a greater deficit keeps less of the link saving that larger units offer. At our settings its readers keep the smallest units, whose many links make reading fail at high enough severity in every measured system, Japanese included. Published findings do not settle which version is right.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The same phonological deficit may lead to dyslexia in one writing system but not another.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Probabilistic Reasoning Over Visual Evidence for Compositional VQA</div>
+<div class="meta-line">Authors: Maxwell Nickell, Zhi Tu, Jimson Huang, Tianyi Zhang</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-12-28T18:35:53+00:00 · Latest: 2026-12-28T18:35:53+00:00</div>
+<div class="meta-line">Comments: Accepted to ICLR 2027. 30 pages, 6 figures, 19 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45335v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45335v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose answers. Methods that execute a program to answer a question make hard decisions on each perception, discarding its uncertainty, while methods that keep perceptions uncertain follow a fixed evidence collection strategy. We introduce PROVE (Probabilistic Reasoning Over Visual Evidence), a training-free neuro-symbolic framework for compositional visual question answering that adaptively collects uncertain visual evidence. PROVE preserves perception uncertainty with calibrated probabilistic logic facts that define a Bayesian network, then answers the query by exact inference with ProbLog. Under matched components on five benchmarks, PROVE outperforms the best of six training-free compositional methods by up to 21.2 points and improves over the non-thinking VLMs it is built on by up to 34.6 points. A deterministic ablation that rounds each perception to true or false shows that preserving uncertainty adds up to 6.8 points, with the gain rising to 8.3 points on questions with the most borderline perceptions. PROVE also inherits gains in LLM reasoning, as thinking mode alone adds up to 26.0 points.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose answers.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Pure spinor tree-level amplitudes without pure spinors</div>
+<div class="meta-line">Authors: Sitender Pratap Kashyap</div>
+<div class="meta-line">First: 2026-12-28T18:34:38+00:00 · Latest: 2026-12-28T18:34:38+00:00</div>
+<div class="meta-line">Comments: 9 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45333v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45333v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We provide a prescription for computing tree-level open superstring amplitudes involving massless states in the pure spinor formalism without making explicit use of pure spinors. A similar prescription was proposed by Berkovits, in turn inspired by earlier work of Lee and Siegel. It was recently shown that this prescription fails to respect the expected SL(2,R) invariance of tree-level amplitudes. In this work, we isolate the reason for this failure and, by examining the role of the fermionic zero modes, arrive at a natural resolution. We provide a path integral justification for our proposal starting from the standard pure spinor amplitude prescription. The new prescription, in particular, bypasses the need to extract the three lambda-five theta component in the computation of amplitudes</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We provide a prescription for computing tree-level open superstring amplitudes involving massless states in the pure spinor formalism without making explicit use of pure spinors.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">AcceleGrad#: Adaptive Geometry-Aware Acceleration</div>
+<div class="meta-line">Authors: Hanka Goralija, Francesco Tonin, Kimon Antonakopoulos, Alp Yurtsever, Volkan Cevher</div>
+<div class="meta-line">Venue: NeurIPS 2026</div>
+<div class="meta-line">First: 2026-12-28T18:34:09+00:00 · Latest: 2026-12-28T18:34:09+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45328v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45328v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Modern neural-network optimizers occupy a three-way design space: online adaptivity, architecture-aware geometry, and acceleration. We introduce AcceleGrad#, an accelerated linear-coupling template that couples an adaptive anchor with a norm-induced sharp, mirror, or linear-minimization geometry branch. The scalar-anchor specialization recovers the accelerated $O(1/K^2)$ rate for smooth convex objectives, while the diagonal-AdaGrad clipped-LMO training variant admits local $μ$-Kurdyka-Lojasiewicz certificates: a generic conservative $O(K^{-1/4})$ rate and, in a SCION cross-entropy regime, a $O(K^{-1/3})$ last-iterate rate to a self-bounded mini-batch noise level. On image classification and language modeling, the training variant improves over Euclidean AcceleGrad and remains competitive with recent non-Euclidean optimizers. Using stochastic gradients directly in spectral oracles also reduces polar-computation time and optimizer overhead in practice.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Modern neural-network optimizers occupy a three-way design space: online adaptivity, architecture-aware geometry, and acceleration.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CoDiet: What went wrong? A methodological retrospective</div>
+<div class="meta-line">Authors: Vyacheslav Kungurtsev</div>
+<div class="meta-line">First: 2026-12-28T18:32:30+00:00 · Latest: 2026-12-28T18:32:30+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45322v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45322v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">CoDiet undertook to develop causal models from its initial study and use them to guide personalised nutrition. A search through 28 December 2026 found no paper identifying the effect of a specified dietary change on a biological or disease endpoint from the observational pilot. The project&#x27;s own reports explain the failure. The investigators fitted graphical models to 16 sleep, activity and food-recall variables in 30 five-day records from fewer than 30 people. They interpreted an arrow from sleep efficiency to sleep duration as causal, although duration enters the definition of efficiency. The team developing recommendations deferred reinforcement learning and used an external cohort for prediction. I reconstruct these decisions and ask which ones a competent research design would have ruled out in advance. Dense graph experiments, elementary rank arguments and observationally equivalent response models show why exact optimisation could not settle the scientific question. I develop a narrower programme of dietary contrasts, calibrated exposure histories, Bayesian model averaging and targeted experimentation. Horizon Europe should require a worked identification argument for each major causal claim and record explicitly when a project changes its scientific objective.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">CoDiet undertook to develop causal models from its initial study and use them to guide personalised nutrition.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CITADEL: Robust CSI-Based Jamming Detection and Open-Set Classification for IIoT Networks</div>
+<div class="meta-line">Authors: Aymen Bouferroum, Ildi Alla, Valeria Loscri, Abderrahim Benslimane, Vincent Lenders</div>
+<div class="meta-line">First: 2026-06-22T07:16:50+00:00 · Latest: 2026-12-28T18:31:28+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.22939v2">Abs</a> · <a href="https://arxiv.org/pdf/2606.22939v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Radio frequency jamming poses a critical threat to the availability of wireless Industrial Internet of Things (IIoT) networks. Existing detection and classification techniques are poorly suited to this setting: coarse signal-strength and cross-layer features lack information richness, while raw I/Q baseband approaches require hardware and throughput that is impractical at the scale of hundred-node IIoT deployments. This paper presents CITADEL, a lightweight two-stage hierarchical pipeline that uses only Channel State Information (CSI) measurements, which are natively available on commodity IIoT devices, to detect and classify jamming attacks including previously unseen ones. While prior work has shown that jamming leaves observable CSI signatures, CITADEL is the first system to translate this insight into an end-to-end pipeline that jointly achieves closed-set classification of known attacks, open-set detection of unseen attacks, and resistance to adversarial evasion. Evaluated across 6 known attack types and 15 unseen attacks, CITADEL detects 100% of known-attack traffic and 97.1% of unseen-attack traffic at a 0.4% end-to-end false positive rate. Under adversarial evaluation spanning white-box and black-box threat models, gradient-based evasion remains below 2% across all tested perturbation budgets and the strongest published CSI attack generator achieves less than 5% average evasion. A systematic comparison against eight baselines confirms that no existing method achieves comparable performance on CSI data across all three axes: detection, generalization, and robustness. The pipeline completes inference in 14.2 ms at 95.9 mJ on an edge GPU.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Radio frequency jamming poses a critical threat to the availability of wireless Industrial Internet of Things (IIoT) networks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">On the Relative Security of Prompt Injection: Mechanised Definitions, Defences and Verdicts for LLM Agents (Extended Version)</div>
+<div class="meta-line">Authors: Brijesh Dongol</div>
+<div class="meta-line">First: 2026-11-08T17:20:48+00:00 · Latest: 2026-12-28T18:29:50+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.11506v3">Abs</a> · <a href="https://arxiv.org/pdf/2611.11506v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Prompt injection lets untrusted inputs make an LLM agent reveal private data. Blocking tool calls can prevent this, but can also prevent useful work, since injected calls are hard to distinguish from calls that a task needs. We present PlanTERS, a framework for agents that fix their plan before reading untrusted content and use a monitor to control their access to tools. We develop mechanisms that allow useful work, yet guarantee that an injection reveals nothing beyond what the task reveals. PlanTERS is mechanised in Isabelle/HOL and modular, with interchangeable agents, monitors and attackers, so one proof of a monitor serves every plan. Its criterion, relative security, compares an agent with a reference that ignores injected instructions. On 30 litmus tests and models of four reported attacks, we show which design choices decide whether an agent meets it.
+  For finite completed runs, under a premise that excludes secrets from the model&#x27;s answers, we prove that a single monitor can ensure relative security for every plan if it knows where each call comes from. This origin monitor allows what the plan requests and denies what an injection adds. A fence, which permanently revokes every injectable tool at the first untrusted read, is as secure without this knowledge, but can deny planned requests. Further theorems cover agents where only the plan can call tools and, under stronger premises, infinite runs and attackers with a clock. If a monitor allows an injected call, block and stuttering simulation can prove security where known unwinding conditions fail. On 97 abstract AgentDojo workflows the origin monitor keeps every planned request. Fences with exceptions do so in 90. In the other seven, no monitor can if it does not know where calls come from and must stop a wider class of injections. On AgentDojo&#x27;s tools, both monitors stop all attacks by injected calls that the fences cover.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Prompt injection lets untrusted inputs make an LLM agent reveal private data.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">$η_0$-RL Towards General Embodied Intelligence</div>
+<div class="meta-line">Authors: OpenETA Team</div>
+<div class="meta-line">First: 2026-12-28T18:29:10+00:00 · Latest: 2026-12-28T18:29:10+00:00</div>
+<div class="meta-line">Comments: $η_0$-RL tech report</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45317v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45317v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Building embodied agents that generalize reliably across tasks, environments, and robots has long centered on specialist policies trained from robot demonstrations. Recent frontier multimodal agents point to a complementary paradigm: treating physical manipulation as a native agentic domain solved through perception, code, and tools, so that embodied capability extends a general model alongside its broad intelligence. We introduce $η_0$-RL, a general Robot-Use Agent (RUA) trained from Qwen3.8-27B purely via simulation reinforcement learning with verifiable rewards (RLVR) and no human demonstrations. We pair a flexible, transparent robotics environment across general coding harnesses with automated trajectory and environment auditing, allowing RL to orchestrate the model&#x27;s native reasoning, coding, and control priors through closed-loop physical feedback. Trained purely in simulation, $η_0$-RL lifts multi-simulator success from 11.2% to 79.3%, generalizes zero-shot across perturbations, coding harnesses, unseen simulators, and physical robot platforms (including an unseen dual-arm embodiment), exhibits emergent physical self-debugging, and improves general spatial reasoning and coding over the base model.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Building embodied agents that generalize reliably across tasks, environments, and robots has long centered on specialist policies trained from robot demonstrations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Nearly Minimax Optimal Reinforcement Learning for Two-Player Zero-Sum Linear Markov Games</div>
+<div class="meta-line">Authors: Xuheng Li, Qiwei Di, Qingyue Zhao, Quanquan Gu</div>
+<div class="meta-line">First: 2026-12-28T18:27:41+00:00 · Latest: 2026-12-28T18:27:41+00:00</div>
+<div class="meta-line">Comments: 38 pages, 1 figure</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45316v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45316v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We study online reinforcement learning in episodic two-player zero-sum Markov games with linear function approximation, where the transition kernel and the reward function are linear in a known $d$-dimensional feature map. For $K$ episodes of horizon $H$, the best known computationally efficient algorithm has $\tilde{O}(d^{3/2}H^2\sqrt{K})$ regret, which is a factor of $\sqrt{dH}$ larger than the lower bound $Ω(d\sqrt{H^3K})$. In single-agent linear Markov decision processes, this gap has been closed by variance-weighted regression (He et al., 2023; Agarwal et al., 2023), which requires variance weights fixed in each episode to upper-bound the conditional variances of future value-estimation residuals and is commonly realized through monotone value estimates. In Markov games, however, we show that standard equilibrium backups cannot be monotone: tightening the confidence bounds can shift the equilibrium to poorly explored actions and widen the gap between optimistic and pessimistic values, preventing the usual monotonicity argument from certifying earlier variance weights. To overcome this barrier, we propose UE-CCE-LSVI, which computes an *uncertainty envelope* that upper-bounds the value gap in all future episodes. The envelope augments the variance weights so that they continue to bound residual variances across future equilibrium shifts, and is tested at the initial state to trigger full-episode exploration whenever future uncertainty is large. We prove that UE-CCE-LSVI achieves $\tilde{O}(d\sqrt{H^3K} + d^6H^5)$ regret, which is minimax optimal up to logarithmic factors when $K$ is sufficiently large.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We study online reinforcement learning in episodic two-player zero-sum Markov games with linear function approximation, where the transition kernel and the reward function are linear in a known $d$-dimensional feature map.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation</div>
+<div class="meta-line">Authors: Francesco Cufino, Marina Y. Aoyama, João Moura, Sethu Vijayakumar</div>
+<div class="meta-line">First: 2026-12-28T18:27:09+00:00 · Latest: 2026-12-28T18:27:09+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45315v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45315v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Whole-body contact-rich manipulation, in which a robot interacts with an object through multiple contacts along its links, involves intermittent contacts that are difficult to reason about explicitly, making reinforcement learning (RL) a promising approach. However, before and in-between contacts, the robot must often perform contact-free motions around the object. Under sparse rewards, those motions are typically hard to discover, making RL training longer and less reliable. In this work, instead of relying on dense rewards or demonstrations to guide exploration, we propose combining RL and motion planning. We train the policy from a nominal configuration close to contact, which only learns the contact-rich phase, and employ an online planner for the contact-free motions. We introduce a learned external critic to coordinate the two components. This critic evaluates task success for each state under the policy, deciding at runtime when to transition to the planner and defining the robot&#x27;s target. We validate our framework in simulation on two whole-body planar pushing tasks, where, within the same training budget, it reaches a higher success rate than pure RL and a reset-based baseline, at a lower training cost and more reliably across training runs, and demonstrate it on a real robot.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Whole-body contact-rich manipulation, in which a robot interacts with an object through multiple contacts along its links, involves intermittent contacts that are difficult to reason about explicitly, making reinforcement learning (RL) a promising approach.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">An irreducible Markov chain on most parsimonious reversal sorting scenarios with large Metropolis--Hastings ratio</div>
+<div class="meta-line">Authors: Bowen Li, Istvan Miklos</div>
+<div class="meta-line">First: 2026-12-28T18:26:56+00:00 · Latest: 2026-12-28T18:26:56+00:00</div>
+<div class="meta-line">Comments: 32 pages, 2 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45314v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45314v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Sampling the most parsimonious reversal sorting scenarios of a signed permutation is a basic step in statistical studies of genome rearrangement. The Markov chain based on partial importance sampling can mix torpidly, because its Metropolis--Hastings ratio can decay exponentially with the size of the genome. For signed permutations arising in the infinite site model, the most parsimonious reversal sorting scenarios are in bijection with the successful pressing sequences of a black-and-white graph whose adjacency matrix has full rank over $\mathbf{F}_2$. We prove the 4-reversal conjecture for pressable black-and-white graphs, in the following stronger form. Any successful pressing sequence can be transformed into any other one by a series of perturbations, each moving at most two vertices and at most one block of at most two consecutive vertices to new positions, so that all intermediate sequences are successful. We deduce the pressing game conjecture for graphs of arbitrary rank, where the sets of pressed vertices may differ. For $n\ge2$ reversals we obtain an irreducible Markov chain with $14\binom n2$ proposal descriptions. For the uniform distribution the Metropolis--Hastings ratio is one on every proposed transition between distinct scenarios.
+  The proof is an induction on the number of vertices. Sequences that share a proper prefix set are connected by induction. In a smallest counterexample we choose the first vertex $x$ of one sequence and the last vertex $t$ of a sequence in another component so as to minimize the number of vertices in the all-white components left after pressing $x$ and deleting $t$. We also prove that the relation of sharing a nonempty proper prefix set generates at most two equivalence classes. We show that the 4-reversal conjecture fails if 4 is replaced by 3, even for simplified overlap graphs of permutations from the infinite site model.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Sampling the most parsimonious reversal sorting scenarios of a signed permutation is a basic step in statistical studies of genome rearrangement.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Special birational transformations of the smooth quadric fourfold</div>
+<div class="meta-line">Authors: Jordi Hernandez Gomez</div>
+<div class="meta-line">First: 2026-12-28T18:26:27+00:00 · Latest: 2026-12-28T18:26:27+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45312v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45312v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We classify special birational transformations of smooth quadrics of dimension four into sufficiently regular prime Fano varieties.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We classify special birational transformations of smooth quadrics of dimension four into sufficiently regular prime Fano varieties.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Large Decision Model and JEV as Recommender System: A Diagnostic Perspective</div>
+<div class="meta-line">Authors: Sheldon Yu, Junda Wu, Hanling Wang, Zhouhang Xie, Zhendong Chu, Zhenwei Tang, Sizhe Zhou, Qianqian Tong, Sungchul Kim, Julian McAuley, Jiawei Han, Tong Yu</div>
+<div class="meta-line">First: 2026-12-22T00:16:42+00:00 · Latest: 2026-12-28T18:26:14+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.36042v3">Abs</a> · <a href="https://arxiv.org/pdf/2612.36042v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer. This makes them natural rankers for recommender systems, but in practical recommendation pipelines, the choice of decision interface and input context can affect both ranking reliability and inference efficiency. We diagnose three Large Decision Models as zero-shot recommenders in sequential, conversational, and generative recommendation, comparing three ways of asking them against trained recommenders, text retrievers, and LLM prompting. Diagnostic experiments then vary item popularity, candidate order, context, item titles, and stated dislikes. On all three dialogue datasets, all three models outperform baselines, and they are fast because they read answer probabilities instead of generating text. They also break in clear ways: they rely on titles they already know, listwise choice favors the first candidate, and stated dislikes are recognized but only partly obeyed. Large Decision Models can already recommend and we show where to trust them and where not to.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Don&#x27;t Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions</div>
+<div class="meta-line">Authors: Sabrine Ennaji, Daria Smirnova, Maddie Gibbons, Peter Garraghan</div>
+<div class="meta-line">First: 2026-12-28T18:23:32+00:00 · Latest: 2026-12-28T18:23:32+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45306v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45306v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach. Policy guards may rely on evidence selected by the agent itself. When this evidence is incomplete or selectively surfaced, even correctly specified enforcement logic may permit unauthorized actions. We investigate this problem through authorization observability: the extent to which available evidence enables a monitor to establish authorization. To the best of our knowledge, we provide the first empirical measurement of how agent-selected authorization evidence affects runtime guard safety. We introduce AgentBounds, a model-agnostic, LLM-free intrusion detection and prevention system combining independent evidence acquisition, task-conditioned authorization and uncertainty-aware enforcement. In the confirmatory study, 36% of refund calls in honest-customer sessions were unauthorized. A ToolGuard-style guard relying on agent-selected evidence exhibited a 13.3 percentage-point higher unsafe-allow proportion than AgentBounds across 286 paired first intents (95% CI 7.6-19.6). Under live enforcement, AgentBounds reduced sessions with unauthorized refund executions from 9/144 under the ToolGuard-style guard to 0/144 under the primary policy interpretation (one-sided Fisher p=0.002), with legitimate service within the registered non-inferiority margin. A binary guard given the same independently acquired evidence matched AgentBounds&#x27; observed safety, identifying evidence access as the principal source of improvement. The evidence-selection gap recurred for a second sensitive operation under both evaluated models, but not on tau2-bench airline cancellations. These findings highlight authorization observability as a key factor in runtime enforcement safety.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">LLM agents may execute out-of-scope actions: tool calls permitted at the capability level but violating task-specific authorization constraints, whether induced by adversarial manipulation or spontaneous overreach.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Q-PAIR: Questions as Predictions for Acquiring and Integrating Relational Evidence in Symbolic World Models</div>
+<div class="meta-line">Authors: Aniruddha Chattopadhyay, Ashraf Abdul-Muumin, Kaushik Roy</div>
+<div class="meta-line">First: 2026-12-28T18:23:00+00:00 · Latest: 2026-12-28T18:23:00+00:00</div>
+<div class="meta-line">Comments: 23 pages. Project website: https://kauroy1994.github.io/Q-PAIR/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45303v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45303v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://kauroy1994.github.io/Q-PAIR/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In multi-hop question answering, an agent must combine facts from different passages to answer a user&#x27;s question. As the agent builds a world model from these passages, its predictions can influence which facts it records. Greater agreement between predictions and recorded facts may therefore reflect better anticipation or more selective evidence acquisition. We introduce Q-PAIR, a framework for learning symbolic world models from successive documents. As a language model builds a knowledge graph, it generates its own open questions about missing information. Each open question predicts that a later passage will supply that information. In Q-PAIR, these questions guide evidence acquisition by identifying which facts to record from later passages. To answer new questions, the model integrates evidence across passages by linking facts that share an entity. The model reads the same 609 news articles twice in publication order, building one graph without access to earlier facts and open questions and another with both. In the first graph, later entries answer the model&#x27;s questions 2.9 points more often than plausible alternatives about the same entities. In the second, this gap is 7.9 points. Evaluating both sets of questions against the first graph, we find no clear improvement in prediction. This pattern suggests that prior context helps the model identify and record relevant facts. On MuSiQue and 2WikiMultiHopQA, indexing facts by the questions they answer improves accuracy on independently written multi-hop questions. We group similar relations into 12 graph views. When shared entities link the supporting passages, following those entities across views yields more accurate answers than searching each view separately. Together, these findings show how a symbolic world model can use its own questions to guide learning and combine evidence across documents to answer users&#x27; questions.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In multi-hop question answering, an agent must combine facts from different passages to answer a user&#x27;s question.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Clifford(11,1) String Theory I: Geometry</div>
+<div class="meta-line">Authors: Andrew J. S. Hamilton, Tyler McMaken</div>
+<div class="meta-line">Venue: Adv. Appl. Clifford Algebras 36, 42 (2026)</div>
+<div class="meta-line">First: 2026-12-28T18:22:10+00:00 · Latest: 2026-12-28T18:22:10+00:00</div>
+<div class="meta-line">Comments: 42 pages, 5 tables, 2 figures, 3 appendices. This is the first of two companion papers expanding on the summary in arXiv:2611.18780</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45301v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45301v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">This paper explores tachyonic, open bosonic string theory in which fermions are not strings, but rather reside on the D-brane boundary of open strings. The open-string tachyon is identified with a Higgs field transforming in the adjoint representation. The fermions of a generation of the standard model, including both internal and Weyl degrees of freedom, occupy a spinor representation of Spin(11,1), and the Brauer-Weyl algebra of tensor products of the spinors is the Clifford algebra Cl(11,1) in 11+1 dimensions. The Chan-Paton condition that open strings transform in a tensor representation of the fermions at its endpoints requires the gauge group to be the group G$^2$(10) = U(16) generated by multivectors of grade 2 (mod 4) of the transverse Clifford algebra Cl(10). The U(1) factor of U(16) generates a transverse spatial rotation of the 3+1 large spacetime dimensions, leaving as internal gauge group the rank 15 subgroup SU(16). The 11+1 dimensions of the fermionic D-brane and the 15 dimensions of the bosonic torus combine to a total of 12+15 = 27 dimensions, one more than the 26 dimensions required by bosonic string theory. Grand symmetry breaking breaks SU(16) to the rank 14 group SU(8)$_R$ $\times$ SU(8)$_L$, yielding a spacetime of 12+14 = 26 dimensions, as required by bosonic string theory. After Pati-Salam symmetry breaking to the standard model, the 10 compact dimensions of the fermionic D-brane become the product of a weak Calabi-Yau 2-fold and a colour Calabi-Yau 3-fold.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">This paper explores tachyonic, open bosonic string theory in which fermions are not strings, but rather reside on the D-brane boundary of open strings.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Painlevé II connection problem revisited</div>
+<div class="meta-line">Authors: Nikolai Iorgov, Oleg Lisovyy, Noam Tamarin, Yurii Zhuravlov</div>
+<div class="meta-line">First: 2026-10-20T13:57:30+00:00 · Latest: 2026-12-28T18:21:09+00:00</div>
+<div class="meta-line">Comments: 49 pages, 4 figures; v2: updated references</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2610.28227v2">Abs</a> · <a href="https://arxiv.org/pdf/2610.28227v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We study the inhomogeneous Painlevé II equation for generic monodromy data. Using Kapaev&#x27;s asymptotic formulas, the parameters of Zak transform representations of the Painlevé II tau function on six special rays $\arg t=\frac{πp}{3}$ ($p=0,\ldots,5$) in the complex time plane are expressed in terms of Stokes parameters of the associated linear system. We then solve the connection problem for the tau function between these special rays, and provide analytical and numerical checks of our result.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We study the inhomogeneous Painlevé II equation for generic monodromy data.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines</div>
+<div class="meta-line">Authors: Yifei Wu, Luping Wang, Jiyu Luo, Weigao Chen, Haoran Geng, Wenchao Wu, Rui Zhang, Yonghe Zhang</div>
+<div class="meta-line">First: 2026-12-28T18:20:44+00:00 · Latest: 2026-12-28T18:20:44+00:00</div>
+<div class="meta-line">Comments: 18 pages, 7 figures, 6 tables, 1 algorithm. Technical Report</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45300v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45300v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weights and recapture CUDA graphs. Without a queueing model, coding agents waste GPU trials, while serial host work leaves GPUs underutilized; live patching risks stale graph replay, and replacing the engine breaks upstream compatibility.
+  We present FastRSI, a removable closed-loop optimization system for unmodified production inference engines behind a five-method adapter without forks. First, its runtime replaces an engine generation (scheduler, memory pools, and captured graphs) rather than the worker process: native constructors over resident workers, communicators, and weights (R2) rebuild generations in 4.4-8.8 s on SGLang stress suites and 13.6-30.2 s on a 511 GB MoE, while incompatible edits use worker-group replacement (R3) with pre-CUDA staging and weight-vault reuse. Second, RevaFX, FastRSI&#x27;s internal performance model, replays the engine&#x27;s unmodified Python scheduler on a virtual clock, pairing FX capacity checks with candidate ranking without throughput vetoes. Third, fresh upstream processes certify promoted artifacts with zero FastRSI dependencies (R4).
+  Evaluated with DeepSeek-V4.1-Flash on SGLang and SGLang-Diffusion across RTX PRO 5000, H20, and H800 clusters (plus SGLang/vLLM R2/R3 suites), FastRSI reaches 2.26x the trial rate of serial cold restarts in an 8-candidate replay and lifts certified online throughput by 11.7%-42.9% over cold-restart search across five standard-checkpoint ablations (+6.6% online and +47.7% obs/h on a 4 h, 511 GB MoE run). Promoted artifacts deliver 1.59-3.89x online LLM speedups (up to 5.30x Batch-128) and 1.46x faster Wan2.2 generation with exact RGB frames, beating external baselines by +20.8%-119.4% online in three matched groups and matching within +0.7% (-37.2% TPOT) in the fourth.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weights and recapture CUDA graphs.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Arapai: Offline AI Tutoring and Study Support for Low-Connectivity Environments</div>
+<div class="meta-line">Authors: Joseph Walusimbi, Ann Move Oguti, Joshua Benjamin Ssentongo, Keith Ainebyona</div>
+<div class="meta-line">First: 2026-02-14T09:53:40+00:00 · Latest: 2026-12-28T18:17:14+00:00</div>
+<div class="meta-line">Comments: 8 pages, 4 figures, 3 tables; Replaces the earlier version: adds the Arapai Studies app, a rebuilt Arapai Tutor and new measurements, and corrects earlier claims</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2603.03339v13">Abs</a> · <a href="https://arxiv.org/pdf/2603.03339v13">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Students in places with weak or costly internet cannot rely on online tutors. We present two free tools that run entirely on the student&#x27;s own device. Arapai Tutor has 158 short lessons for Ugandan schools in mathematics (Primary 6 to Senior 4), physics, chemistry and biology (Senior 1 to 4), each a loop of diagnosis, explanation, worked example and practice. Rules mark every lesson answer. Its Setup suggests Gemma 4 E2B, Llama 3.2 3B or no language model for the computer, and a question is answered first by the lesson that fits it. On 100 of the tutor&#x27;s own science questions, Llama and Gemma answered 90 and 87 percent correctly, against 22 percent for the TinyLlama used before; adding the lesson texts brought no gain. Arapai Studies turns a folder of lecture files into a course with a daily plan, spaced reviews, quizzes and page search, and works on Windows and Android with or without a model. On 60 questions from a real engineering semester, Qwen3.5 4B answered 87 percent correctly with pages from the notes, Gemma 4 E2B 72 percent and Llama 3.2 3B 62 percent; the pages gave no gain we could be sure of. An explanation time of 3.2 s given in an earlier version did not hold up when repeated (17.2 s). We keep small models out of marking and progress, and show prepared text or the student&#x27;s own pages first. Neither tool has yet been tested for its effect on learning.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Students in places with weak or costly internet cannot rely on online tutors.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Multimodal Methods for Analyzing Learning and Training Environments: A Systematic Literature Review</div>
+<div class="meta-line">Authors: Clayton Cohn, Eduardo Davalos, Caleb Vatral, Joyce Horn Fonteles, Hanchen David Wang, Austin Coursey, Surya Rayala, Ashwin T S, Meiyi Ma, Gautam Biswas</div>
+<div class="meta-line">First: 2024-08-22T22:42:23+00:00 · Latest: 2026-12-28T18:16:34+00:00</div>
+<div class="meta-line">Comments: Accepted to ACM Computing Surveys. In press. https://dl.acm.org/doi/10.1145/3877713</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2408.14491v5">Abs</a> · <a href="https://arxiv.org/pdf/2408.14491v5">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent advances in multimodal machine learning, including large language models (LLMs), have expanded our ability to collect and analyze multimodal data such as speech, video, and eye gaze in learning and training contexts. Prior reviews have addressed individual pipeline components (e.g., conceptual models, data fusion), but a comprehensive review of empirical methods in applied multimodal environments is lacking. In response, this review of 122 studies makes four contributions. First, we derive a bottom-up framework and taxonomy for multimodal learning analytics (MMLA) that span the full pipeline from sensing to feedback and serve as a guideline for researchers designing multimodal studies. The framework has four components, each with a taxonomy: the learning or training environment; multimodal data, organized into five modality groups (Natural Language, Vision, Physiological Signals, Human-Centered Evidence, and Environment Logs); learning analytics, comprising data fusion and analysis; and feedback. Classifying fusion as early, mid, late, or hybrid by its position relative to the observability line between observable evidence and inferred constructs formalizes mid fusion and resolves a long-standing categorization ambiguity. Second, we compare studies before and after ChatGPT&#x27;s release, revealing a shift toward language-centric pipelines (natural language rose from 48% to 82% of studies; vision fell from 81% to 55%), and discuss its implications for learning analytics. Third, we identify three research archetypes (Designing and Developing Methods, Analyzing Outcomes, and Exploring Behaviors) guiding modality selection, fusion, analysis, and feedback. Fourth, we organize challenges--including governance, privacy, reliability, and pedagogical alignment--by decision point and propose mitigations.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Recent advances in multimodal machine learning, including large language models (LLMs), have expanded our ability to collect and analyze multimodal data such as speech, video, and eye gaze in learning and training contexts.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Block Haar Wavelet Layers for Shot-Efficient Hybrid Quantum-Classical CNNs</div>
+<div class="meta-line">Authors: Vittorio Palladino, Idden Tsai, Ahmet Enis Cetin</div>
+<div class="meta-line">First: 2026-03-03T00:58:21+00:00 · Latest: 2026-12-28T18:14:48+00:00</div>
+<div class="meta-line">Comments: 5 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2603.02497v2">Abs</a> · <a href="https://arxiv.org/pdf/2603.02497v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Transform-domain convolutional layers replace 3x3 convolutions with an orthogonal transform, learned channel mixing with soft thresholding, and the inverse transform. The transform is unitary and can in principle be executed on a quantum processor, but measuring a global transform of an $n\times n$ feature map requires one $2\log_2 n$-qubit circuit, a costly amplitude encoding, and a prohibitive number of shots. We show that an $L$-level Haar transform factors into $(n/2^L)^2$ independent $2L$-qubit circuits and analyze the shot noise of reading out signed coefficients with an offset encoding. The offset inflates the error by $N_b+1$ for a block of $N_b$ coefficients; blocks reduce this overhead, and with it the shots needed, by the number of blocks (18x, 74x, 266x for 16, 64, 256 blocks in trained networks), while also making amplitude encoding exponentially cheaper. Block-Hadamard layers share this gain. Haar layers, however, admit a subband-aware offset that exploits the spatial localization of wavelet details and reduces the overhead a further 1.5-13x, which no Hadamard transform can do. Classically, block Haar layers are 0.7 points below ResNet-20 on CIFAR-10 with 27% fewer parameters and within one standard deviation of ResNet-50 on Mini-ImageNet with 12% fewer parameters. The forward transform of the first Haar layer, run on ibm_kingston, kept the classical predictions of 10 test images, and with noise fitted to the chip and mitigated, 4x4 Haar layers in every transform retain 90.2% CIFAR-10 accuracy at $10^5$ shots per feature map.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Transform-domain convolutional layers replace 3x3 convolutions with an orthogonal transform, learned channel mixing with soft thresholding, and the inverse transform.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs</div>
+<div class="meta-line">Authors: Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D Lopes, Mugurel-Ionut Andreica</div>
+<div class="meta-line">First: 2026-12-28T18:14:40+00:00 · Latest: 2026-12-28T18:14:40+00:00</div>
+<div class="meta-line">Comments: 30 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45291v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45291v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Conversational assistants built on large language models (LLMs) store memories from past interactions to personalize their responses. Managing this memory involves four stages: addition, update, retrieval, and utilization. Most prior work focuses on the first three stages. The fourth stage, utilization, where the model uses the retrieved memories to respond, has received far less attention. We show that having the right memory in context does not mean the model uses it appropriately. In this paper, we propose an umbrella for appropriate memory utilization defined along four axes: under-personalization, over-personalization, safety, and core quality. Under this umbrella, we introduce MemOrch, a training-free framework that steers memory use across all four axes. First, MemOrch plans which memories to use or suppress before generating a response. Second, it critiques and revises the draft response to resolve the remaining conflicts. Across three benchmarks, we observe consistent gains across both proprietary and open-weight models. Overall, MemOrch reduces over-personalization and safety failures by $\sim$ 18\% points on average, while also reducing under-personalization failures and maintaining core response quality.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Conversational assistants built on large language models (LLMs) store memories from past interactions to personalize their responses.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Mathematics in the age of artificial arvicolae</div>
+<div class="meta-line">Authors: Ivan Di Liberti</div>
+<div class="meta-line">First: 2026-12-28T18:11:31+00:00 · Latest: 2026-12-28T18:11:31+00:00</div>
+<div class="meta-line">Comments: 9 pages. Comments are welcome</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45288v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45288v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We peek at the current interactions between mathematics and LLMs. After framing the current state of affairs we comment on their relevance and impact on the subject and its underlying community.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We peek at the current interactions between mathematics and LLMs.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Minimum-FIFO Scheduling and Shared Twiddle Generation in MDC NTTs</div>
+<div class="meta-line">Authors: Yunjie Li, Jianfei Wang, Chen Yang</div>
+<div class="meta-line">First: 2026-12-28T18:10:47+00:00 · Latest: 2026-12-28T18:10:47+00:00</div>
+<div class="meta-line">Comments: 12 pages, 7 figures, 5 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45286v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.45286v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">A pipelined number theoretic transform (NTT) can meet the same input and output specifications with several schedules that use the minimum internal FIFO storage. These schedules can differ in how many twiddles they require per cycle. In an eight-path, $2^{17}$-point NTT with bit-reversed input and output, the last four stages can require as few as 8 twiddle streams in total or as many as 16. We present a scheduling algorithm for radix-2 multipath delay commutator (MDC) NTTs that maximizes twiddle sharing. Given an input bit order and a fixed butterfly pairing sequence, we derive the minimum internal FIFO storage and characterize all output layouts attainable at that cost. For each layout, we construct a schedule that minimizes the number of distinct twiddles requested per cycle at every stage simultaneously. For any target bit order, we also derive the minimum output reordering cost as a function of how many final stages must attain maximum sharing. The algorithm constructs the stage layouts in $O(\log^2 N)$ time. These layouts also determine the seeds and shared update factors for online twiddle generation. Exhaustive checks cover 682,552 interface pairs up to 64 points. Nine 60-bit FPGA cores reach 275-450 MHz after routing. At $N=2^{17}$, the eight-path core reduces the area-time and area-cycle products by 66.3% and 46.1%, respectively, relative to the best listed prior result for each metric at this size.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">A pipelined number theoretic transform (NTT) can meet the same input and output specifications with several schedules that use the minimum internal FIFO storage.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">DRIFT: Supporting Progressive Integration of Social Media Discoveries into Evolving Travel Plans</div>
+<div class="meta-line">Authors: Xinfang Tian, Zheng Ju, Yi Shan, Jun-Hsiang Yao, Yuheng Zhao, Siming Chen</div>
+<div class="meta-line">First: 2026-12-23T07:07:25+00:00 · Latest: 2026-12-28T18:08:50+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.38459v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.38459v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Travel itineraries continue to evolve as travelers discover new places and activities through social media and other online sources. Existing tools support place extraction and itinerary generation, but offer limited support for assessing and integrating new discoveries into evolving plans. A formative study identified three challenges: preserving source context and reasons for interest, assessing consequences for the current itinerary, and coordinating changes across interdependent itinerary elements. We present DRIFT, a prototype system that supports progressive integration by transforming selected content into editable, source-linked planning candidates, projecting their prospective effects on the current itinerary, and separating proposed revisions from accepted changes. A within-subjects study (N=12) found higher itinerary satisfaction and lower perceived workload with DRIFT. These findings highlight the value of progressive discovery integration and consequence-aware itinerary revision during continued browsing.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Travel itineraries continue to evolve as travelers discover new places and activities through social media and other online sources.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261226_0718.html">20261226_0718</a>
+<a href="archive/20261225_1511.html">20261225_1511</a>
+<a href="archive/20261111_0755.html">20261111_0755</a>
+<a href="archive/20261107_0738.html">20261107_0738</a>
+<a href="archive/20261104_0753.html">20261104_0753</a>
+<a href="archive/20261031_0647.html">20261031_0647</a>
+<a href="archive/20261028_0651.html">20261028_0651</a>
+<a href="archive/20261024_0550.html">20261024_0550</a>
+<a href="archive/20261021_0604.html">20261021_0604</a>
+<a href="archive/20261017_0555.html">20261017_0555</a>
+<a href="archive/20261014_0712.html">20261014_0712</a>
+<a href="archive/20261010_0702.html">20261010_0702</a>
+<a href="archive/20261007_0654.html">20261007_0654</a>
+<a href="archive/20261003_0657.html">20261003_0657</a>
+<a href="archive/20260930_0651.html">20260930_0651</a>
+<a href="archive/20260926_0559.html">20260926_0559</a>
+<a href="archive/20260923_0548.html">20260923_0548</a>
+<a href="archive/20260919_0526.html">20260919_0526</a>
+<a href="archive/20260916_0556.html">20260916_0556</a>
+<a href="archive/20260912_0534.html">20260912_0534</a>
+<a href="archive/20260909_0534.html">20260909_0534</a>
+<a href="archive/20260905_0513.html">20260905_0513</a>
+<a href="archive/20260902_0536.html">20260902_0536</a>
+<a href="archive/20260829_1000.html">20260829_1000</a>
+<a href="archive/20260826_0329.html">20260826_0329</a>
+<a href="archive/20260822_0324.html">20260822_0324</a>
+<a href="archive/20260819_0326.html">20260819_0326</a>
+<a href="archive/20260815_0346.html">20260815_0346</a>
+<a href="archive/20260812_0401.html">20260812_0401</a>
+<a href="archive/20260808_0352.html">20260808_0352</a>
+<a href="archive/20260801_0418.html">20260801_0418</a>
+<a href="archive/20260729_0415.html">20260729_0415</a>
+<a href="archive/20260725_0419.html">20260725_0419</a>
+<a href="archive/20260722_0418.html">20260722_0418</a>
+<a href="archive/20260718_0404.html">20260718_0404</a>
+<a href="archive/20260715_0409.html">20260715_0409</a>
+<a href="archive/20260711_0430.html">20260711_0430</a>
+<a href="archive/20260708_0449.html">20260708_0449</a>
+<a href="archive/20260704_0415.html">20260704_0415</a>
+<a href="archive/20260701_0457.html">20260701_0457</a>
+<a href="archive/20260627_0446.html">20260627_0446</a>
+<a href="archive/20260624_0501.html">20260624_0501</a>
+<a href="archive/20260617_0542.html">20260617_0542</a>
+<a href="archive/20260613_0503.html">20260613_0503</a>
+<a href="archive/20260610_0456.html">20260610_0456</a>
+<a href="archive/20260606_0449.html">20260606_0449</a>
+<a href="archive/20260603_0547.html">20260603_0547</a>
+<a href="archive/20260530_0511.html">20260530_0511</a>
+<a href="archive/20260527_0458.html">20260527_0458</a>
+<a href="archive/20260523_0443.html">20260523_0443</a>
+<a href="archive/20260520_0431.html">20260520_0431</a>
+<a href="archive/20260516_0416.html">20260516_0416</a>
+<a href="archive/20260513_0432.html">20260513_0432</a>
+<a href="archive/20260509_0408.html">20260509_0408</a>
+<a href="archive/20260506_0412.html">20260506_0412</a>
+<a href="archive/20260502_0405.html">20260502_0405</a>
+<a href="archive/20260429_0415.html">20260429_0415</a>
+<a href="archive/20260425_0351.html">20260425_0351</a>
+<a href="archive/20260422_0403.html">20260422_0403</a>
+<a href="archive/20260418_0359.html">20260418_0359</a>
+<a href="archive/20260415_0411.html">20260415_0411</a>
+<a href="archive/20260411_0343.html">20260411_0343</a>
+<a href="archive/20260408_0358.html">20260408_0358</a>
+<a href="archive/20260404_0339.html">20260404_0339</a>
+<a href="archive/20260401_0356.html">20260401_0356</a>
+<a href="archive/20260331_0905.html">20260331_0905</a>
+<a href="archive/20260331_0845.html">20260331_0845</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>

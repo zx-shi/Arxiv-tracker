@@ -1,0 +1,746 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递 - CV</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递 - CV</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2027-01-01 08:13</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20270101_0813</div>
+    <div class="row"><div class="card">
+<div class="title">Center Then Whiten: Benchmarking Frozen ViTs on Dense Matching</div>
+<div class="meta-line">Authors: Luca Scharr, Pablo Acuaviva, Paolo Favaro</div>
+<div class="meta-line">First: 2026-12-30T18:55:18+00:00 · Latest: 2026-12-30T18:55:18+00:00</div>
+<div class="meta-line">Comments: 15 pages, 5 figures, 4 tables, and one algorithm, including appendices</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.49134v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.49134v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Finding the same point in two views of a scene is a natural test of a vision model. Yet cosine matching with frozen vision transformers can favor unrelated points simply because they occupy the same image location. Consider how DINOv2 and DINOv3 compare on two dense matching benchmarks, NAVI and SPair-71k. DINOv3 scores slightly higher on both if we extract its features before final normalization and lower if we extract them afterward. Subtracting each location&#x27;s mean feature over unlabeled images removes both reversals. Even then, rescaling one feature axis can change a match. We prove that whitening the centered features preserves angles on the fitted span under any shared invertible linear change of coordinates, provided we refit on the same images. On ScanNet-1500, the two DINOv3 exports differ by $9.8$ percentage points with raw cosine. With \emph{Center Then Whiten}, the largest observed gap across three benchmarks and four calibration samples is $0.14$ points.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Finding the same point in two views of a scene is a natural test of a vision model.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception</div>
+<div class="meta-line">Authors: Arya Rachman, Jürgen Seiler, André Kaup</div>
+<div class="meta-line">First: 2026-12-30T18:51:22+00:00 · Latest: 2026-12-30T18:51:22+00:00</div>
+<div class="meta-line">Comments: In the process of submission to IEEE Transactions on Intelligent Vehicles</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.49116v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.49116v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vehicle perception sensors require accurate calibration for multi-modal sensor fusion. In practice, such sensors undergo end-of-line calibration. However, mechanical displacement, vibration, and temperature variations can affect their calibration during vehicle operation. Therefore, we consider continuous self-calibration under natural driving conditions. State-of-the-art methods often rely on deep learning, but the training domain can limit their generalization capability. Modeling the risk of such black-box algorithms in terms of a vehicle&#x27;s operational design domain remains an open question. We propose CaLiCaNet-T, an end-to-end camera-LiDAR self-calibration network using Siamese Vision Transformers and cross-modal attention to jointly estimate intrinsic and extrinsic corrections. We make explainability a design objective alongside calibration accuracy by explicitly supervising camera-LiDAR patch correspondences. Over 12,469 validation windows (KITTI, Waymo, nuScenes), we obtain mean absolute errors of $0.169^\circ$ and 1.15 cm per axis and a mean LiDAR reprojection error of 20.99 px. For the focal lengths and principal point, the average error is 0.64%. Compared to dataset-specific networks trained on the same number of samples per dataset, the combined network reduces mean rotation error by 7.6% to 35.0% and mean translation error by 12.8% to 31.1%. Coherence refinement reduces yaw error from $0.472^\circ$ to $0.228^\circ$ on six Waymo segments with unseen sensor rigs. On PandaSet, zero-shot calibration achieves sub-degree rotation accuracy ($0.886^\circ$). After ten epochs of fine-tuning, we obtain $0.088^\circ$ and 1.49 cm per axis. For extrinsic-only calibration, we obtain lower reprojection errors than BEVCalib on KITTI and nuScenes. Finally, post-hoc attribution shows which camera-LiDAR regions contribute to individual calibration predictions.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Vehicle perception sensors require accurate calibration for multi-modal sensor fusion.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RestoreJev: Learning Agentic Image Restoration with System One Decisions</div>
+<div class="meta-line">Authors: Song Fei, Tian Ye, Sicheng Yang, Wenxue Li, Lei Zhu</div>
+<div class="meta-line">First: 2026-12-30T18:46:38+00:00 · Latest: 2026-12-30T18:46:38+00:00</div>
+<div class="meta-line">Comments: 15 pages, 10 figures, 14 tables. Project page: https://w2genai-lab.github.io/RestoreJev/ ; Code: https://github.com/W2GenAI-Lab/RestoreJev</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.49100v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.49100v1">PDF</a> · <a href="https://github.com/W2GenAI-Lab/RestoreJev">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://w2genai-lab.github.io/RestoreJev/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Real-world photographs often exhibit interacting degradations, making restoration quality sensitive to the order of operations. For many restoration agents, planning with language or vision-language models and testing candidate tools introduce substantial inference latency. We introduce RestoreJev, which reformulates agentic image restoration as sequential decision making under Jev&#x27;s System One paradigm. Given the current image and goal, RestoreJev predicts a probability distribution over 23 tools spanning eight degradation types and the option to stop in one forward pass. A tool&#x27;s contribution to the final image depends on subsequent operations and the restoration goal. We therefore derive goal-conditioned supervision from offline trajectories evaluated for fidelity, perceptual quality, and a balance of both. At each state, we value each tool by the highest-scoring trajectory that applies it next. The resulting targets favor stopping when further gains are marginal. Across all three MiO100 degradation groups, RestoreJev achieves the lowest LPIPS in balanced mode and the highest scores on all three no-reference metrics in perceptual mode among all compared methods. With models preloaded, balanced RestoreJev delivers end-to-end speedups of about 60x over 4KAgent and 15x over AgenticIR. Project page: https://w2genai-lab.github.io/RestoreJev/</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Real-world photographs often exhibit interacting degradations, making restoration quality sensitive to the order of operations.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models</div>
+<div class="meta-line">Authors: Keyi Li, Ziao Xiao, Yufei Ma</div>
+<div class="meta-line">First: 2026-12-30T18:37:51+00:00 · Latest: 2026-12-30T18:37:51+00:00</div>
+<div class="meta-line">Comments: 13 pages, 4 figures, 3 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.49068v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.49068v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Continuous diffusion and flow language models (CDLMs) achieve strong reasoning, coding, and instruction-following performance through iterative bidirectional refinement. However, in blockwise generation, waiting for each block to finish all $T$ refinement steps before starting the next limits decoding speed, while shortcuts that skip steps or alter the sampler can compromise generation quality. We find that a block&#x27;s interim predicted token sequence often matches its final output well before step $T$, even as its continuous state continues to evolve. We propose a training-free, algorithmically lossless cross-block self-speculative trajectory pipeline, CD-Spec, that uses these interim predictions as provisional prefixes to advance the active block and a cascade of future blocks together in one packed forward pass. For models where earlier blocks influence later ones solely through committed discrete tokens, confirming provisional prefixes lets downstream blocks directly retain their completed steps along native serial trajectories. When interim predictions shift, mid-flight hot-swap redirects downstream blocks to the updated prefix, while a bounded Vault caches detached trajectories and restores them if an earlier prefix recurs. To avoid wide-block compute saturation, a marginal-cost gate limits speculative depth using profiled GPU step latency. Across six configurations of four models from three families (Lafa, LLaCO, and Sigma) and four benchmarks, our pipeline achieves $1.50\times$--$4.94\times$ average decoding speedup without altering the native sampling rule.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Continuous diffusion and flow language models (CDLMs) achieve strong reasoning, coding, and instruction-following performance through iterative bidirectional refinement.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Teaching Vision-Language Models to Use the Scale They Are Given: Label-Free Equivariance Training for Metric Physical Reasoning</div>
+<div class="meta-line">Authors: Kaizhen Tan, Yang Feng, Heqing Du, Siru Tao, Xin Xu, Hanzhe Hong</div>
+<div class="meta-line">First: 2026-09-01T03:36:33+00:00 · Latest: 2026-12-30T18:13:00+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2609.00658v5">Abs</a> · <a href="https://arxiv.org/pdf/2609.00658v5">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Estimating physical quantities from monocular video often requires a metric reference, such as the diameter of a moving ball: if the stated diameter doubles, the estimated speed should double as well. We test whether vision-language models (VLMs) satisfy this relation by jointly rescaling the reference and any camera distances given in the question. Across eight VLMs, the median response slope, which is one for proportional predictions, ranges from 0.69 to 0.94, and fine-tuning on ground-truth answers to the original questions can raise accuracy while reducing this slope further. We introduce Equivariance Self-Distillation (EquiSD), which queries a model once per question and multiplies its prediction by the factor applied to the reference, so that no ground-truth answers are needed. Training on unlabelled questions from the QuantiPhy test split raises mean relative accuracy across five scales on the validation split by 14 points for a 3B model and by 20 points for an 8B model. Combining EquiSD with supervision on the original questions gives the highest average accuracy on this split, and applying it to two published spatial models improves their average accuracy by 16 and 19 points.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Estimating physical quantities from monocular video often requires a metric reference, such as the diameter of a moving ball: if the stated diameter doubles, the estimated speed should double as well.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">ROVER: Recursive Reasoning Over Videos with Vision-Language Models for Embodied Tasks</div>
+<div class="meta-line">Authors: Philip Schroeder, Ondrej Biza, Thomas Weng, Hongyin Luo, James Glass</div>
+<div class="meta-line">First: 2025-08-03T22:33:43+00:00 · Latest: 2026-12-30T18:08:48+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2508.01943v3">Abs</a> · <a href="https://arxiv.org/pdf/2508.01943v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://rover-vlm.github.io">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language models (VLMs) have exhibited impressive capabilities across diverse image understanding tasks, but still struggle in settings that require reasoning over extended sequences of camera frames from a video. This limits their utility in embodied settings, which require reasoning over long frame sequences from a continuous stream of visual input at each moment of a task attempt. To address this limitation, we propose ROVER (Reasoning Over VidEo Recursively), a framework that enables the model to recursively decompose long-horizon video trajectories into segments corresponding to shorter subtasks within the trajectory. In doing so, ROVER facilitates more focused and accurate reasoning over temporally localized frame sequences without losing global context. We evaluate ROVER, implemented using an in-context learning approach, on diverse OpenX Embodiment videos and on a new dataset derived from RoboCasa that consists of 543 videos showing both expert and perturbed non-expert trajectories across 27 robotic manipulation tasks. ROVER outperforms strong baselines across three video reasoning tasks: task progress estimation, frame-level natural language reasoning, and video question answering. We observe that, by reducing the number of frames the model reasons over at each timestep, ROVER mitigates hallucinations, especially during unexpected or non-optimal moments of a trajectory. In addition, by enabling the implementation of a subtask-specific sliding context window, ROVER&#x27;s time complexity scales linearly with video length, an asymptotic improvement over baselines. Demos, code, and data available at: https://rover-vlm.github.io</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Vision-language models (VLMs) have exhibited impressive capabilities across diverse image understanding tasks, but still struggle in settings that require reasoning over extended sequences of camera frames from a video.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache</div>
+<div class="meta-line">Authors: Juan Aparicio, Xavier Barber, Juanjo Milla</div>
+<div class="meta-line">First: 2026-12-30T18:08:29+00:00 · Latest: 2026-12-30T18:08:29+00:00</div>
+<div class="meta-line">Comments: 31 pages, 3 figures, 10 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.49014v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.49014v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component bases per layer and codes each token in the one that represents it with the least error. Keys are coded in coordinates compatible with the rotary position embedding (RoPE) and weighted by how much the queries use each direction. FaP then gives each coefficient between 0 and 8 bits, choosing the split that minimises the measured distortion within the bit budget (a Lagrangian rule), and charges every piece of metadata to that budget. We compare it with five published methods under the same prefill, calibration data and bit accounting. The recipe was frozen on four development models and run unchanged on five instruction-tuned models not used in development, one from a new family. At 3 bits, FaP keeps 73-83% of LongBench answers identical to the uncompressed model, against 58-76% for AATC, the strongest published transform coder. The gap is significant on every model after Holm correction, and also at 2.7 bits and under chunked prefill. FaP wins all 20 comparisons with four 3-3.5-bit baselines (KVTC, WUSH-KV, KIVI-style, Hadamard-int3). In official LongBench score we detect no difference from the uncompressed model, nor from FP8, which takes 2.7 times more memory, and FaP stays within 0.6 points of the original on RULER from 4k to 32k tokens. Real byte buffers decode bit-identically at 3.0 bits per element, with a resident cache of 0.19 of fp16. Ablations locate where 3-bit caches fail: metadata cost, attention sinks away from position 0, unseen vocabulary in the first layer, and value sinks.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato&#x27;s Key and the Rank of the World Conjecture</div>
+<div class="meta-line">Authors: Zida Liang, Wencai Ye, Wenjin Wu, Peng Jiang</div>
+<div class="meta-line">First: 2026-12-29T18:10:01+00:00 · Latest: 2026-12-30T17:58:14+00:00</div>
+<div class="meta-line">Comments: 25 pages, 4 figures, 16 tables. Code available at https://github.com/Greek-Guardian/Kadllm</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.47086v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.47086v2">PDF</a> · <a href="https://github.com/Greek-Guardian/Kadllm">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">While microscopic interpretability tools decompose individual features and local circuits on fixed contexts, studying the global geometry through which a model&#x27;s latent space sustains ongoing, multi-step computation calls for a complementary macroscopic probe. We introduce Synthetic Corpus Callosum, a generative affine relay that joins the early layers of one frozen language model to the upper layers of another through a single static affine map $z_t = Wx_t + b$. Using strictly causal cross-tokenizer alignment and full-vocabulary output KL distillation through the frozen reader, we bridge frozen models across distinct families, tokenizers, attention architectures, and scales up to 31B parameters without updating either backbone. Unlike prior affine stitches that fail under closed-loop decoding, our pure-distillation relays generate autonomously at near-native quality on demanding reading, reasoning, and science benchmarks and generalize zero-shot across unseen languages and visual inputs. This framework contains Plato&#x27;s Key as a single-position special case, redirecting factual recall zero-shot without swap supervision. Treating $(W,b)$ as a dictionary-agnostic, leak-free linear bottleneck, directional ablations and end-to-end low-rank re-embedding reveal a sharp, task-dependent communication hierarchy: even across distinct families and architectures, reading comprehension survives compression to a tiny fraction of hidden width, whereas multi-step mathematical reasoning requires roughly four times the bandwidth. Together, these findings motivate the Rank of the World conjecture: even if shared Platonic representations are intrinsically nonlinear, they can be linearly embedded into a compact, task-stratified linear ambient subspace transferable across models.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">While microscopic interpretability tools decompose individual features and local circuits on fixed contexts, studying the global geometry through which a model&#x27;s latent space sustains ongoing, multi-step computation calls for a complementary macroscopic probe.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Uncertainty-Guided Geo-Evidence Agentic Reranking for Ground-to-Satellite Geo-Localization with Limited Field of View</div>
+<div class="meta-line">Authors: Hongyang Zhang, Hongrui Yin, Maonan Wang, Ziyi Wang, Man On Pun</div>
+<div class="meta-line">First: 2026-12-30T17:52:16+00:00 · Latest: 2026-12-30T17:52:16+00:00</div>
+<div class="meta-line">Comments: 9 pages, 6 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48975v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48975v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Limited field-of-view (FoV) cross-view geo-localization (CVGL) matches partial ground-view observations with satellite imagery. Existing representation learning methods may lose robustness as FoV decreases. The ground-truth match often remains among the top k candidates, but distinguishing it from visually similar distractors under incomplete evidence remains challenging. We propose Geo-Evidence Agentic Reranking (GEAR), a training-free framework combining visual retrieval with agentic reranking. GEAR integrates visual perception and geo-contextual evidence from VLMs into a unified belief and quantifies epistemic uncertainty from insufficient or conflicting evidence and aleatoric uncertainty from ranking ambiguity. These signals determine routing: Easy-Stable queries are reranked via belief decision, while High-Uncertainty cases are processed by evidence-guided agentic reranking, which verifies challengers and makes self-reflective decisions, refining results only with stronger support. Experiments on University-1652, CVUSA, and CVACT demonstrate that GEAR achieves superior performance and consistent gains under diverse FoV settings, offering a new research perspective for robust limited-FoV CVGL.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Limited field-of-view (FoV) cross-view geo-localization (CVGL) matches partial ground-view observations with satellite imagery.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Automated Pre-Inspection of Building Energy Efficiency from Street-View Imagery</div>
+<div class="meta-line">Authors: Yuandong Pan</div>
+<div class="meta-line">First: 2026-12-30T17:38:48+00:00 · Latest: 2026-12-30T17:38:48+00:00</div>
+<div class="meta-line">Comments: 38 pages, 4 figures, 8 tables. Version submitted to Building and Environment before peer review; the paper has been accepted and the accepted manuscript will follow as version 2</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48949v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48949v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Maintaining national housing stocks at scale is constrained by the cost of in-person Energy Performance Certificate (EPC) inspections. Image-based methods cannot replace formal EPC assessment, since attributes such as insulation and building services are not visible from the exterior. However, the visible component of energy efficiency provides a strong signal for automated pre-inspection. This paper presents HOVE, a multi-modal framework that predicts EPC-aligned efficiency ratings from street-view imagery by fusing supervised visual features with semantic attributes extracted by a vision-language model (VLM). HOVE introduces observability-aware gating, which weights each attribute by its facade visibility, and hierarchical dual-head classification with a Kullback-Leibler consistency loss. On the dataset of 3,912 UK buildings, HOVE outperforms supervised visual-only baselines by up to 3.1 percentage points and exceeds zero-shot and LoRA-tuned VLM baselines by larger margins, supporting scalable automated retrofit prioritisation as a complement to formal EPC inspection.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Maintaining national housing stocks at scale is constrained by the cost of in-person Energy Performance Certificate (EPC) inspections.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">EAAR: Reliability-Controlled Verification for Visual Autoregressive Speculative Decoding</div>
+<div class="meta-line">Authors: Zhenbang Ren, Jingyu Li, Juntao Liang, Yang Zheng, Hengrui Hu, Lili Chen, Mingwei Zhou, Lan Zhang</div>
+<div class="meta-line">First: 2026-12-06T09:43:39+00:00 · Latest: 2026-12-30T17:21:14+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.09566v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.09566v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Visual autoregressive image generation requires hundreds or thousands of sequential target-model decisions. Although speculative decoding reduces target-side work through draft-then-verify generation, exact verification can often reject plausible visual-token continuations. Conversely, while relaxed verification improves throughput, unsupported inexact acceptance can degrade image fidelity. To address this dilemma, we introduce EAAR, a training-free verifier-side policy whose core reliability mechanism is an entropy-scheduled hard local-support gate. For each verified candidate, target entropy determines the admissible target-embedding neighborhood and its required probability mass; the core gate commits an inexact candidate only when both support conditions are satisfied. For throughput-oriented settings, an optional neighborhood-constrained relaxed-boundary branch probabilistically reconsiders selected hard-gate rejections. Across standard benchmarks including COCO and PartiPrompts, EAAR achieves step compression ranging from 3.69 times to 4.83 times, exposing a controllable quality-throughput frontier without retraining.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Visual autoregressive image generation requires hundreds or thousands of sequential target-model decisions.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">PAMPA: Photos And Multilingual Polygon Annotations</div>
+<div class="meta-line">Authors: Noé Y. Flandre, Ananthu Aniraj, Roberto Interdonato, Hugo Riffaud de Turckheim, Sara Beery, Sylvain Lobry, Diego Marcos</div>
+<div class="meta-line">First: 2026-12-30T17:15:18+00:00 · Latest: 2026-12-30T17:15:18+00:00</div>
+<div class="meta-line">Comments: Technical report, 20 figures, 7 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48898v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48898v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text datasets used for RS-VLMs stem from either captions of very high resolution imagery or land cover maps, limiting their vocabulary and geographic coverage. We introduce PAMPA, an open, multilingual release of 118M geolocated texts describing the Earth&#x27;s surface. Its first component is a corpus of 99.9M sentences in 88 languages tied to 2.60M OpenStreetMap polygons, drawn from websites, Wikipedia and Wikivoyage articles along with mappers&#x27; descriptions. All sentences carry two land-use relevance labels from two small language models, chosen on a human-annotated benchmark, together with an English translation when not already in English and an embedding when the sentence is relevant for land use. Its second component describes 8.9M geotagged photos from eight online platforms through 17.8M captions from two vision-language models, along with their embeddings. On a spatially held-out set, text predicts EUNIS habitats and ESA WorldCover classes better than baselines that ignore the text in most settings considered. We also find that sentences labeled as relevant for land use carry more signal than others while translating text barely impacts performance. PAMPA is designed as a training dataset for geospatial VLMs with a broader open vocabulary and geographic coverage than existing datasets.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CS-JEPA: Cross-Sweep Latent Predictive Self-Supervision for Label-Efficient and Domain-Robust Blind Sweep Obstetric Ultrasound</div>
+<div class="meta-line">Authors: Bishram Acharya, Prasiddha Bhandari, Nishant Luitel, Bishesh Khanal</div>
+<div class="meta-line">Venue: AAAI</div>
+<div class="meta-line">First: 2026-12-26T08:15:09+00:00 · Latest: 2026-12-30T17:08:55+00:00</div>
+<div class="meta-line">Comments: Accepted at AAAI-27, Special Track on AI for Social Impact. 11 pages, 2 figures, including appendices. Code: https://github.com/naamiinepal/cs-jepa</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.42631v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.42631v2">PDF</a> · <a href="https://github.com/naamiinepal/cs-jepa">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Blind Sweep Obstetric Ultrasound (BSOU) videos combined with Artificial Intelligence (AI) offer a promising approach to expanding access to obstetric imaging in low-resource settings. As BSOU research and deployment evolve - with new handheld devices, acquisition protocols, clinical tasks, and patient populations - models increasingly encounter distribution shifts that often require collecting and annotating new datasets for adaptation, an expensive and time-consuming process. Label efficiency and domain robustness therefore remain major challenges for scaling BSOU AI systems. Self-supervised learning (SSL) addresses this challenge by learning transferable representations from abundant unlabeled videos. Among SSL approaches, Video Joint-Embedding Predictive Architectures (V-JEPA) have shown promising performance for medical ultrasound. However, existing adaptations treat each video independently, overlooking a valuable self-supervisory signal inherent to BSOU: multiple sweep videos acquired from the same patient image the same fetus from different probe trajectories. To exploit this structure, we propose Cross-Sweep JEPA (CS-JEPA), a domain-specific adaptation of V-JEPA that learns to predict a shared patient-level representation from a single sweep. We hypothesize that this objective encourages representations that preserve consistent fetal anatomy while suppressing sweep-specific variation, improving both label efficiency and robustness to geographic, cohort and acquisition shifts. We pretrain CS-JEPA on 42,290 BSOU videos from 7,705 studies, representing the first large-scale V-JEPA pretraining on BSOU. Across four downstream tasks, CS-JEPA consistently outperforms competitive baselines under multiple annotation budgets and demonstrates superior zero-shot and few-shot transfer across cohorts collected on different continents using different acquisition protocols.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Blind Sweep Obstetric Ultrasound (BSOU) videos combined with Artificial Intelligence (AI) offer a promising approach to expanding access to obstetric imaging in low-resource settings.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CoSplat: Complementary Surface Geometry Learning for Generalizable Surface Reconstruction</div>
+<div class="meta-line">Authors: Fance Wei, Yanan He, Zhetong Yan, Siwen Quan, Pei An, Jiaqi Yang</div>
+<div class="meta-line">First: 2026-12-30T16:50:27+00:00 · Latest: 2026-12-30T16:50:27+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48844v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48844v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Feed-forward Gaussian Splatting enables efficient surface reconstruction from sparse views, yet the geometry of its predicted primitives remains ambiguous under rendering-driven supervision. Specifically, distinct primitive configurations can produce similar renderings, as geometric errors can be compensated for by adjustments to appearance parameters. To resolve this ambiguity, we propose CoSplat, a feed-forward 2DGS framework that explicitly constrains surfel geometry. We first introduce Geometry-Calibrated Normal Supervision to directly regularize primitive orientations and mitigate geometric drift caused by geometry-appearance compensation. Since local normal constraints are insufficient to recover globally coherent geometry from sparse views, we further propose Confidence-Guided Tangent-Plane Depth Propagation, which translates reliable local orientations into surface-aligned depth hypotheses and validates them using multi-view geometric evidence, thereby promoting globally coherent surface reconstruction. Experiments on DTU show that CoSplat achieves state-of-the-art surface reconstruction accuracy among feed-forward Gaussian methods while retaining efficient inference. Zero-shot evaluations on DTU, BlendedMVS, and ETH3D further demonstrate strong cross-dataset generalization.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Feed-forward Gaussian Splatting enables efficient surface reconstruction from sparse views, yet the geometry of its predicted primitives remains ambiguous under rendering-driven supervision.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think</div>
+<div class="meta-line">Authors: Arina Bazukina, Shirokikh Polina, Georgy Mamarin, Egor Surkov, Andrey Savochkin, Aleksei Shestov, Egor Shvetsov</div>
+<div class="meta-line">First: 2026-12-30T16:47:57+00:00 · Latest: 2026-12-30T16:47:57+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48837v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48837v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We demonstrate that randomly initialized encoders can outperform self-supervised pretrained models across five data domains, spanning vision, language, tabular data, time series, and event sequences. The extent to which self-supervised learning (SSL) improves downstream performance depends on the task, encoder architecture, and pretraining objective. Even when pretraining is beneficial, the gains are often modest. We further investigate what makes random representations competitive, examining the roles of feature dimensionality, task complexity, and architectural design. We find that random features are particularly competitive in classification tasks with few classes. However, their limitations become apparent when prediction requires capturing relationships within or between inputs, as illustrated by grammatical acceptability judgments and natural language inference. We also find that skip connections can substantially improve downstream performance at initialization. Controlled experiments further demonstrate how SSL can reduce the accessibility of task-relevant features and how skip connections can mitigate this effect. Finally, we show that neither SSL loss nor effective rank reliably identifies the best checkpoint for downstream tasks. Taken together, our findings suggest that the search for the best representation should begin at epoch zero.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We demonstrate that randomly initialized encoders can outperform self-supervised pretrained models across five data domains, spanning vision, language, tabular data, time series, and event sequences.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Self-supervised Pretraining of Cell Segmentation Models</div>
+<div class="meta-line">Authors: Kaden Stillwagon, Alexandra Dunnum VandeLoo, Benjamin Magondu, Craig R. Forest</div>
+<div class="meta-line">First: 2026-04-12T12:29:39+00:00 · Latest: 2026-12-30T16:44:28+00:00</div>
+<div class="meta-line">Comments: 19 pages, 6 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2604.10609v2">Abs</a> · <a href="https://arxiv.org/pdf/2604.10609v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Cell instance segmentation is essential for quantitative analysis of cellular morphology and dynamics in microscopy imaging. Deep learning methods have automated and advanced this task, but existing models struggle to generalize across cell types and imaging conditions due to the scarcity of high-quality annotated datasets. Recent approaches address this challenge by initializing models with segmentation-pretrained weights from large-scale natural-image models such as Segment Anything Model (SAM). However, representations learned from natural images often encode object and texture priors that are poorly aligned with microscopy data, which leads to degraded performance. Here we introduce DINOCell, a generalist cell segmentation model that instead leverages self-supervised visual representations from DINOv2, further adapts to microscopy through continued self-supervised pretraining on non-annotated cell images, and fine-tunes for instance cell segmentation. We focus on the more difficult domain of label-free images, which enable cell observation without fluorescent labeling, as these imaging modalities remain particularly challenging for existing segmentation models. On the LIVECell benchmark, DINOCell achieves a SEG score 10.42% higher than leading generalist models, and demonstrates strong zero-shot performance on four out-of-distribution microscopy datasets. We find that self-supervised pretraining is the primary driver of performance improvements, with continued microscopy pretraining providing additional gains on large zero-shot datasets.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Cell instance segmentation is essential for quantitative analysis of cellular morphology and dynamics in microscopy imaging.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation</div>
+<div class="meta-line">Authors: Chen Gao, Ke Jin, Yuhang Zheng, Xiangrun Meng, Tianye Zhou, Zekai Huang, Jiayi Luo, Jingxiang Guo, Weize Li, Yujie Zang, Wei Huang, Xiaobin Hu, Yue Liao, Shuicheng Yan</div>
+<div class="meta-line">First: 2026-12-30T16:39:24+00:00 · Latest: 2026-12-30T16:39:24+00:00</div>
+<div class="meta-line">Comments: 27 pages, including appendix. Project page: https://dual-sim-project.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48815v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48815v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://dual-sim-project.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation. However, three limitations remain in existing methods: (1) generated robot motion gradually drifts from the given actions over long horizons; (2) each new embodiment requires a separately fine-tuned model; and (3) the proprioceptive state needed for policy training and evaluation is missing or inaccurate. In contrast, a physics simulator explicitly computes robot kinematics and states for any specified embodiment, naturally compensating for these limitations. To this end, we present Dual-Sim, a world simulator that interlocks a physics simulator with a generative simulator, combining the former&#x27;s kinematic fidelity with the latter&#x27;s visual realism. Specifically, Dual-Sim casts world prediction as a conditional transport from simulated kinematics to the target video and proprioceptive state. This transport is learned by a video-state Mixture-of-Transformers, whose video and state experts exchange features along a shared flow to predict both modalities jointly. We further propose kinematic seeding, which replaces the Gaussian flow source with a noisy inversion of the simulated kinematics, so that the generative simulator refines the robot and completes the scene rather than imagining the future from scratch. Dual-Sim surpasses existing methods in long-horizon action following, zero-shot cross-embodiment generalization, and proprioceptive state accuracy. Closed-loop experiments further demonstrate its utility for real-world policy evaluation and training data generation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">LoopSync: Kinematics-Aligned Retrieval and Zero-Leakage KV Attention for Persistent Video World Models</div>
+<div class="meta-line">Authors: Shengxi Zhang, Yanpeng Hu</div>
+<div class="meta-line">First: 2026-12-21T17:21:02+00:00 · Latest: 2026-12-30T16:34:36+00:00</div>
+<div class="meta-line">Comments: 38 pages (8 pages main text, 25 pages appendix), 9 figures. Code and evaluation logs: https://github.com/scmmm/Looooooopsync</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.35269v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.35269v2">PDF</a> · <a href="https://github.com/scmmm/Looooooopsync">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">When a streaming video world model turns away and looks back, the camera often returns to its commanded pose while missing its rendered view, hallucinating a new scene or snapping across one frame at the 4x-causal-VAE seam (12c-3). Persistent frozen-weight recall must align two coordinates at once: calibrating where the camera returned in latent space, then transferring stale KV mass onto the anchor without perturbing residual self-attention R. We diagnose both coupled bottlenecks: directional return motion-gain skew before attention and Softmax recency crowding inside it (56.5% of 3-way KL on 4-scene Matrix-Game-2.0), where negative biases leak +6.7 pp into R while positive boosts drain -26.0 pp at b_A=+3 (-4.5 pp matched dose). We introduce LoopSync, a training-free, zero-extra-model framework pairing Stage I clean-latent ZNCC visual odometry (VO) with Stage II cache-matched RoPE, closed-form common-cap mass transfer (O_MT, Z&#x27;/Z=1 on single-stream Softmax), and zero-materialization Turbo-LSE (-9.42 GiB pre-split / -8.89 GiB sliced, 2.37-2.75x faster than dense masks for N_k&gt;=14,040). On 120-session 5B Matrix-Game-3.0 WBench-Long, un-damped LoopSync lifts 1-min macro closure 13.65%-&gt;31.13% (53 revisits; 46-&gt;95/279 pairs, +0.0097 seam LPIPS; beating full-120 static-gain/equal-dose controls on Excess, p&lt;=0.019, at 0.925x 24-session Ada latency) and 3-min closure 2.59%-&gt;12.58% (15.79% opt. step-0) with no significant motion regression, while step-0-damped LoopSync lifts WorldMemBench DINOv2 0.475-&gt;0.762 (49/51). On 14B LingBot-World-Fast (n=12), scripted (26.9 px) and zero-lookahead causal (29.4 px, p=0.0024) Stage I VO beat causal DA3-Giant Re-Aim (68.7 px) on error, flow, and runtime (Re-Aim wins revisit LPIPS, p&lt;=0.0425). Blind 5-min WorldCrafter-Fast ablation isolates O_MT&#x27;s +13.38 pp closure gain (43.03%-&gt;56.41%, p=0.0038) alongside six further backbone audits.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">When a streaming video world model turns away and looks back, the camera often returns to its commanded pose while missing its rendered view, hallucinating a new scene or snapping across one frame at the 4x-causal-VAE seam (12c-3).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">LoopEdit: Breaking Reasoning Loop Attractors via Single-Token Weight Editing</div>
+<div class="meta-line">Authors: Qihong Lin, Dong Xu, Huabing Yan</div>
+<div class="meta-line">First: 2026-12-30T16:27:54+00:00 · Latest: 2026-12-30T16:27:54+00:00</div>
+<div class="meta-line">Comments: 21 pages (13 pages main text, 15 pages including references), 5 figures, 17 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48787v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48787v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Reasoning models post-trained with reinforcement learning rarely loop under $T=1.0$ sampling, yet frequently collapse into verbatim periodic repetition loops under greedy ($T=0$) or low-temperature decoding. Fixed-weight probes across three model scales show that these cycles are weight-locked attractors rather than single-token slips: even when we replace the copied token at the most uncertain fork without altering weights, 79%-88% of trajectories re-enter a periodic cycle. We introduce LoopEdit, a single-token weight-editing method requiring no human pivot demonstrations, verified continuation rollouts, or online reference models. On 42-105 loop-onset fork tokens, LoopEdit caps the copy token while preserving exact probability ratios among all other candidates; on normal traces, it anchors the full-vocabulary distribution via an exact offline KL cache under a frozen output head. Dissolving the repetition attractor lets models reroute and solve the problem on their own. On Qwen3-8B, LoopEdit cuts diagnostic periodic loops by 79.5% and raises five-benchmark $T=0$ macro accuracy by 4.0 percentage points while maintaining $T=1.0$ performance and improving zero-shot out-of-distribution generalization. On Qwen3.5-35B-A3B, updating only the 2.92% linear-attention projection parameters cuts periodic loops by 90.7% and raises pooled accuracy by 6.3 percentage points. Composing LoopEdit sequentially on top of static compression (StratEdit) eliminates both loops and non-loop overthinking: on the 35B model, $\mathrm{StratEdit}(0.75) \to \mathrm{LoopEdit}$ lowers total truncation from 16.7% to 2.8%, shortens mean output by 41.5%, and lifts pooled accuracy by 7.6 percentage points to 86.1%, while keeping zero loops and large length reductions under low-temperature multi-sample decoding.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Reasoning models post-trained with reinforcement learning rarely loop under $T=1.0$ sampling, yet frequently collapse into verbatim periodic repetition loops under greedy ($T=0$) or low-temperature decoding.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SpargeAttention: Accurate and Training-free Sparse Attention Accelerating Any Model Inference</div>
+<div class="meta-line">Authors: Jintao Zhang, Chendong Xiang, Haofeng Huang, Jia Wei, Haocheng Xi, Jun Zhu, Jianfei Chen</div>
+<div class="meta-line">Venue: ICML</div>
+<div class="meta-line">First: 2025-02-25T12:02:17+00:00 · Latest: 2026-12-30T16:01:32+00:00</div>
+<div class="meta-line">Comments: Figs. 1 and 6: 4090 rerun (L40 timing unchanged) and boat fix. Fig. 9, Sec. 4.1. @inproceedings{zhang2025spargeattn, title={Spargeattn: Accurate sparse attention accelerating any model inference}, author={Zhang, Jintao and Xiang, Chendong and Huang, Haofeng and Wei, Jia and Xi, Haocheng and Zhu, Jun and Chen, Jianfei}, booktitle={International Conference on Machine Learning (ICML)}, year={2025} }</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2502.18137v9">Abs</a> · <a href="https://arxiv.org/pdf/2502.18137v9">PDF</a> · <a href="https://github.com/thu-ml/SpargeAttn">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">An efficient attention implementation is essential for large models due to its quadratic time complexity. Fortunately, attention commonly exhibits sparsity, i.e., many values in the attention map are near zero, allowing for the omission of corresponding computations. Many studies have utilized the sparse pattern to accelerate attention. However, most existing works focus on optimizing attention within specific models by exploiting certain sparse patterns of the attention map. A universal sparse attention that guarantees both the speedup and end-to-end performance of diverse models remains elusive. In this paper, we propose SpargeAttn, a universal sparse and quantized attention for any model. Our method uses a two-stage online filter: in the first stage, we rapidly and accurately predict the attention map, enabling the skip of some matrix multiplications in attention. In the second stage, we design an online softmax-aware filter that incurs no extra overhead and further skips some matrix multiplications. Experiments show that our method significantly accelerates diverse models, including language, image, and video generation, without sacrificing end-to-end metrics. The code is available at https://github.com/thu-ml/SpargeAttn.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">An efficient attention implementation is essential for large models due to its quadratic time complexity.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">EvoGUI: An Evolution-Aware Benchmark for GUI State-Transition Understanding</div>
+<div class="meta-line">Authors: Yaohan Yang, Minglei Shi, Borui Zhang, Jie Zhou, Jiwen Lu</div>
+<div class="meta-line">First: 2026-07-19T03:29:08+00:00 · Latest: 2026-12-30T15:53:58+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2607.17050v2">Abs</a> · <a href="https://arxiv.org/pdf/2607.17050v2">PDF</a> · <a href="https://github.com/Yyhhh6/EvoGUI">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">GUI agents must reason about how actions transform interface states, but end-to-end success rates entangle this ability with perception, grounding, planning, and recovery. We introduce EvoGUI, a diagnostic framework that converts normalized GUI trajectories into three complementary visual question answering probes: temporal ordering, inverse action/value prediction, and contrastive one-step successor discrimination. Their labels are derived from trajectory order and logged actions, requiring no additional task-label annotation after trajectory normalization. We instantiate EvoGUI-Bench from Mind2Web and WebLINX, yielding 3,000 instances across 120 domains, and evaluate 28 vision-language model configurations zero-shot. The strongest model reaches only 60.4 EvoGain, while model scale and GUI specialization do not reliably predict performance. These results establish EvoGUI-Bench as a scalable diagnostic complement to end-to-end GUI-agent evaluation while exposing substantial headroom in state-transition understanding. The source code is publicly available at https://github.com/Yyhhh6/EvoGUI.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">GUI agents must reason about how actions transform interface states, but end-to-end success rates entangle this ability with perception, grounding, planning, and recovery.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">MAPS: Multi-Anchor Projection Similarity for Joint Vision-Language Geo-Localization</div>
+<div class="meta-line">Authors: Yutong Hu, Siyuan Tan, Shaocheng Yan, Pengcheng Shi, Jiayuan Li</div>
+<div class="meta-line">First: 2026-06-21T15:01:53+00:00 · Latest: 2026-12-30T15:24:36+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.22543v3">Abs</a> · <a href="https://arxiv.org/pdf/2606.22543v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Humans localize places by integrating perceptual cues from vision with semantic reasoning from language, forming a scene understanding that is both intuitive and structured. Although existing geo-localization models have made substantial progress in cross-view and cross-modal settings, point-to-point alignment does not explicitly capture how visual and textual cues jointly constrain the target location. In this paper, we formulate vision-language geo-localization (VLGL) with joint image-text queries as a multi-anchor geometric alignment problem and introduce UniMAG, a unified framework for this setting. To measure how well a candidate matches the joint query, we propose Multi-Anchor Projection Similarity (MAPS), which constructs an anchor plane from visual and textual query features. MAPS scores each candidate by the projection length of its feature onto this plane, providing a more discriminative ranking criterion for retrieval. To make the learned representation consistent with this geometry, we further introduce a MAPS-based contrastive loss that drives target features toward the corresponding anchor plane. By directly replacing pairwise similarity with MAPS in its contrastive loss and retrieval, UniMAG achieves consistent gains in localization accuracy across geographic regions and reference modalities, with R@1 improvements ranging from 1.83% to 4.67% over the state-of-the-art method in each setting on CORE and CVG-Text.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Humans localize places by integrating perceptual cues from vision with semantic reasoning from language, forming a scene understanding that is both intuitive and structured.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Modular OCR Using Web Scraping Data</div>
+<div class="meta-line">Authors: Guy Gisfan, Eli O. David, Nathan S. Netanyahu</div>
+<div class="meta-line">Venue: Document Analysis and Recognition - ICDAR 2025 Workshops, Lecture Notes in Computer Science, vol. 16226, Springer, 2026, pp. 194-210</div>
+<div class="meta-line">First: 2026-12-15T09:45:37+00:00 · Latest: 2026-12-30T15:17:42+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.24110v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.24110v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">This paper explores the effectiveness of traditional (modular) Optical Character Recognition (OCR) pipelines compared to Large Vision Language Models (LVLMs), particularly in terms of robustness, accuracy, and resource efficiency. We propose leveraging web-generated datasets to train OCR systems, highlighting the rich diversity of layouts, styles, and linguistic variations offered by web content. Our approach shows that web scraping with smart augmentations can generate diverse OCR training datasets for training modular OCR. Acquiring website screenshots for modular OCR training has yet to be explored and requires precise word localization for training the word detection model. This differs from many LVLMs, which are mostly trained end-to-end to extract full text. Experimental evaluations demonstrate that even though we trained our OCR pipeline on design website templates for developers rather than real public websites, we achieved competitive and even superior results with the state-of-the-art LVLM-based models and superior results in noisy and distorted scenarios, while requiring fewer computational resources for training and inference. These findings underscore the long-lasting relevance of modular OCR systems in diverse and resource-constrained settings. Although LVLMs present advantages in handling diverse and generalized tasks, their use is unnecessary for the OCR task, where modular pipelines excel in terms of efficiency and performance.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">This paper explores the effectiveness of traditional (modular) Optical Character Recognition (OCR) pipelines compared to Large Vision Language Models (LVLMs), particularly in terms of robustness, accuracy, and resource efficiency.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">LoopEdit: Towards Training-free Looped Image Editing</div>
+<div class="meta-line">Authors: Kairan Zhang, Zeyu Wang, Xinyu Wang, Chao Liu, Mark Fong, Yinhan Zhang</div>
+<div class="meta-line">First: 2026-12-30T15:10:42+00:00 · Latest: 2026-12-30T15:10:42+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48609v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48609v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present LoopEdit, a training-free image editing framework built on a pixel-space looped diffusion transformer. LoopEdit replaces external spatial constraints and output-level corrections with inversion-free residual control inside the recurrent denoiser. Specifically, intrinsic scope localization identifies coherent editable regions from early hidden states, avoiding rigid masks and resolving mask locking. Subspace residual projection confines visual updates to the editable region while keeping text conditioning unrestricted, preventing intra-pass leakage. Damped trajectory contraction combines difference-gated guidance with adaptive source-residual suppression to prevent cross-step background drift and source ghosting. On PIE-Bench, LoopEdit outperforms 2B--12B baselines in both background preservation and CLIP alignment, ranking first on six of seven standard metrics with only 4.4 GiB of memory.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present LoopEdit, a training-free image editing framework built on a pixel-space looped diffusion transformer.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control</div>
+<div class="meta-line">Authors: Chujie Wang, Yuhao Pan, Sibo He, Zien Wang, Wenchao Xu, Xi Chen, Chu He</div>
+<div class="meta-line">First: 2026-12-28T16:42:32+00:00 · Latest: 2026-12-30T15:08:12+00:00</div>
+<div class="meta-line">Comments: 20 pages, 8 figures. Project page: https://chujie-wang.github.io/S2Ctrl/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.45130v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.45130v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://chujie-wang.github.io/S2Ctrl/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control. We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control. While the VLA continuously executes actions, S$^2$Ctrl employs an independent VLM for asynchronous lookahead reasoning and a lightweight Cross-Temporal Semantic Alignment (CTSA) module to selectively apply external steering signals based on the current execution state. With both foundation models frozen, S$^2$Ctrl trains only 1.71M parameters, enabling concurrent reasoning and execution without blocking the control loop. Across 10,000 paired episodes on LIBERO and LIBERO-Pro, S$^2$Ctrl improves the average success rate of $π_{0.5}$ by 3.31 percentage points over four perturbation types and by 7.15 points under position and task perturbations. On standard LIBERO, it maintains comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful interventions by 90.4%. Moreover, S$^2$Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Adapt Part of the Way: Class Text as a Prior for Few-Shot Self-Supervised Vision Models</div>
+<div class="meta-line">Authors: Daniel Shalam, Simon Korman</div>
+<div class="meta-line">Venue: ICLR 2027</div>
+<div class="meta-line">First: 2026-12-30T14:51:58+00:00 · Latest: 2026-12-30T14:51:58+00:00</div>
+<div class="meta-line">Comments: Published as a conference paper at ICLR 2027. 29 pages. Code: https://github.com/DanielShalam/TAP</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48575v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48575v1">PDF</a> · <a href="https://github.com/DanielShalam/TAP">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Few-shot classification with vision-language models is dominated by jointly trained encoder pairs such as CLIP, whose shared space allows an image to be compared directly with text. Self-supervised vision encoders such as DINOv3 now give stronger visual representations than the CLIP image tower, but they have no text tower: they are adapted from the support images alone and ignore the class name, a prior about the class that does not depend on which, or how many, support images are available. We introduce TAP (Text-Anchored Partial transport), which supplies this prior to a self-supervised encoder using only few-shot supervision. TAP aligns the class-name embeddings of an independently pre-trained text encoder to the visual space with a closed-form orthogonal alignment estimated from the support prototypes, trains a lightweight residual map from support images onto their aligned class names, and applies the map only part of the way at inference: the query moves a fraction of the way toward the map&#x27;s output while each class name moves the complementary fraction toward its support mean. Adapting part of the way is what makes the learned map useful. On ImageNet, its distribution-shifted variants and the standard 11-dataset few-shot benchmark, TAP outperforms a linear probe, by 10.0 points at 1 shot on ImageNet, with the largest gains in the low-shot regime and under distribution shift, with frozen encoders, a single short training run and no validation labels. Text-only encoders also supply this prior, which on ImageNet strengthens with their size, while text encoders trained with images, such as CLIP and SigLIP2, provide the strongest prior at low shot. Class names are thus a valuable source of accuracy, and TAP delivers it at negligible inference cost. Code is available at https://github.com/DanielShalam/TAP.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Few-shot classification with vision-language models is dominated by jointly trained encoder pairs such as CLIP, whose shared space allows an image to be compared directly with text.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction</div>
+<div class="meta-line">Authors: Yingbo Xiao, Zhenyu Li, Bin Hu, Liujia Ma, Zhengwentai Sun, Mutian Xu, Yuantao Chen, Jiahao Chang, Xiaoguang Han</div>
+<div class="meta-line">First: 2026-12-30T14:33:18+00:00 · Latest: 2026-12-30T14:33:18+00:00</div>
+<div class="meta-line">Comments: Technical report, 21 pages, 8 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48539v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48539v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the task harder, because rigid free-form objects are difficult to express in code and take many render-and-compare edits to approximate. We argue that such objects should be generated by a dedicated 3D model, so that the VLM can focus on the room structure, objects with moving parts, materials and lighting. Based on this insight, we introduce ReconViaGen-Agent, a framework that improves the scene reconstruction capability of open-weight VLMs without changing their weights. To learn accurate object placement in real scenes, we construct ReconSceneNet, which pairs real RGB-D observations with complete meshes and geometrically verified poses for 61,062 object instances from over 1,000 indoor scenes. We use it to fine-tune the pose branch of ReconViaGen-Occ, an object model that generates posed meshes from RGB-D views and achieves state-of-the-art surface accuracy on SCANnotate++ and ADT Static. Geometric alignment then refines the mesh poses against the input views, and a coding agent builds the rest of the scene around the aligned meshes with per-object error feedback. On ScanNet++ rooms, ReconViaGen-Agent improves the rendering quality and depth accuracy of both DeepSeek-V4.1-Flash and Mistral 5 Flash.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers</div>
+<div class="meta-line">Authors: Min Zhao, Guande He, Yixiao Chen, Hongzhou Zhu, Chongxuan Li, Jun Zhu</div>
+<div class="meta-line">Venue: ICML 2025</div>
+<div class="meta-line">First: 2025-02-21T19:28:05+00:00 · Latest: 2026-12-30T13:57:55+00:00</div>
+<div class="meta-line">Comments: ICML 2025. Project page: https://riflex-video.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2502.15894v4">Abs</a> · <a href="https://arxiv.org/pdf/2502.15894v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://riflex-video.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Recent advancements in video generation have enabled models to synthesize high-quality, minute-long videos. However, generating even longer videos with temporal coherence remains a major challenge and existing length extrapolation methods lead to temporal repetition or motion deceleration. In this work, we systematically analyze the role of frequency components in positional embeddings and identify an intrinsic frequency that primarily governs extrapolation behavior. Based on this insight, we propose RIFLEx, a minimal yet effective approach that reduces the intrinsic frequency to suppress repetition while preserving motion consistency, without requiring any additional modifications. RIFLEx offers a true free lunch--achieving high-quality 2x extrapolation on state-of-the-art video diffusion transformers in a completely training-free manner. Moreover, it enhances quality and enables 3x extrapolation by minimal fine-tuning without long videos. Project page and codes: https://riflex-video.github.io/.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Recent advancements in video generation have enabled models to synthesize high-quality, minute-long videos.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">VGGSaT: Learning Pose and Geometry in Orbit</div>
+<div class="meta-line">Authors: Yongzhao Sun, Yinji Ge, Guixu Zheng, Xingyu Shao, Mengfan He, Xu Wu, Ziyang Meng, Fei Xing</div>
+<div class="meta-line">First: 2026-12-30T13:54:03+00:00 · Latest: 2026-12-30T13:54:03+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48477v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48477v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce VGGSaT, a feed-forward model for multi-view spacecraft pose and 3D shape reconstruction in orbit. Sparse foreground occupancy, specular reflections, and extreme illumination make orbital imagery challenging for conventional correspondence approaches and general 3D foundation models. Our key insight is that foreground-aware scene tokens can guide both pose estimation and geometric reconstruction in large-scale 3D foundation models. To this end, VGGSaT conditions scene tokens before multi-view aggregation and camera tokens afterward under patch-level foreground supervision. Alongside geometry, it predicts dense foreground probabilities to isolate the spacecraft surface. To preserve fine surface detail and improve relative pose estimation, we complement this design with depth relief and relative translation losses. To train and evaluate our approach, we assemble CrossSatellite from 10 existing datasets and our own synthetic spacecraft renderings. The collection comprises 544,355 synthetic and real images of 172 targets, with unified geometric annotations and standardized training and evaluation protocols. Experiments on CrossSatellite demonstrate that VGGSaT achieves state-of-the-art performance in pose estimation and 3D reconstruction, with strong generalization to unseen targets and real imagery. The reconstructed surfaces also support geometric inertia and principal-axis estimation on CrossSatellite. Beyond CrossSatellite, we demonstrate zero-shot generalization to real in-orbit imagery.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We introduce VGGSaT, a feed-forward model for multi-view spacecraft pose and 3D shape reconstruction in orbit.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Traffic Sign Recognition in Autonomous Driving: Dataset, Benchmark, and Field Experiment</div>
+<div class="meta-line">Authors: Guoyang Zhao, Weiqing Qi, Kai Zhang, Chenguang Zhang, Zeying Gong, Zhihai Bi, Kai Chen, Benshan Ma, Ming Liu, Jun Ma</div>
+<div class="meta-line">First: 2026-03-24T10:11:27+00:00 · Latest: 2026-12-30T13:39:29+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2603.23034v3">Abs</a> · <a href="https://arxiv.org/pdf/2603.23034v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://guoyangzhao.github.io/projects/ts1m">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Traffic sign recognition (TSR) requires models to distinguish visually similar signs across regions, including signs that occur infrequently or occupy few pixels. Accuracy on a single test split can mask differences in performance under these conditions. We present TS-1M, a traffic sign dataset with 1,267,558 image samples across 454 standardized categories. The sample count includes offline augmentation. We evaluate cross-region and cross-dataset transfer on ten target datasets, recognition of rare classes and low-resolution signs, and the effect of scenario and traffic-rule descriptions on classification. We compare 23 models spanning supervised learning, self-supervised pretraining, and vision-language pretraining. In the standard benchmark, DINOv3 achieves the highest overall accuracy (96.68%), closely followed by SigLIP2 (96.64%). CLIP achieves the highest accuracy on both rare-class subsets, illustrating how aggregate accuracy can obscure differences in recognition of underrepresented signs. On low-resolution crops, DINOv3 and SigLIP2 differ by 0.03 percentage points in accuracy but by 1.23 points in macro-recall. With scenario and rule descriptions supplied only at inference, all five vision-language models score below their respective baselines. With descriptions at both stages, three models exceed baseline accuracy. An on-road case study links SigLIP2 category predictions and Qwen3.5 rule descriptions to the locations of 34 signs along a 1.4km route.
+  Project page: https://guoyangzhao.github.io/projects/ts1m.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Traffic sign recognition (TSR) requires models to distinguish visually similar signs across regions, including signs that occur infrequently or occupy few pixels.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">PhysCache: Training-Free Physics-Aware KV Cache Compression for Spatiotemporal Forecasting</div>
+<div class="meta-line">Authors: Keonvin Park, Yeonseok Lee</div>
+<div class="meta-line">First: 2026-12-30T13:21:03+00:00 · Latest: 2026-12-30T13:21:03+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48432v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48432v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Transformer-based spatiotemporal forecasting models have demonstrated substantial potential for learning complex physical dynamics, yet their deployment remains constrained by the growing memory and computational costs of key-value (KV) caches during long-horizon autoregressive inference. Existing KV cache compression methods predominantly rely on attention statistics, token recency, or representation redundancy, without explicitly considering underlying physical dynamics. Consequently, they may discard physically informative representations essential for accurate long-term forecasting.
+  We propose PhysCache, a training-free physics-aware KV cache compression framework that incorporates physical inductive biases into inference-time memory management without modifying model parameters or requiring additional training. PhysCache integrates temporal variations, spatial gradients, governing-equation residuals, and attention-based relevance to selectively retain physically informative tokens under constrained memory budgets. By accounting for the dynamical significance of historical representations, PhysCache aims to preserve predictive accuracy and physical consistency while reducing memory consumption and attention computation.
+  The framework operates on pretrained causal spatiotemporal Transformers without additional training or architectural modification. We establish an evaluation framework across diverse physical systems to investigate accuracy-efficiency trade-offs under varying cache budgets, focusing on long-horizon forecasting, physical consistency, and computational scalability. By extending physical inductive biases from training-time learning to inference-time resource allocation, PhysCache introduces a new perspective on efficient scientific machine learning, in which physical knowledge guides not only what neural networks learn but also what they remember during inference.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Transformer-based spatiotemporal forecasting models have demonstrated substantial potential for learning complex physical dynamics, yet their deployment remains constrained by the growing memory and computational costs of key-value (KV) caches during long-horizon autoregressive inference.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Trust, Override, or Refine? Rethinking Actor-Verifier Collaboration for GUI Grounding</div>
+<div class="meta-line">Authors: Qian Zha, Jiaxing Zhao, Hanwen Wang, Shaoteng Liu, Yuzhen Lei, Shuangxue Liu, Hongbin Xie, Xuan Song</div>
+<div class="meta-line">First: 2026-12-30T13:00:33+00:00 · Latest: 2026-12-30T13:00:33+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48395v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48395v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">When should a graphical user interface (GUI) agent change its click after verification? A verifier can promote the intended control, move a correct click to a distractor, or rank a set of proposals that all miss the target. On 600 ScreenSpot-Pro instructions, reranking fixes 42 errors and introduces 26. In 310 of the 350 cases where both predictions fail, none of the initial proposals reaches the target. We introduce TOR (Trust, Override, or Refine), a training-free policy that separates the decision to search from the decision to replace a click. A low top verifier score triggers a search at multiple scales. Otherwise, a challenger must outscore the original click at its exact location by a fixed margin. Across eight actors and four desktop benchmarks, TOR improves mean accuracy from 32.02% with verifier reranking to 35.11%, with gains for every actor. It searches on 26.45% of predictions. On these inputs, search raises candidate coverage from 9.89% to 30.90% and accuracy from 5.70% to 19.16%. A separate replay with equal search budgets shows that selecting which inputs to refine contributes 1.02 percentage points over uniform sampling.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">When should a graphical user interface (GUI) agent change its click after verification?</div>
+</details>
+</div>
+<div class="card">
+<div class="title">TaskFrame: Connecting Task-Level Planning with Frame-Level Control for Game Agents</div>
+<div class="meta-line">Authors: Guangzhi Wang, Junfu Pu, Yiran Wang, Xingyilang Yin, Honghao Chen, Cheng Cheng, Lingen Li, Yinan Zhou, Jiarui Wu, Yinuo Jiang, Hongbo Jin, Xiaodong Cun, Ying Shan</div>
+<div class="meta-line">First: 2026-10-29T15:31:37+00:00 · Latest: 2026-12-30T12:47:17+00:00</div>
+<div class="meta-line">Comments: Re-evaluated all closed-loop tables (Tables 1, 4, 9, 10, 11) with 3 independent seeds x 12 episodes per task (36 episodes per task; empirical mean +/- SD across seeds) under unified frozen task configurations; clarified training data splits, attention mask, and evaluation details in Appendix A-C</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2610.40276v3">Abs</a> · <a href="https://arxiv.org/pdf/2610.40276v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Building general game agents requires both high-level task reasoning and low-latency action control in rapidly changing visual environments. These capabilities favor models with substantially different computational profiles, making them difficult to realize within a single model. In this work, we present TaskFrame, a hierarchical planner-controller framework that connects task-level planning with frame-level keyboard-and-mouse control. A vision-language task planner decomposes a high-level goal into an ordered sequence of atomic instructions and is optimized through supervised learning and dependency-aware GRPO. The hidden states of special goal tokens that terminate each atomic instruction provide continuous goal embeddings that are cached and reused across control steps. A causal Transformer controller combines the embedding of the active goal with recent observations to predict discrete keyboard and mouse-button actions and continuous camera motion at every game step. We train the system in three stages: planner training, controller pretraining, and joint alignment. Experiments in Minecraft show that TaskFrame is competitive with general-purpose vision-language models on instruction decomposition, and that in closed-loop evaluation the agent achieves a higher combat success rate than the evaluated baselines.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Building general game agents requires both high-level task reasoning and low-latency action control in rapidly changing visual environments.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">CRISP: Cluster-and-Refine Superpixels with a Differentiable Counterpart</div>
+<div class="meta-line">Authors: Teppei Suzuki</div>
+<div class="meta-line">First: 2026-12-25T14:56:50+00:00 · Latest: 2026-12-30T12:01:45+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.42204v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.42204v2">PDF</a> · <a href="https://github.com/perrying/CRISP">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Superpixels are used as image units, for example as tokens of vision transformers. This calls for methods that scale to large images and run on GPUs, both with and without gradients. We present CRISP, a superpixel algorithm that clusters a block-averaged image with SLIC and then refines the segment boundaries from coarse to full resolution while keeping every segment connected. On BSDS500, NYUV2, SBD, and SUNRGBD, CRISP is comparable to or better than ETPS in boundary recall and undersegmentation error and runs 12--39$\times$ faster on a single CPU thread. It processes a 256-megapixel image at 43\,MP/s on one thread, and a CUDA implementation reaches up to 374\,MP/s on a Tesla T4. We also present SoftCRISP, a differentiable version with fused CUDA kernels. SoftCRISP has a lower undersegmentation error than DiffSLIC on all four datasets, and is 2.7--6.1$\times$ faster than an accelerated DiffSLIC on a Tesla T4 while using less memory. Code: https://github.com/perrying/CRISP.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Superpixels are used as image units, for example as tokens of vision transformers.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">UltraViCo: Breaking Extrapolation Limits in Video Diffusion Transformers</div>
+<div class="meta-line">Authors: Min Zhao, Hongzhou Zhu, Yingze Wang, Bokai Yan, Jintao Zhang, Guande He, Ling Yang, Chongxuan Li, Jun Zhu</div>
+<div class="meta-line">First: 2025-11-25T09:44:10+00:00 · Latest: 2026-12-30T11:50:20+00:00</div>
+<div class="meta-line">Comments: ICLR2026. Project page: https://thu-ml.github.io/UltraViCo.github.io/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2511.20123v3">Abs</a> · <a href="https://arxiv.org/pdf/2511.20123v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://thu-ml.github.io/UltraViCo.github.io/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Despite advances, video diffusion transformers still struggle to generalize beyond their training length, a challenge we term video length extrapolation. We identify two failure modes: model-specific periodic content repetition and a universal quality degradation. Prior works attempt to solve repetition via positional encodings, overlooking quality degradation and achieving only limited extrapolation. In this paper, we revisit this challenge from a more fundamental view: attention maps, which directly govern how context influences outputs. We identify that both failure modes arise from a unified cause: attention dispersion, where tokens beyond the training window dilute learned attention patterns. This leads to quality degradation and repetition emerges as a special case when this dispersion becomes structured into periodic attention patterns, induced by harmonic properties of positional encodings. Building on this insight, we propose UltraViCo, a training-free, plug-and-play method that suppresses attention for tokens beyond the training window via a constant decay factor. By jointly addressing both failure modes, we outperform a broad set of baselines largely across models and extrapolation ratios, pushing the extrapolation limit from 2x to 4x. Remarkably, it improves Dynamic Degree and Imaging Quality by 200% and 33.05% over the previous best method at 4x extrapolation. Furthermore, our method generalizes seamlessly to downstream tasks such as controllable video synthesis and editing.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Despite advances, video diffusion transformers still struggle to generalize beyond their training length, a challenge we term video length extrapolation.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Position-Debiased Piecewise-Linear Manifolds for Training-Free Few-Shot Anomaly Detection</div>
+<div class="meta-line">Authors: Jianming Liu, Fanhong Zeng, Fan Xu, Weihuang Nie</div>
+<div class="meta-line">First: 2026-11-26T04:45:44+00:00 · Latest: 2026-12-30T11:24:40+00:00</div>
+<div class="meta-line">Comments: v2: updated content and author list</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.35541v2">Abs</a> · <a href="https://arxiv.org/pdf/2611.35541v2">PDF</a> · <a href="https://github.com/ljm198134/DPLM-AD">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In training-free few-shot industrial anomaly detection, fitting a few local subspaces to frozen DINOv3 patch features can reduce accuracy relative to a global fit. We show that positional bias contributes to this loss by separating visually similar patches from different locations. On VisA, when all eight local subspaces have rank 128, regrouping patches accounts for most of the gain from positional debiasing. With adaptive ranks, debiasing only the clustering step can further reduce accuracy, whereas jointly debiasing clustering, subspace estimation, and residual scoring yields super-additive gains. These findings motivate Debiased Piecewise-Linear Manifold Anomaly Detection (DPLM-AD), a dual-space framework. DPLM-AD estimates a positional subspace from synthetic probes. In its orthogonal complement, it clusters patches, fits local subspaces with covariance shrinkage, and computes reconstruction residuals. Within each test image, similarities between raw features guide graph diffusion of anomaly scores, limiting smoothing across dissimilar regions. We evaluate DPLM-AD on 71 categories across six industrial benchmarks. In matched one-shot tests across 27 MVTec-AD and VisA categories, local subspaces trail a global fit by 2.87 percentage points in image-level area under the receiver operating characteristic curve. After positional debiasing, they lead by 0.77 points. On both datasets, one-shot DPLM-AD achieves higher mean area under the per-region overlap curve than four-shot SubspaceAD with the same backbone.The source code are publicly available at https://github.com/ljm198134/DPLM-AD</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In training-free few-shot industrial anomaly detection, fitting a few local subspaces to frozen DINOv3 patch features can reduce accuracy relative to a global fit.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Zero-Shot Generalization across Team Sizes and Agent Capabilities in Cooperative Multi-Agent Reinforcement Learning</div>
+<div class="meta-line">Authors: Hongjian Liang, Qiyu Liu, Zihong Gao, Lei Hao, Liangjun Ke</div>
+<div class="meta-line">First: 2026-12-30T11:24:16+00:00 · Latest: 2026-12-30T11:24:16+00:00</div>
+<div class="meta-line">Comments: 24 pages, 13 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48261v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48261v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://lianghj427.github.io/RAEV-Project/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Transferring coordination experience to novel teams is central to cooperative multi-agent reinforcement learning (MARL). Recent cross-task methods address varying team sizes via reusable coordination structures. However, when agent capabilities also change, the same action may produce different effects even under the same role. Without explicit capability descriptors, agents must infer from local interactions whether a familiar action falls short of or exceeds coordination demands. Because capabilities manifest through action outcomes, our key insight is to measure coordination gaps in units of the state changes an agent can achieve in one step. Building on this insight, we introduce Relational Action-Effect Valuation (RAEV). Each agent estimates candidate action effects from local interactions, expresses effects and task discrepancies on a common scale of achievable changes, and evaluates each action across visible relations. Theoretically, we characterize how coordination relations jointly constrain acceptable action-effect magnitudes and establish sufficient conditions for stable action selection under changes in relations, candidate actions, and effect estimates. Among methods that receive no explicit capability descriptors at execution, RAEV achieves the highest mean zero-shot score in 21 of 24 scenarios across Hallway, Cooperative Navigation, and SMAX. The project page is available at https://lianghj427.github.io/RAEV-Project/</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Transferring coordination experience to novel teams is central to cooperative multi-agent reinforcement learning (MARL).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Physical-Prior-Guided Camera-Sonar Fusion for Underwater Metric Depth Estimation</div>
+<div class="meta-line">Authors: Hang Xu, Chen Long, Bing Wang, Zhen Dong</div>
+<div class="meta-line">First: 2026-12-30T11:05:25+00:00 · Latest: 2026-12-30T11:05:25+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48226v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48226v1">PDF</a> · <a href="https://github.com/WHU-USI3DV/SPA">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Cameras and forward-looking sonars provide complementary information for underwater 3D perception, with cameras capturing rich visual structure and sonars providing accurate range measurements. However, the inherent elevation ambiguity of forward-looking sonar makes it challenging to integrate acoustic range measurements with visual structure for accurate scene geometry recovery. To address this issue, we propose the Slope Prior Adjustment (SPA) framework. Unlike existing data-driven approaches, SPA achieves accurate cross-modal fusion by constructing physical priors. Our key observation is that acoustic echo intensity carries information about local surface structure. On this basis, we first derive the Slope prior from the sonar imaging model to recover coarse scene geometry. Subsequently, we design a vision-guided refinement network that utilizes the structural information provided by images to adaptively refine the 3D scene geometry. Experimental results on the benchmark dataset demonstrate that SPA reduces depth RMSE by 40.9 percent compared with the existing baseline, while recovering 3D surfaces with higher geometric fidelity. Further evaluations on unseen scenes and different sensor configurations demonstrate the ability of SPA to generalize, with an 85.4 percent reduction in median absolute range error in a real-world zero-shot test. The code will be made publicly available at https://github.com/WHU-USI3DV/SPA.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Cameras and forward-looking sonars provide complementary information for underwater 3D perception, with cameras capturing rich visual structure and sonars providing accurate range measurements.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Adversarially Robust Failure Monitoring for Vision--Language--Action Policies</div>
+<div class="meta-line">Authors: Amirmohammad Farzaneh, Osvaldo Simeone</div>
+<div class="meta-line">First: 2026-12-30T11:00:34+00:00 · Latest: 2026-12-30T11:00:34+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48217v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48217v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Vision-language-action (VLA) policies map camera images and natural-language instructions to robot actions, enabling a single model to perform a wide range of manipulation tasks. Runtime failure monitors are needed to promptly detect executions that are likely to be unsuccessful without repeatedly interrupting successful ones. Existing monitors, such as SAFE, control the probability of a false alarm via conformal calibration, assuming that successful calibration and test rollouts are exchangeable. However, this guarantee may not hold under inference-time adversarial attacks to the VLA, which indirectly modify the inputs of the failure detector. Furthermore, conformal calibration requires a sufficiently large number of successful calibration rollouts, which may be costly to collect for robotic rollouts. We introduce two complementary monitoring schemes. ARMOR calibrates the alarm threshold on certified upper bounds of the rollout scores, guaranteeing false-alarm control for all perturbations within a declared budget, which can be calibrated from data so as to cover the direct effect of attacks on the VLA with high probability. AVERSE accumulates likelihood-ratio evidence against a family of models. Unlike ARMOR, AVERSE controls the probability of false alarm without requiring exchangeable calibration data, as long as the true distribution of successful scores under the given attack belongs to the assumed family. Experiments on the LIBERO simulator with OpenVLA under the known, non-adaptive patch attacks of Wang et al. (2025) demonstrate that the empirical false-alarm rate of SAFE exceeds its nominal level on five of the six attacks, while ARMOR and AVERSE keep it below the nominal level on all of them. Furthermore, AVERSE is shown to detect failures without requiring held-out calibration data, in a regime in which conformal thresholds of SAFE and ARMOR are infinite.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Vision-language-action (VLA) policies map camera images and natural-language instructions to robot actions, enabling a single model to perform a wide range of manipulation tasks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Prune in Token Space, Recover in Logit Space: Residual Visual Compression for Efficient Diffusion VLMs</div>
+<div class="meta-line">Authors: Xiang Xia, Donglai Li, Cheng Yan, Wuyang Zhang</div>
+<div class="meta-line">First: 2026-12-30T10:40:10+00:00 · Latest: 2026-12-30T10:40:10+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48193v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48193v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Diffusion vision-language models (dVLMs) repeatedly process numerous visual tokens during denoising, incurring substantial inference cost. Visual token compression reduces this cost, but aggressive pruning can discard fine details and merging can blur spatial distinctions. In parallel masked diffusion, one full-resolution step predicts logits for all answer positions simultaneously. Exploiting this property, we keep Step~1 uncompressed, formulate compressed decoding as residual logit estimation, and propose Residual Visual Compression (ReVC), a training-free framework built on \emph{dual-space decoupling} between token-space compression and logit-space recovery. ReVC measures the Step~1 logit residual via one compressed reference forward and reuses it across steps while compressed tokens track contextual updates. Theoretically, at shared states, residual reuse cancels reference bias to isolate visual--context interaction drift, which governs KL divergence and competitor margins. Across four dVLMs and nine benchmarks, ReVC improves accuracy by $17.7\%$ relative to RedVTP at $90\%$ nominal compression, retaining $97.5\%$ of full-resolution accuracy at $2.71\times$ speedup. On long-sequence generation, ReVC reaches the lowest hallucination and highest recall among compared compressors with $94.5\%$ final-answer retention at $1.96\times$--$2.02\times$ speedup.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Diffusion vision-language models (dVLMs) repeatedly process numerous visual tokens during denoising, incurring substantial inference cost.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery</div>
+<div class="meta-line">Authors: Wentao Li, Honghao Chen, Jiangjie Qiu, Zemeng Wang, Yijun Li, Leyi Zhao, Xiaonan Wang</div>
+<div class="meta-line">First: 2026-12-30T10:37:25+00:00 · Latest: 2026-12-30T10:37:25+00:00</div>
+<div class="meta-line">Comments: 60 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48191v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48191v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, structure-free barrier regressors. Here we introduce CatPass, a physics-in-the-loop generative framework trained on CatPass-239k, comprising 239,000 periodic climbing-image nudged elastic band (CI-NEB) pathways spanning 3,296 exposed intermetallic facets, four adsorption-site modes, 88 templates, and 55 elements. Extending weight-tied looping from reasoning and structural-biology transformers, CatPass-Unified (13.26M parameters) runs two flow-matching passes through one shared O(3)-equivariant (l_max = 2) Flow-DiT backbone, querying a frozen interatomic potential between passes so online forces resolve metallic geometry-energy decoupling, lowering validation median barrier error from 0.335 to 0.106 eV across passes and to 0.050 eV after single-step refinement. By pairing 3D saddle physics with ~100 ms throughput, CatPass-Unified expands the accuracy-speed Pareto frontier, achieving 0.070 eV four-domain out-of-distribution median error (44.0% lower MAE and 69.7% lower MedAE than the best direct predictor), 0.125 eV zero-shot error on external DFT pathways, and 609-fold screening speedup over historical CI-NEB production. Across 64 panels, multi-site CatPass-Unified recovers 90.2% of lowest-barrier catalysts at a 20% budget, orders multistep networks (Spearman rho = 0.926-0.980), reproduces selected literature DFT rankings, ranks Ni55Co10Fe35 first among tested oxygen-evolution alloys, and retrieves all three leading methane-cracking catalysts in the Top 50 of 783 candidates (rho = +0.850 across nine tested catalysts).</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics remains split between slow trajectory searches and fast, structure-free barrier regressors.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Unified video compression for human and machine vision</div>
+<div class="meta-line">Authors: Ruoke Yan, Yixin Gao, Fangqiu Yi, Yuanrong Wang, Jin Shang, Jiawei Shao, Chi Zhang, Xuelong Li</div>
+<div class="meta-line">First: 2026-12-30T10:04:56+00:00 · Latest: 2026-12-30T10:04:56+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48144v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48144v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The same video is often viewed by humans and analyzed by machines. However, existing systems typically reconstruct images from compressed video before extracting visual features for machine understanding, introducing additional computation and latency. Here we show that compressed representations learned for video reconstruction retain rich semantic information even at ultra-low bitrates. Building on this finding, we present a unified video compression framework in which video understanding and reconstruction share the same spatial anchors. An adapted vision-language model answers questions directly from the compressed features of these anchors without first reconstructing images. The video is reconstructed by a single-step diffusion model that combines the same anchors with a compact representation of the changes between them. Across four video question-answering benchmarks, our method achieved accuracy within one percentage point of that of the original model operating on uncompressed frames. Across three video reconstruction datasets, it reduced bitrate by 97.2-98.6% relative to High Efficiency Video Coding (HEVC) at matched perceptual quality as measured by LPIPS-Alex. A single encoding can thus support both accurate video understanding and high-quality reconstruction at low bitrates.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The same video is often viewed by humans and analyzed by machines.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">PHOIR: Point-Based Hand-Object Interaction Reconstruction in World Space from Egocentric Videos</div>
+<div class="meta-line">Authors: Jiahe Zhu, Boyao Zhou, Shunyuan Zheng, Yujun Shen, Jing Tian, Xun Cao, Hao Zhu</div>
+<div class="meta-line">First: 2026-12-30T09:53:27+00:00 · Latest: 2026-12-30T09:53:27+00:00</div>
+<div class="meta-line">Comments: Project page: https://zjh21.github.io/PHOIR/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48124v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48124v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://zjh21.github.io/PHOIR/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present Point-based Hand-Object Interaction Reconstruction (PHOIR), which recovers 3D Hand-Object Interaction (HOI) in world space from monocular egocentric videos. Recent state-of-the-art methods align hands and objects with 2D image evidence through heavy test-time optimization and reduce observed 3D geometry to an auxiliary cue. Instead, we build on a 3D reconstruction foundation model and ground HOI reconstruction in the hand and object geometry. Specifically, we design a transformer model to predict hand landmarks and complete partial object points into topology-consistent point clouds. Since each landmark and completed point tracks the same point on the hand or object across frames, the resulting correspondence yields closed-form 6-DoF object poses and makes fitting MANO to the landmarks efficient. This accurate initialization enables lightweight optimization, which makes PHOIR more than an order of magnitude faster than optimization-heavy baselines. To increase the diversity of objects used to train the proposed model, we develop an automated synthetic data pipeline and construct the SynEgoHOI dataset. Experiments show that PHOIR achieves superior zero-shot accuracy on ARCTIC and HO-Cap.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present Point-based Hand-Object Interaction Reconstruction (PHOIR), which recovers 3D Hand-Object Interaction (HOI) in world space from monocular egocentric videos.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Wavelet-Domain Multi-Scale Enhancement and Spectral Regularization for Semi-Supervised Ultrasound Image Segmentation</div>
+<div class="meta-line">Authors: Xinwei Zhang, Junyu Wu, Chunyi Yue, Jax Luo, Xiangyu Meng, Guoping Xu</div>
+<div class="meta-line">First: 2026-12-30T09:42:35+00:00 · Latest: 2026-12-30T09:42:35+00:00</div>
+<div class="meta-line">Comments: 32 pages, 6 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48107v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48107v1">PDF</a> · <a href="https://github.com/xwdevai/WMSR">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Ultrasound image segmentation is essential for computer-aided diagnosis owing to its non-invasive, low-cost and real-time advantages. However, accurate segmentation remains challenging due to variable anatomical scales, ambiguous boundaries, speckle noise and limited pixel-level annotations. This work proposes a frequency-decoupled semi-supervised framework named WMSR (Wavelet Multi-Scale Enhancement and Spectral Regularization) to improve cross-scale feature learning and generalization under scarce labels. Built on a teacher-student weak-to-strong consistency scheme with a frozen pre-trained Vision Transformer encoder and a Dense Prediction Transformer decoder, WMSR integrates the Wavelet Low-Frequency Multi-Scale (WLMS) module to aggregate multi-receptive-field features in the low-frequency sub-band of 2D-DWT, together with 2D Spectral Wavelet Dropout (SWD) at the bottleneck to randomly mask high-frequency sub-bands and suppress speckle artifacts. Evaluated on three public ultrasound datasets (BUS-BRA, TN3K, CCAUI), WMSR outperforms eight semi-supervised baselines under both 1% and 5% labeled settings and achieves favorable zero-shot cross-organ generalization. Ablation studies verify the complementary roles of WLMS and SWD. The results show that the joint wavelet-based low-frequency enhancement and high-frequency spectral regularization improves structural completeness and boundary precision for semi-supervised ultrasound segmentation. Our code will be released at [https://github.com/xwdevai/WMSR](https://github.com/xwdevai/WMSR).</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Ultrasound image segmentation is essential for computer-aided diagnosis owing to its non-invasive, low-cost and real-time advantages.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">EvoWorld: Towards Out-of-Sight World Evolution in Generative Video Models</div>
+<div class="meta-line">Authors: Yequan Bie, Dengyang Jiang, Zhixuan Chen, Xiaozhuan Liang, Haoxuan Che, Quande Liu, Xi Chen, Hao Chen</div>
+<div class="meta-line">First: 2026-11-04T16:26:45+00:00 · Latest: 2026-12-30T09:38:22+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.06748v3">Abs</a> · <a href="https://arxiv.org/pdf/2611.06748v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Generative video models are increasingly used as visual world simulators, yet their primary strength lies in rendering plausible pixels rather than reasoning about how a world should evolve. Coherent world evolution requires more than visual fidelity: when an event occurs, a model must infer its consequences for the entities in the world and then render the resulting state. For example, after a wild beast appears, the model should not only depict the wild beast, but also infer whether a nearby person should flee, take cover, or fight back based on the realized scene. Existing diffusion-based video models lack an explicit mechanism for maintaining world state and reasoning over such event-conditioned consequences, often producing visually plausible but behaviorally static or causally inconsistent outputs. To make this reasoning gap concrete and measurable, we propose a new problem, Out-of-Sight Causal Evolution, which requires a model to render an event, reason about its consequences for the evolving world state, and reveal a causally plausible outcome as the world continues to evolve, even out of sight. As a baseline reference solution, we introduce EvoWorld, a brain-renderer collaboration framework in which a vision-language model serves as the world brain: it observes generated segments, maintains an evolving account of the world, and reasons about plausible state transitions, while a segment-autoregressive video renderer realizes them visually. We further introduce EvoWorld-Data and EvoWorld-Bench for training and evaluating event realization, causal reactions, and revisit consistency. Experiments show that EvoWorld substantially improves event-conditioned causal evolution over recent models while preserving visual quality and consistency, establishing a reference point for reasoning-guided, autonomous world evolution beyond the current field of view.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Generative video models are increasingly used as visual world simulators, yet their primary strength lies in rendering plausible pixels rather than reasoning about how a world should evolve.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Keep the Detail, Leave the Light: RGB-NIR Fusion for Depth at Night and under Overexposure</div>
+<div class="meta-line">Authors: Daerhan Jianati, Guoyu Lu</div>
+<div class="meta-line">First: 2026-12-30T09:32:23+00:00 · Latest: 2026-12-30T09:32:23+00:00</div>
+<div class="meta-line">Comments: 29 pages, 17 figures, 22 tables. Code will be available at https://github.com/Darhan7/LaminaFuse</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48091v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48091v1">PDF</a> · <a href="https://github.com/Darhan7/LaminaFuse">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present LaminaFuse, a training-free method for combining color (RGB) and near-infrared (NIR) images to estimate depth at night, even when a robot&#x27;s lamp overexposes nearby surfaces. The lamp reveals texture in the dark. Yet in 28% of the cases we tested, fusing RGB and NIR gave worse stereo depth than either input alone. We find that fusion also transfers broad variations in NIR brightness that can differ between views of the same surface. We separate this smooth component, the base, from local detail and derive how the share of NIR in the base affects the displacement of a match. The best share depends on the spatial scale of the brightness change as well as on its strength, and a search on images with known disturbances confirms the predicted shares. At night, however, a robot does not know the disturbance in advance, and a strong one can make any fixed share of NIR in the base costly. LaminaFuse therefore takes the base from RGB and the detail from both bands or from a fusion network. Which of the two inputs gives better depth depends on the scene and can change within seconds. Used alone, LaminaFuse has a lower mean stereo error than the better input in all three test sets, with no need to switch between them. After a fusion network, it lowers the mean error in 137 of 140 combinations of fusion network, stereo network, and test set. Across ten fusion networks, it reduces the depth error of 3D reconstructions by 26 to 46%.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present LaminaFuse, a training-free method for combining color (RGB) and near-infrared (NIR) images to estimate depth at night, even when a robot&#x27;s lamp overexposes nearby surfaces.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</div>
+<div class="meta-line">Authors: Qingliang Zhang, Yongqian Sun, Yuanhong Cai, Xiaohui Nie, Jiaju Wang, Yu Luo, Jiamin Jiang, Zhekang Chen, Yaozheng Fang, Meng Wang, Chaobo Xian, Peng Li, Dan Pei</div>
+<div class="meta-line">Venue: EMNLP 2026</div>
+<div class="meta-line">First: 2026-12-30T09:31:40+00:00 · Latest: 2026-12-30T09:31:40+00:00</div>
+<div class="meta-line">Comments: 27 pages, 6 figures. Published in EMNLP 2026 Main Conference</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48089v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48089v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large vision-language models (LVLMs) perform well on long-horizon GUI tasks, but their high inference costs make small VLMs (SVLMs) attractive for cost-effective local deployment despite a substantial capability gap. Group Relative Policy Optimization (GRPO) is a widely used RL algorithm for improving SVLMs, yet its binary outcome rewards provide no intermediate progress signal across trajectories and its uniform advantages lead to semantically-blind credit assignment within each trajectory. We propose PAGE, an RL training method built on automatic progress reward construction and hierarchical advantage computation. The former derives structured evaluation criteria from successful trajectories through iterative extraction and produces stable continuous progress rewards through multi-round aggregation, while the latter combines progress-based inter-rollout advantages with intra-rollout subtask-level advantages obtained through LVLM-driven segmentation and completion verification. Across three long-horizon GUI scenarios, PAGE achieves a 79.3% average success rate with an 8B SVLM, a 16.0 pp gain over the GRPO baseline, and competitive performance against the evaluated closed-source LVLMs.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Large vision-language models (LVLMs) perform well on long-horizon GUI tasks, but their high inference costs make small VLMs (SVLMs) attractive for cost-effective local deployment despite a substantial capability gap.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">The Visibility Trap: Visual Decoys Amplify Sycophancy in Vision-Language Models</div>
+<div class="meta-line">Authors: Yuantong Chen, Yuxuan Liang, Bohan Zhang, Zhe Liu, Wenjuan Meng, Xiangyang Xue, Bin Li, YanFeng Shang, Zhengyan Ding</div>
+<div class="meta-line">First: 2026-12-30T09:29:48+00:00 · Latest: 2026-12-30T09:29:48+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48087v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48087v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">When faced with a user&#x27;s incorrect correction, a vision-language model may abandon its initially correct answer, which is known as sycophancy. However, we still know little about how the link between incorrect suggestions and image content affects sycophancy. To study this systematically, we develop VDS-Bench, a benchmark of 450 pairs that share the image, question, answer options, and feedback template and differ only in which incorrect answer is suggested. We refer to content that is visible in the image but does not answer the question as a visual decoy. Across four leading and four open-weight models, a suggested answer referring to such content is accepted 12.8 to 38.5 percentage points more often than one that does not. We further conduct a controlled comparison on a subset of VDS-Bench. On this subset, removing the decoy while keeping the question, options, and feedback unchanged shrinks the gap from 11.7--43.9 to -1.0--7.1 percentage points. We then ask whether this behavioral gap is also reflected in the model&#x27;s hidden states. To answer this question, we extract a steering vector from the differences between paired hidden states and apply it during inference without updating model parameters. Experiments show that our method reduces sycophancy while having little impact on other evaluated tasks for most models. Our method also performs well on another dataset, demonstrating its ability to generalize beyond VDS-Bench.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">When faced with a user&#x27;s incorrect correction, a vision-language model may abandon its initially correct answer, which is known as sycophancy.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">S2LMem: Brain-Inspired Short- and Long-Term Memory for Continual Learning over Long Task Sequences</div>
+<div class="meta-line">Authors: Yunxiang Fu, Meng Lou, Yizhou Yu</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-12-30T09:27:14+00:00 · Latest: 2026-12-30T09:27:14+00:00</div>
+<div class="meta-line">Comments: AAAI 2027. Code is available at https://github.com/yunxiangfu2001/S2LMem</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48083v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48083v1">PDF</a> · <a href="https://github.com/yunxiangfu2001/S2LMem">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Class-incremental continual learning over hundreds of tasks requires not only resistance to catastrophic forgetting, but also sufficient plasticity to learn new classes and efficient inference as the task sequence grows. Brain-inspired short- and long-term content-addressable memory allows knowledge from multiple tasks to co-exist in the same memory without severe interference. Separating rapid learning in short-term memory from long-term retention also provides a new perspective on controlling interference. In addition, the cost of memory retrieval during inference is independent of the number of learned tasks. In this paper, we therefore propose S2LMem, a pair of short-term and long-term content-addressable memory banks integrated into a pretrained vision transformer to facilitate continual learning. S2LMem is shared across tasks and transformer layers. Training for each task first updates the keys and values in the short-term memory through gradient backpropagation, then infuses the updated short-term memory into the long-term memory. However, such infusion could destroy historical knowledge stored in the long-term memory. We thus introduce stable long-term consolidation (SLC), which maintains and updates a protected set of frequently retrieved keys. Instead of overwriting the long-term memory, for keys in the protected set and values they address, corresponding entries in the short-term and long-term memory banks are effectively consolidated. On OmniBenchmark-1K after 301 tasks, S2LMem achieves 67.13% final accuracy versus 68.51% for CARE, with 94.4% fewer extra parameters and 19x the throughput. Across four benchmarks spanning 50 to 301 tasks, hybrid configurations combining S2LMem and task-specific adapters reduce extra parameters and increase throughput for both CARE and MiN. Final accuracy stays within 0.12 percentage points of CARE and improves on MiN by 2.19 to 4.92 points.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Class-incremental continual learning over hundreds of tasks requires not only resistance to catastrophic forgetting, but also sufficient plasticity to learn new classes and efficient inference as the task sequence grows.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Toxic Relationships: Probing Toxicity-Associated Representations in Protein Language Models</div>
+<div class="meta-line">Authors: Edric Castel C. Hao, Rez Samantha Z. Floresca, Rowell Herrera</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-12-30T09:06:44+00:00 · Latest: 2026-12-30T09:06:44+00:00</div>
+<div class="meta-line">Comments: Accepted to DAI Workshop @ AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.48044v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.48044v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Representation-level probes are a candidate complement to similarity-based biosecurity screening of protein sequences, for example as monitors in agentic protein-design workflows, and deploying such a monitor requires evidence that its flags track harm rather than ordinary functional or compositional signal. We test this requirement on ESM-2 (8M to 650M parameters) with three harm-related tasks (pore-forming toxins, virulence factors, and peptide toxicity) and six non-harm controls, including a signal-peptide task with the N-terminal shortcut removed. All tasks use cluster-bootstrap intervals and parameter-free mass-mean directions, splits are homology-aware (peptide toxicity is evaluated on both the benchmark&#x27;s official partition and a homology-aware re-split), and the fine-tuned harm tasks use five seeds at every size. Harm labels are linearly readable (pretrained mass-mean AUROC 0.70 to 0.96), and composition baselines come within 0.05 AUROC of the pretrained mass-mean probe on virulence and peptide toxicity. In addition, a ProteinMPNN design set is flagged at 79% to 100% while residue-shuffled copies are flagged at 57% to 98%. The three harm tasks are no more similar to one another than arbitrary triples of the nine tasks (exact permutation test over 84 triples, 5 of 324 layer and estimator combinations reach $p \leq 0.05$). Among 72 signed zero-shot transfer pairs per model, only signal-peptide-related control pairs survive Holm correction, and no harm-to-harm pair does, and removing a fine-tuned harm classifier&#x27;s own probe direction at an intermediate layer lowers its AUROC by less than 0.01. To our knowledge, this is the first validation of harm probes in a protein language model against a panel of non-harm controls. We find no evidence of a shared harm direction and conclude that probe accuracy alone does not support deploying a probe as a harm-specific monitor.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Representation-level probes are a candidate complement to similarity-based biosecurity screening of protein sequences, for example as monitors in agentic protein-design workflows, and deploying such a monitor requires evidence that its flags track harm rather than ordinary functional or compositional signal.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261229_1017.html">20261229_1017</a>
+<a href="archive/20261225_1523.html">20261225_1523</a>
+<a href="archive/20261110_1002.html">20261110_1002</a>
+<a href="archive/20261106_0808.html">20261106_0808</a>
+<a href="archive/20261103_0931.html">20261103_0931</a>
+<a href="archive/20261030_0713.html">20261030_0713</a>
+<a href="archive/20261027_0706.html">20261027_0706</a>
+<a href="archive/20261023_0615.html">20261023_0615</a>
+<a href="archive/20261020_0652.html">20261020_0652</a>
+<a href="archive/20261016_0605.html">20261016_0605</a>
+<a href="archive/20261013_0914.html">20261013_0914</a>
+<a href="archive/20261009_0744.html">20261009_0744</a>
+<a href="archive/20261006_0843.html">20261006_0843</a>
+<a href="archive/20261002_0705.html">20261002_0705</a>
+<a href="archive/20260929_0749.html">20260929_0749</a>
+<a href="archive/20260925_0612.html">20260925_0612</a>
+<a href="archive/20260922_0634.html">20260922_0634</a>
+<a href="archive/20260918_0602.html">20260918_0602</a>
+<a href="archive/20260915_0627.html">20260915_0627</a>
+<a href="archive/20260911_0532.html">20260911_0532</a>
+<a href="archive/20260908_0559.html">20260908_0559</a>
+<a href="archive/20260904_0538.html">20260904_0538</a>
+<a href="archive/20260901_0712.html">20260901_0712</a>
+<a href="archive/20260828_1134.html">20260828_1134</a>
+<a href="archive/20260825_0335.html">20260825_0335</a>
+<a href="archive/20260821_0338.html">20260821_0338</a>
+<a href="archive/20260818_0334.html">20260818_0334</a>
+<a href="archive/20260814_0400.html">20260814_0400</a>
+<a href="archive/20260811_0401.html">20260811_0401</a>
+<a href="archive/20260807_0845.html">20260807_0845</a>
+<a href="archive/20260804_0437.html">20260804_0437</a>
+<a href="archive/20260731_0420.html">20260731_0420</a>
+<a href="archive/20260728_0428.html">20260728_0428</a>
+<a href="archive/20260724_0419.html">20260724_0419</a>
+<a href="archive/20260721_0427.html">20260721_0427</a>
+<a href="archive/20260717_0407.html">20260717_0407</a>
+<a href="archive/20260714_0421.html">20260714_0421</a>
+<a href="archive/20260710_0453.html">20260710_0453</a>
+<a href="archive/20260707_0457.html">20260707_0457</a>
+<a href="archive/20260703_0424.html">20260703_0424</a>
+<a href="archive/20260630_0454.html">20260630_0454</a>
+<a href="archive/20260626_0502.html">20260626_0502</a>
+<a href="archive/20260623_0536.html">20260623_0536</a>
+<a href="archive/20260619_0543.html">20260619_0543</a>
+<a href="archive/20260616_0549.html">20260616_0549</a>
+<a href="archive/20260612_0528.html">20260612_0528</a>
+<a href="archive/20260609_0514.html">20260609_0514</a>
+<a href="archive/20260602_0615.html">20260602_0615</a>
+<a href="archive/20260529_0516.html">20260529_0516</a>
+<a href="archive/20260526_0427.html">20260526_0427</a>
+<a href="archive/20260522_0455.html">20260522_0455</a>
+<a href="archive/20260519_0443.html">20260519_0443</a>
+<a href="archive/20260515_0442.html">20260515_0442</a>
+<a href="archive/20260512_0451.html">20260512_0451</a>
+<a href="archive/20260508_0424.html">20260508_0424</a>
+<a href="archive/20260505_0424.html">20260505_0424</a>
+<a href="archive/20260501_0417.html">20260501_0417</a>
+<a href="archive/20260428_0415.html">20260428_0415</a>
+<a href="archive/20260424_0412.html">20260424_0412</a>
+<a href="archive/20260421_0404.html">20260421_0404</a>
+<a href="archive/20260417_0405.html">20260417_0405</a>
+<a href="archive/20260414_0411.html">20260414_0411</a>
+<a href="archive/20260410_0406.html">20260410_0406</a>
+<a href="archive/20260407_0357.html">20260407_0357</a>
+<a href="archive/20260403_0354.html">20260403_0354</a>
+<a href="archive/20260331_1007.html">20260331_1007</a>
+<a href="archive/20260331_0947.html">20260331_0947</a>
+<a href="archive/20260331_0900.html">20260331_0900</a>
+<a href="archive/20260331_0849.html">20260331_0849</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
